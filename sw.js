@@ -1,0 +1,1 @@
+/* Service worker désactivé pour garantir l'affichage de la dernière version. */

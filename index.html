@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbite — Préparation complète aux Olympiades Internationales de Physique (IPhO)</title>
+  <meta name="description" content="Un parcours complet et gratuit pour préparer l'IPhO : guide pas à pas, planning personnalisé, cours de physique, exercices corrigés, problèmes type olympiades, examens blancs chronométrés et ressources triées.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Orbite</span>
+          <span class="brand-sub">Prépa IPhO</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="guide.html">Guide</a>
+                <a href="cours.html">Cours</a>
+                <a href="problemes.html">Problèmes</a>
+        <a href="examens.html">Examens blancs</a>
+        <a href="ressources.html">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HÉRO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Olympiades internationales de physique</span>
+          <h1 class="display">De la première<br>équation au <span class="accent">podium</span>.</h1>
+          <p class="lead">
+            Un parcours unique, gratuit et sans inscription, pour passer de « la physique
+            m'intéresse » à « je représente mon pays à l'IPhO ». Cours, planning,
+            exercices gradués, problèmes de compétition et examens blancs chronométrés.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="guide.html">Commencer le parcours →</a>
+            
+          </div>
+          <div class="hero-note">
+            <span class="dot" aria-hidden="true"></span>
+            Aucun compte, aucune donnée envoyée : votre progression reste dans votre navigateur.
+          </div>
+
+          <div class="stat-row">
+            <div class="stat"><b>5 h + 5 h</b><span>Théorie + expérimental</span></div>
+            <div class="stat"><b>≈ 400</b><span>Participants</span></div>
+            <div class="stat"><b>90+</b><span>Pays</span></div>
+            <div class="stat"><b>9</b><span>Domaines au programme</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 500 500" fill="none" role="img">
+            <defs>
+              <radialGradient id="core" cx="38%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="#c9fff8"/>
+                <stop offset="42%" stop-color="#45e2cf"/>
+                <stop offset="100%" stop-color="#0e7c72"/>
+              </radialGradient>
+              <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#45e2cf" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#45e2cf" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#45e2cf"/>
+                <stop offset="100%" stop-color="#a291ff"/>
+              </linearGradient>
+            </defs>
+
+            <circle cx="250" cy="250" r="205" fill="url(#halo)"/>
+            <circle cx="250" cy="250" r="120" stroke="rgba(140,170,210,.16)" stroke-dasharray="3 8"/>
+            <circle cx="250" cy="250" r="188" stroke="rgba(140,170,210,.12)"/>
+
+            <!-- graduations -->
+            <g stroke="rgba(140,170,210,.35)" stroke-width="1">
+              <path d="M250 48v10M250 442v10M48 250h10M442 250h10"/>
+              <path d="M394 106l-7 7M106 394l7-7M394 394l-7-7M106 106l7 7"/>
+            </g>
+
+            <g class="orbit-spin">
+              <ellipse cx="250" cy="250" rx="196" ry="74" stroke="url(#orbit)" stroke-width="1.4" opacity=".85"/>
+              <ellipse cx="250" cy="250" rx="196" ry="74" stroke="url(#orbit)" stroke-width="1.4" opacity=".55" transform="rotate(72 250 250)"/>
+              <ellipse cx="250" cy="250" rx="196" ry="74" stroke="#45e2cf" stroke-width="1.1" opacity=".3" transform="rotate(-64 250 250)"/>
+            </g>
+            <g class="orbit-spin rev">
+              <ellipse cx="250" cy="250" rx="152" ry="58" stroke="rgba(162,145,255,.5)" stroke-width="1" transform="rotate(24 250 250)"/>
+            </g>
+
+            <circle cx="250" cy="250" r="34" fill="url(#core)"/>
+            <circle cx="250" cy="250" r="34" stroke="rgba(255,255,255,.28)"/>
+
+            <!-- satellites -->
+            <circle class="pulse-dot" cx="446" cy="250" r="6" fill="#ffc45e"/>
+            <circle cx="148" cy="102" r="5" fill="#a291ff"/>
+            <circle cx="332" cy="392" r="5" fill="#45e2cf"/>
+
+            <!-- signal -->
+            <path d="M90 430c18-46 36-46 54 0s36 46 54 0 36-46 54 0 36 46 54 0 36-46 54 0"
+                  stroke="rgba(69,226,207,.45)" stroke-width="1.2" fill="none"/>
+            <path d="M90 430c18-24 36-24 54 0s36 24 54 0 36-24 54 0 36 24 54 0 36-24 54 0"
+                  stroke="rgba(162,145,255,.3)" stroke-width="1" fill="none"/>
+
+            <!-- annotations -->
+            <g font-family="Consolas, monospace" font-size="10" fill="#8b9cb6" letter-spacing="1.6">
+              <text x="52" y="228">E = hν</text>
+              <text x="372" y="126">∇ × B</text>
+              <text x="316" y="458">λ = h/p</text>
+              <text x="58" y="330">ΔS ≥ 0</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LE PARCOURS ================= -->
+    <section class="section bg-2" id="parcours">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Le parcours</span>
+          <h2>Six étapes, du premier déclic à la médaille</h2>
+          <p>
+            Chaque module est autonome, mais l'ordre a été pensé pour une progression
+            réelle. Suivez-le de bout en bout ou piochez selon votre niveau.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <a class="card reveal" href="guide.html">
+            <span class="card-num">01</span>
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5M8 8h8M8 12h5"/></svg>
+            </span>
+            <h3>Le guide complet</h3>
+            <p>Tout comprendre : format des épreuves, sélection nationale, prérequis, syllabus détaillé et méthode de travail semaine par semaine.</p>
+            <span class="card-foot">Lire le guide →</span>
+          </a>
+
+          
+
+          <a class="card reveal" href="cours.html">
+            <span class="card-num">03</span>
+            <span class="card-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7.5"/></svg>
+            </span>
+            <h3>Cours structurés</h3>
+            <p>Neuf chapitres, des fondations aux outils avancés : formules clés, démonstrations, pièges classiques et exemples résolus pas à pas.</p>
+            <span class="card-foot">Ouvrir les cours →</span>
+          </a>
+
+          <a class="card reveal" href="cours.html">
+            <span class="card-num">04</span>
+            <span class="card-icon rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20l6-6M14 4l6 6M9 9l6 6M13 5l6 6"/><circle cx="5.5" cy="18.5" r="2"/></svg>
+            </span>
+            <h3>Exercices intégrés</h3>
+            <p>Chaque leçon contient ses propres exercices, filtrables par niveau (facile, moyen, difficile), avec indices et corrigés. Idéal pour ancrer chaque notion.</p>
+            <span class="card-foot">S'entraîner →</span>
+          </a>
+
+          <a class="card reveal" href="problemes.html">
+            <span class="card-num">05</span>
+            <span class="card-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3a4 4 0 0 1 4 4v2a5 5 0 0 1-1 3v6a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-6a5 5 0 0 1-1-3V7a4 4 0 0 1 4-4z"/><path d="M9 5h6M10 19h4"/></svg>
+            </span>
+            <h3>Problèmes type IPhO</h3>
+            <p>Des problèmes longs et ouverts, en plusieurs parties, qui exigent modélisation, approximations et vérifications — le cœur de l'épreuve.</p>
+            <span class="card-foot">Voir les problèmes →</span>
+          </a>
+
+          <a class="card reveal" href="examens.html">
+            <span class="card-num">06</span>
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+            </span>
+            <h3>Examens blancs</h3>
+            <p>Trois sujets complets en conditions réelles, chronomètre intégré, barème officiel et grille d'auto-évaluation pour mesurer vos progrès.</p>
+            <span class="card-foot">Passer un examen →</span>
+          </a>
+        </div>
+
+        <p class="text-muted" style="margin-top:26px;font-size:.86rem;">
+          Plus un module <a href="ressources.html">Ressources</a> : livres, annales, sites, outils de calcul et chaînes vidéo, classés par niveau.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FORMAT ================= -->
+    <section class="section">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow amber">Comprendre l'épreuve</span>
+          <h2>Ce que l'IPhO attend vraiment de vous</h2>
+          <p>
+            L'IPhO n'est pas un concours de formules apprises. C'est une épreuve de
+            <strong>physicien</strong> : on vous donne une situation nouvelle, et vous devez
+            construire un modèle, l'exploiter proprement, puis conclure avec bon sens.
+          </p>
+          <p>
+            Les énoncés sont longs, les notations parfois inattendues, et l'énoncé
+            contient souvent des indications utiles. Trois qualités font la différence :
+            la <strong>rigueur dimensionnelle</strong>, la <strong>clarté de la rédaction</strong>
+            et le <strong>sens physique</strong> des résultats.
+          </p>
+          <div class="note" style="margin-top:22px;">
+            <span class="note-tag">Bon à savoir</span>
+            <p>Les calculatrices sont autorisées, mais tous les résultats doivent être justifiés. Une réponse juste sans raisonnement ne rapporte presque rien ; un raisonnement juste avec une erreur de calcul reste très valorisé.</p>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Format typique d'une édition</caption>
+              <thead>
+                <tr><th>Épreuve</th><th>Durée</th><th>Contenu</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Théorie</strong></td>
+                  <td class="num">5 h</td>
+                  <td>3 problèmes couvrant plusieurs domaines, 30 points au total.</td>
+                </tr>
+                <tr>
+                  <td><strong>Expérimental</strong></td>
+                  <td class="num">5 h</td>
+                  <td>2 problèmes de laboratoire : mesure, incertitudes, exploitation.</td>
+                </tr>
+                <tr>
+                  <td><strong>Épreuve finale</strong></td>
+                  <td class="num">5 h</td>
+                  <td>Réservée à une partie des candidats selon les éditions, sur des problèmes inédits.</td>
+                </tr>
+                <tr>
+                  <td><strong>Médailles</strong></td>
+                  <td class="num">≈ 2/3</td>
+                  <td>Or, argent et bronze attribués par tranches de classement ; mentions honorables ensuite.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Le format peut varier selon l'édition : vérifiez le règlement officiel de l'année visée.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NIVEAUX ================= -->
+    <section class="section bg-panel">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Point de départ</span>
+          <h2>Trois niveaux, un même cap</h2>
+          <p>Personne ne commence « au niveau IPhO ». Choisissez votre porte d'entrée.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="panel reveal">
+            <span class="pill green">Débutant</span>
+            <h3 style="margin-top:14px;">Je découvre</h3>
+            <p class="text-muted" style="font-size:.9rem;">Lycée, première ou terminale. Vous êtes à l'aise en maths mais n'avez jamais résolu de problème long.</p>
+            <ul class="list-check" style="margin-top:16px;">
+              <li>Consolider les bases mathématiques</li>
+              <li>Lire les 4 premiers chapitres</li>
+              <li>Faire 2 exercices faciles par jour</li>
+              <li>Tenir un carnet d'erreurs</li>
+            </ul>
+            <a class="link-arrow" href="guide.html#niveaux" style="margin-top:6px;">Voir le parcours débutant →</a>
+          </div>
+
+          <div class="panel reveal" style="border-color:rgba(69,226,207,.3);">
+            <span class="pill cyan">Intermédiaire</span>
+            <h3 style="margin-top:14px;">Je m'entraîne</h3>
+            <p class="text-muted" style="font-size:.9rem;">Vous connaissez le programme de terminale et avez déjà goûté aux olympiades nationales.</p>
+            <ul class="list-check" style="margin-top:16px;">
+              <li>Attaquer les problèmes en 3 parties</li>
+              <li>Travailler l'expérimental</li>
+              <li>Un examen blanc par mois</li>
+              <li>Commencer les annales IPhO</li>
+            </ul>
+            <a class="link-arrow" href="problemes.html" style="margin-top:6px;">Voir les problèmes →</a>
+          </div>
+
+          <div class="panel reveal">
+            <span class="pill amber">Confirmé</span>
+            <h3 style="margin-top:14px;">Je vise une médaille</h3>
+            <p class="text-muted" style="font-size:.9rem;">Sélectionné ou proche de l'être. Vous cherchez la performance et la fiabilité.</p>
+            <ul class="list-check" style="margin-top:16px;">
+              <li>Annales complètes en temps limité</li>
+              <li>Estimation et ordres de grandeur</li>
+              <li>Rédaction sous contrainte de temps</li>
+              <li>Simulations d'épreuves expérimentales</li>
+            </ul>
+            <a class="link-arrow" href="examens.html" style="margin-top:6px;">Passer un examen blanc →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROGRAMME ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="split split-wide">
+          <div class="reveal">
+            <span class="eyebrow">Le programme</span>
+            <h2>Neuf domaines, une seule physique</h2>
+            <p>
+              Le syllabus de l'IPhO recouvre l'essentiel de la physique classique et
+              quelques indispensables modernes. Rien d'exotique : mais tout doit être
+              maîtrisé <em>en profondeur</em>, et relié aux autres domaines.
+            </p>
+            <ul class="list-plain" style="columns:2;column-gap:32px;">
+              <li>Mécanique</li>
+              <li>Ondes et acoustique</li>
+              <li>Thermodynamique</li>
+              <li>Électromagnétisme</li>
+              <li>Circuits et électronique</li>
+              <li>Optique</li>
+              <li>Physique quantique</li>
+              <li>Relativité restreinte</li>
+              <li>Expérimental et incertitudes</li>
+            </ul>
+            <a class="btn btn-ghost" href="cours.html" style="margin-top:12px;">Explorer le programme →</a>
+          </div>
+
+          <div class="reveal">
+            <div class="panel">
+              <div class="progress-meta">
+                <span>Votre première semaine</span>
+                <span><b data-pct>0 %</b></span>
+              </div>
+              <div class="progress-track" style="margin-bottom:16px;"><i data-bar></i></div>
+              <div class="check-list" data-progress="first-week">
+                <label class="check"><input type="checkbox" data-check="lire-guide"><span>Lire le guide complet</span></label>
+                <label class="check"><input type="checkbox" data-check="evaluer-niveau"><span>Évaluer mon niveau avec un problème</span></label>
+                <label class="check"><input type="checkbox" data-check="planning"><span>Générer mon planning</span></label>
+                <label class="check"><input type="checkbox" data-check="maths"><span>Vérifier mes prérequis mathématiques</span></label>
+                <label class="check"><input type="checkbox" data-check="carnet"><span>Ouvrir un carnet d'erreurs</span></label>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+                <span class="mono text-muted" style="font-size:.72rem;" data-count>0 / 5</span>
+                <button class="btn btn-ghost btn-sm" data-reset type="button">Réinitialiser</button>
+              </div>
+            </div>
+            <p class="text-muted" style="font-size:.8rem;margin-top:12px;">
+              Votre progression est enregistrée dans ce navigateur, sans compte.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CITATION / PRINCIPE ================= -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="panel reveal" style="padding:40px;background:linear-gradient(150deg,rgba(162,145,255,.08),rgba(69,226,207,.04));">
+          <div class="grid grid-3" style="align-items:center;">
+            <div style="grid-column:span 2;">
+              <span class="eyebrow amber">La règle d'or</span>
+              <h2 style="font-size:1.7rem;margin-bottom:.4em;">« Un problème résolu lentement et compris vaut dix problèmes survolés. »</h2>
+              <p class="text-muted" style="margin:0;">La préparation à l'IPhO se joue moins sur le volume que sur la qualité de l'analyse. Lisez l'énoncé deux fois, dessinez, identifiez les approximations, puis seulement calculez.</p>
+            </div>
+            <div style="text-align:right;">
+              <a class="btn btn-primary" href="problemes.html">Commencer un problème →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <span class="eyebrow">Prêt à commencer ?</span>
+          <h2>La physique ne se lit pas. Elle se pratique.</h2>
+          <p>
+            Ouvrez le guide, choisissez votre échéance, bloquez trois créneaux dans la
+            semaine. Le reste du parcours est déjà écrit — il ne manque que votre travail.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="guide.html">Lire le guide →</a>
+            
+            <a class="btn btn-ghost" href="ressources.html">Voir les ressources</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span>
+              <span class="brand-name">Orbite</span>
+              <span class="brand-sub">Prépa IPhO</span>
+            </span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique, du lycée au niveau international.</p>
+        </div>
+        <div>
+          <h4>Parcours</h4>
+          <ul>
+            <li><a href="guide.html">Guide complet</a></li>
+            
+            <li><a href="cours.html">Cours</a></li>
+            
+          </ul>
+        </div>
+        <div>
+          <h4>Entraînement</h4>
+          <ul>
+            <li><a href="problemes.html">Problèmes</a></li>
+            <li><a href="examens.html">Examens blancs</a></li>
+            <li><a href="ressources.html">Ressources</a></li>
+            <li><a href="cours.html#experimental">Expérimental</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Repères</h4>
+          <ul>
+            <li><a href="guide.html#format">Format des épreuves</a></li>
+            <li><a href="guide.html#syllabus">Syllabus</a></li>
+            <li><a href="guide.html#methode">Méthode de travail</a></li>
+            <li><a href="guide.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

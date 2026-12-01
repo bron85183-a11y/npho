@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mécanique — Cours IPhO | Orbite</title>
+  <meta name="description" content="Cours de mécanique pour l'IPhO : cinématique, lois de Newton, énergie, quantité de mouvement, gravitation, solide rigide, fluides et oscillateurs, avec un exemple résolu et les pièges classiques.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/exercises-data.js"></script>
+  <script defer src="assets/js/lesson-exercises.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide</a>
+                <a href="cours.html" class="active">Cours</a>
+                <a href="problemes.html">Problèmes</a>
+        <a href="examens.html">Examens blancs</a>
+        <a href="ressources.html">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:18px;">
+      <div class="container">
+        <span class="eyebrow">Cours · Chapitre 01</span>
+        <h1 class="display" style="max-width:780px;font-size:clamp(2.1rem,5vw,3.2rem);">Mécanique</h1>
+        <p class="lead">
+          Le chapitre le plus présent à l'IPhO, et celui qui structure toute la physique :
+          décrire un mouvement, identifier les forces, puis choisir entre bilan dynamique
+          et loi de conservation. Savoir <em>quand</em> utiliser l'un ou l'autre fait la
+          différence entre un calcul de trois lignes et trois pages.
+        </p>
+        <div class="lesson-meta">
+          <span class="pill cyan">Niveau : fondamental</span>
+          <span class="pill">≈ 2 h de lecture</span>
+          <span class="pill amber">Prérequis : dérivées, vecteurs</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container lesson-layout" style="padding-bottom:30px;">
+      <aside class="lesson-toc" aria-label="Sommaire du chapitre">
+        <span class="toc-label">Sommaire</span>
+        <ol>
+          <li><a href="#cinematique">Cinématique</a></li>
+          <li><a href="#newton">Lois de Newton</a></li>
+          <li><a href="#energie">Énergie et travail</a></li>
+          <li><a href="#quantite">Quantité de mouvement</a></li>
+          <li><a href="#gravitation">Gravitation</a></li>
+          <li><a href="#solide">Solide rigide</a></li>
+          <li><a href="#fluides">Fluides</a></li>
+          <li><a href="#oscillateurs">Oscillateurs</a></li>
+          <li><a href="#exemple">Exemple résolu</a></li>
+          <li><a href="#pieges">Pièges classiques</a></li>
+        </ol>
+        <div class="toc-progress">
+          <button class="btn btn-ghost btn-sm btn-block" data-print type="button">Imprimer le cours</button>
+        </div>
+      </aside>
+
+      <article class="lesson-article">
+        <div class="note">
+          <span class="note-tag">Objectifs du chapitre</span>
+          <p>À la fin, vous devez savoir : projeter un vecteur dans une base adaptée ; choisir entre Newton et la conservation de l'énergie ; traiter un choc ; écrire l'équation d'un oscillateur et lire sa solution ; expliquer un roulement sans glissement.</p>
+        </div>
+
+        <section id="cinematique">
+          <h2>1. Cinématique : décrire sans expliquer</h2>
+          <p>
+            La cinématique ne se demande pas <em>pourquoi</em> le mobile bouge, mais
+            <em>comment</em>. Trois grandeurs suffisent : position, vitesse, accélération.
+          </p>
+          <div class="formula-grid">
+            <div class="formula"><span class="f-name">Vitesse</span><span class="f-eq">\(\vec v=\dfrac{d\vec r}{dt}\)</span></div>
+            <div class="formula"><span class="f-name">Accélération</span><span class="f-eq">\(\vec a=\dfrac{d\vec v}{dt}=\dfrac{d^2\vec r}{dt^2}\)</span></div>
+            <div class="formula"><span class="f-name">Mouvement uniformément accéléré</span><span class="f-eq">\(v=v_0+at,\quad x=x_0+v_0t+\tfrac12at^2\)</span></div>
+            <div class="formula"><span class="f-name">Relation utile</span><span class="f-eq">\(v^2-v_0^2=2a\,(x-x_0)\)</span></div>
+          </div>
+
+          <h3>Choisir un repère</h3>
+          <p>
+            En mécanique, 80 % de la difficulté disparaît avec le bon repère. Pour un
+            mouvement circulaire, on utilise la base polaire \((\vec u_r,\vec u_\theta)\) :
+          </p>
+          <span class="eq">\[ \vec v = r\dot\theta\,\vec u_\theta, \qquad
+          \vec a = (\ddot r-r\dot\theta^2)\,\vec u_r + (r\ddot\theta+2\dot r\dot\theta)\,\vec u_\theta \]</span>
+          <p>
+            Pour un cercle de rayon constant, l'accélération se décompose en une composante
+            centripète \(v^2/R\) et une composante tangentielle \(dv/dt\). C'est le point de
+            départ de tout problème de looping, de satellite ou de centrifugeuse.
+          </p>
+
+          <h3>Le mouvement du projectile</h3>
+          <p>
+            Sans frottement, les deux axes sont indépendants. Avec \(v_0\) et un angle \(\alpha\) :
+          </p>
+          <span class="eq">\[ x = v_0\cos\alpha\,t, \qquad y = v_0\sin\alpha\,t - \tfrac12gt^2 \]</span>
+          <p>La portée sur sol horizontal vaut :</p>
+          <div class="formula-box">
+            <span class="f-label">Portée du projectile</span>
+            <span class="eq">\[ R = \frac{v_0^2\sin 2\alpha}{g} \]</span>
+          </div>
+          <p>
+            Elle est maximale pour \(\alpha=45^\circ\). Mais attention : en présence de
+            frottement, l'optimum descend vers \(35\)–\(40^\circ\). Un bon réflexe IPhO consiste
+            à vérifier ce genre de détail par une étude qualitative.
+          </p>
+
+          <div class="tip">
+            <span class="note-tag">Réflexe</span>
+            <p>Avant de dériver, demandez-vous si l'on peut intégrer directement : \(a(t)\) connu → deux intégrations ; \(a(x)\) connu → utiliser \(v\,dv = a\,dx\).</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>la cinematique decrit le mouvement sans s occuper des causes. On utilise position, vitesse et acceleration.</p>
+              <h4>Exemple concret</h4>
+              <p>une voiture demarre de 0 et atteint 100 km/h en 10 s. Son acceleration moyenne vaut 2.78 m/s2.</p>
+              <h4>Application</h4>
+              <p>estimez la distance parcourue pendant l acceleration.</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple : une voiture demarre de 0 et atteint 100 km/h en 10 s. Son acceleration moyenne vaut (100/3.6)/10 = 2.78 m/s2. La distance parcourue vaut 0.5 * 2.78 * 100 = 139 m.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#cinematique"></div>
+          </section>
+
+        <section id="newton">
+          <h2>2. Les lois de Newton</h2>
+          <p>Trois lois, mais une seule idée : les forces expliquent les variations de mouvement.</p>
+          <ol class="list-num">
+            <li><strong>Inertie.</strong> Sans force nette, un corps conserve son vecteur vitesse (dans un référentiel galiléen).</li>
+            <li><strong>Dynamique.</strong> \(\sum\vec F = m\vec a = d\vec p/dt\). C'est la loi de travail.</li>
+            <li><strong>Actions réciproques.</strong> \(\vec F_{A\to B}=-\vec F_{B\to A}\). Indispensable pour les systèmes de plusieurs corps.</li>
+          </ol>
+
+          <h3>Les forces à reconnaître immédiatement</h3>
+          <div class="table-wrap">
+            <table class="data compact">
+              <thead><tr><th>Force</th><th>Expression</th><th>Points d'attention</th></tr></thead>
+              <tbody>
+                <tr><td>Poids</td><td class="num">\(\vec P = m\vec g\)</td><td>Vertical, vers le bas ; \(g\) varie avec l'altitude.</td></tr>
+                <tr><td>Réaction normale</td><td class="num">\(\vec N \perp\) surface</td><td>Une réaction n'est pas toujours égale au poids.</td></tr>
+                <tr><td>Frottement sec</td><td class="num">\(f \le \mu N\)</td><td>Statique puis cinétique ; toujours opposé au mouvement relatif.</td></tr>
+                <tr><td>Ressort</td><td class="num">\(\vec F=-k\vec x\)</td><td>\(x\) mesuré depuis la longueur au repos.</td></tr>
+                <tr><td>Tension</td><td class="num">\(\vec T\) le long du fil</td><td>Le fil transmet, mais ne pousse jamais.</td></tr>
+                <tr><td>Traînée fluide</td><td class="num">\(\vec F=-\lambda\vec v\) ou \(-kv^2\hat v\)</td><td>Laminaire en \(v\), turbulent en \(v^2\).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Référentiels non galiléens</h3>
+          <p>
+            Dans un référentiel accéléré, on peut garder la loi de Newton en ajoutant des
+            <strong>forces d'inertie</strong> :
+          </p>
+          <span class="eq">\[ \vec F_{\text{inertie}} = -m\vec a_{\text{réf}} \quad (\text{translation}), \qquad
+          \vec F_{ie} = m\omega^2\vec r, \quad \vec F_{ic} = -2m\vec\omega\times\vec v \]</span>
+          <p>
+            La force centrifuge et la force de Coriolis sont des outils de modélisation, pas
+            des forces « réelles ». C'est néanmoins ainsi qu'on traite un manège, un pendule
+            de Foucault ou la météorologie.
+          </p>
+          <div class="warn">
+            <span class="note-tag">Piège</span>
+            <p>Ne mélangez jamais référentiel galiléen et non galiléen dans un même bilan. Écrivez en tête de copie : « Dans le référentiel terrestre supposé galiléen… ».</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>la dynamique relie les forces au mouvement par la deuxieme loi de Newton.</p>
+              <h4>Exemple concret</h4>
+              <p>une masse de 2 kg sur une table avec frottement 0.3. La force de frottement vaut 5.89 N.</p>
+              <h4>Application</h4>
+              <p>quelle force faut-il appliquer pour faire glisser la masse ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple : une masse de 2 kg sur une table avec un coefficient de frottement 0.3. La force de frottement vaut 0.3 * 2 * 9.81 = 5.89 N. Pour la faire glisser, il faut appliquer plus de 5.89 N.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#newton"></div>
+          </section>
+
+        <section id="energie">
+          <h2>3. Énergie et travail</h2>
+          <p>L'approche énergétique évite souvent de connaître la chronologie du mouvement.</p>
+          <div class="formula-grid">
+            <div class="formula"><span class="f-name">Travail d'une force</span><span class="f-eq">\(W=\int \vec F\cdot d\vec r\)</span></div>
+            <div class="formula"><span class="f-name">Puissance</span><span class="f-eq">\(P=\vec F\cdot\vec v\)</span></div>
+            <div class="formula"><span class="f-name">Théorème de l'énergie cinétique</span><span class="f-eq">\(\Delta E_c = W_{\text{toutes forces}}\)</span></div>
+            <div class="formula"><span class="f-name">Énergie mécanique</span><span class="f-eq">\(E_m=E_c+E_p\)</span></div>
+          </div>
+
+          <h3>Forces conservatives et potentiel</h3>
+          <p>
+            Une force est conservative si son travail ne dépend pas du chemin. On définit
+            alors une énergie potentielle telle que \(\vec F=-\vec\nabla E_p\), soit en une
+            dimension \(F=-dE_p/dx\). Les forces de frottement ne sont pas conservatives :
+            elles dissipent de l'énergie.
+          </p>
+          <div class="table-wrap">
+            <table class="data compact">
+              <thead><tr><th>Interaction</th><th>Énergie potentielle</th></tr></thead>
+              <tbody>
+                <tr><td>Pesanteur (près du sol)</td><td class="num">\(E_p=mgh\)</td></tr>
+                <tr><td>Gravitation</td><td class="num">\(E_p=-GMm/r\)</td></tr>
+                <tr><td>Ressort</td><td class="num">\(E_p=\tfrac12kx^2\)</td></tr>
+                <tr><td>Coulomb</td><td class="num">\(E_p=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r}\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Le puits de potentiel : lire un graphe</h3>
+          <p>
+            Tracer \(E_p(x)\) est l'un des gestes les plus utiles en mécanique. Un minimum
+            local correspond à une position d'équilibre stable ; un maximum à un équilibre
+            instable. Au voisinage d'un minimum, on peut approcher la courbe par une
+            parabole, ce qui redonne un oscillateur harmonique de raideur \(k=E_p''(x_0)\).
+          </p>
+          <div class="key-result">
+            <strong>Méthode.</strong> Position d'équilibre : \(dE_p/dx=0\). Stabilité : \(d^2E_p/dx^2>0\). Fréquence des petites oscillations : \(\omega=\sqrt{E_p''(x_0)/m}\).
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>l energie se conserve en l absence de frottement. On convertit energie potentielle en cinetique.</p>
+              <h4>Exemple concret</h4>
+              <p>une balle de 0.5 kg lachee de 10 m. En bas, v = 14 m/s.</p>
+              <h4>Application</h4>
+              <p>que se passe-t-il si on double la hauteur ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple : une balle de 0.5 kg lachee de 10 m. Son energie potentielle initiale vaut 0.5 * 9.81 * 10 = 49 J. En bas, toute cette energie est cinetique : 0.5 * 0.5 * v2 = 49, donc v = 14 m/s.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#energie"></div>
+          </section>
+
+        <section id="quantite">
+          <h2>4. Quantité de mouvement et collisions</h2>
+          <p>
+            La quantité de mouvement \(\vec p=m\vec v\) est conservée pour un système isolé,
+            même quand l'énergie mécanique ne l'est pas. C'est l'outil des chocs.
+          </p>
+          <span class="eq">\[ \sum_i m_i\vec v_i = \sum_i m_i\vec v_i^{\,'} \]</span>
+
+          <h3>Les trois types de chocs</h3>
+          <ul class="list-plain">
+            <li><strong>Élastique :</strong> énergie cinétique conservée. Pour deux masses en 1D :
+              \[ v_1'=\frac{m_1-m_2}{m_1+m_2}v_1+\frac{2m_2}{m_1+m_2}v_2. \]</li>
+            <li><strong>Inélastique :</strong> les corps restent liés, énergie dissipée maximale compatible avec la conservation de \(\vec p\).</li>
+            <li><strong>Explosion :</strong> l'énergie interne augmente l'énergie cinétique, mais \(\vec p\) reste constante.</li>
+          </ul>
+          <p>
+            Dans le référentiel du centre de masse, un choc élastique se lit immédiatement :
+            chaque particule repart avec la même vitesse qu'à l'arrivée, en sens opposé.
+            C'est souvent le moyen le plus rapide de résoudre un problème à deux corps.
+          </p>
+
+          <div class="formula-box">
+            <span class="f-label">Centre de masse</span>
+            <span class="eq">\[ \vec R = \frac{\sum m_i\vec r_i}{\sum m_i}, \qquad
+            \vec P = M\vec V_{\!cm} \]</span>
+          </div>
+
+          <h3>Fusée et propulsion</h3>
+          <p>
+            À partir de la conservation de la quantité de mouvement pour un système à masse
+            variable, on obtient l'équation de Tsiolkovski :
+          </p>
+          <span class="eq">\[ \Delta v = v_e \ln\frac{m_0}{m_f} \]</span>
+          <p>
+            où \(v_e\) est la vitesse d'éjection relative. Ce résultat revient régulièrement
+            dans les problèmes de propulsion.
+          </p>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>la quantite de mouvement se conserve dans un choc. On l utilise pour les collisions.</p>
+              <h4>Exemple concret</h4>
+              <p>une voiture de 1000 kg a 20 m/s. Pour l arreter en 5 s, il faut 4000 N.</p>
+              <h4>Application</h4>
+              <p>et si la voiture est deux fois plus lourde ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple : une voiture de 1000 kg a 20 m/s. Sa quantite de mouvement vaut 20 000 kg.m/s. Pour l arreter en 5 s, il faut une force de 4000 N.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#quantite"></div>
+          </section>
+
+        <section id="gravitation">
+          <h2>5. Gravitation et mouvements orbitaux</h2>
+          <span class="eq">\[ \vec F = -G\frac{m_1m_2}{r^2}\,\vec u_r \]</span>
+          <p>
+            Le mouvement à force centrale est plan et conserve le moment cinétique
+            \(L=mr^2\dot\theta\). Pour une orbite circulaire de rayon \(r\) :
+          </p>
+          <div class="formula-grid">
+            <div class="formula"><span class="f-name">Vitesse orbitale</span><span class="f-eq">\(v=\sqrt{GM/r}\)</span></div>
+            <div class="formula"><span class="f-name">Période</span><span class="f-eq">\(T=2\pi\sqrt{r^3/GM}\)</span></div>
+            <div class="formula"><span class="f-name">Vitesse de libération</span><span class="f-eq">\(v_L=\sqrt{2GM/r}\)</span></div>
+            <div class="formula"><span class="f-name">Énergie orbitale</span><span class="f-eq">\(E=-GMm/2r\)</span></div>
+          </div>
+
+          <h3>Les lois de Kepler</h3>
+          <ol class="list-num">
+            <li>Les orbites sont des ellipses dont le Soleil occupe un foyer.</li>
+            <li>Les aires balayées sont proportionnelles aux temps (moment cinétique constant).</li>
+            <li>\(T^2/a^3 = 4\pi^2/(GM)\), valable pour tout corps central.</li>
+          </ol>
+
+          <h3>L'équation de la vis-viva</h3>
+          <p>Très utile pour les orbites elliptiques, elle donne la vitesse à toute distance :</p>
+          <span class="eq">\[ v^2 = GM\left(\frac{2}{r}-\frac{1}{a}\right) \]</span>
+          <p>
+            Vérification : pour \(r=a\) (orbite circulaire), on retrouve \(v^2=GM/a\) ;
+            pour \(r\to\infty\) avec \(E=0\), on retrouve \(v\to0\).
+          </p>
+          <div class="tip">
+            <span class="note-tag">Astuce IPhO</span>
+            <p>Un transfert de Hohmann se traite avec deux demi-ellipses. Le point de manœuvre est toujours à l'apside : la vitesse y est tangentielle, donc un simple changement de norme suffit.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>la gravitation universelle attire deux masses. Les satellites orbitent en equilibre.</p>
+              <h4>Exemple concret</h4>
+              <p>un satellite a 400 km d altitude orbite a 7670 m/s.</p>
+              <h4>Application</h4>
+              <p>que se passe-t-il si on double l altitude ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple : un satellite a 400 km d altitude. Son rayon orbital vaut 6371 + 400 = 6771 km. Sa vitesse vaut sqrt(GM/r) = sqrt(3.986e14 / 6.771e6) = 7670 m/s.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#gravitation"></div>
+          </section>
+
+        <section id="solide">
+          <h2>6. Solide rigide en rotation</h2>
+          <p>Pour un solide, la loi de Newton se complète par une loi des moments :</p>
+          <span class="eq">\[ \sum \vec M_O(\vec F) = J_O\,\ddot\theta \]</span>
+          <p>
+            où \(J_O=\int r^2\,dm\) est le moment d'inertie par rapport à l'axe. Le théorème
+            de Huygens permet de le décaler :
+          </p>
+          <span class="eq">\[ J_O = J_G + md^2 \]</span>
+
+          <div class="table-wrap">
+            <table class="data compact">
+              <caption>Moments d'inertie à connaître</caption>
+              <thead><tr><th>Solide</th><th>Axe</th><th>\(J\)</th></tr></thead>
+              <tbody>
+                <tr><td>Tige de longueur \(L\)</td><td>Médiatrice</td><td class="num">\(\frac{1}{12}mL^2\)</td></tr>
+                <tr><td>Tige de longueur \(L\)</td><td>Extrémité</td><td class="num">\(\frac13mL^2\)</td></tr>
+                <tr><td>Disque / cylindre plein</td><td>Axe de révolution</td><td class="num">\(\frac12mR^2\)</td></tr>
+                <tr><td>Anneau / cylindre creux</td><td>Axe de révolution</td><td class="num">\(mR^2\)</td></tr>
+                <tr><td>Sphère pleine</td><td>Diamètre</td><td class="num">\(\frac25mR^2\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Roulement sans glissement</h3>
+          <p>
+            Condition cinématique : \(v_G=R\omega\). En roulant sur un plan incliné, la
+            combinaison translation + rotation donne :
+          </p>
+          <span class="eq">\[ a = \frac{g\sin\theta}{1+\dfrac{J}{mR^2}} \]</span>
+          <p>
+            Une sphère pleine descend donc plus vite qu'un cylindre, lui-même plus rapide
+            qu'un anneau. Ce résultat ne dépend ni de la masse ni du rayon : c'est un
+            classique des exercices de comparaison.
+          </p>
+          <div class="warn">
+            <span class="note-tag">Piège</span>
+            <p>Le point de contact est instantanément immobile, donc le frottement de contact ne fournit aucun travail dans un roulement sans glissement. Il peut néanmoins être non nul et transmettre de l'énergie cinétique de rotation.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>un solide rigide tourne autour d un axe. Le moment d inertie mesure la resistance a la rotation.</p>
+              <h4>Exemple concret</h4>
+              <p>un cylindre de 1 kg et 0.1 m de rayon roule avec a = 3.27 m/s2.</p>
+              <h4>Application</h4>
+              <p>comparez avec un objet qui glisse sans frottement.</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple : un cylindre de 1 kg et de rayon 0.1 m roule sur un plan incline de 30 deg. Son acceleration vaut (2/3) * g * sin(30) = 3.27 m/s2.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#solide"></div>
+          </section>
+
+        <section id="fluides">
+          <h2>7. Mécanique des fluides</h2>
+          <p>Deux régimes à distinguer : l'hydrostatique et l'écoulement.</p>
+          <div class="formula-grid">
+            <div class="formula"><span class="f-name">Pression</span><span class="f-eq">\(p=F/S\)</span></div>
+            <div class="formula"><span class="f-name">Pression hydrostatique</span><span class="f-eq">\(p=p_0+\rho gz\)</span></div>
+            <div class="formula"><span class="f-name">Archimède</span><span class="f-eq">\(\vec F_A=-\rho_{\text{fluide}}V_{\text{immergé}}\,\vec g\)</span></div>
+            <div class="formula"><span class="f-name">Débit volumique</span><span class="f-eq">\(Q_v=Sv\)</span></div>
+          </div>
+
+          <h3>Bernoulli</h3>
+          <p>Pour un fluide incompressible, parfait, en écoulement permanent :</p>
+          <span class="eq">\[ p+\tfrac12\rho v^2+\rho gz=\text{cste} \]</span>
+          <p>
+            Elle traduit la conservation de l'énergie mécanique par unité de volume. Elle
+            explique l'effet Venturi (pression plus faible là où la vitesse est plus grande)
+            et fournit la vitesse d'écoulement par un orifice : \(v=\sqrt{2gh}\).
+          </p>
+
+          <h3>Viscosité et pertes de charge</h3>
+          <p>
+            Pour un écoulement laminaire dans un tube de rayon \(R\) et de longueur \(L\),
+            la loi de Poiseuille s'écrit :
+          </p>
+          <span class="eq">\[ Q_v = \frac{\pi R^4\,\Delta p}{8\eta L} \]</span>
+          <p>
+            La dépendance en \(R^4\) est spectaculaire : diviser le rayon par deux divise le
+            débit par seize. Le nombre de Reynolds \(Re=\rho vD/\eta\) indique si
+            l'écoulement reste laminaire (typiquement \(Re<2000\)).
+          </p>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>un fluide exerce une poussee d Archimede. Bernoulli relie pression et vitesse.</p>
+              <h4>Exemple concret</h4>
+              <p>un objet de 5 kg et 0.01 m3 flotte dans l eau.</p>
+              <h4>Application</h4>
+              <p>que se passe-t-il si on immerge l objet completement ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple : un objet de volume 0.01 m3 et de masse 5 kg flotte dans l eau. La poussée d Archimede vaut 1000 * 0.01 * 9.81 = 98.1 N. Le poids vaut 49 N. L objet flotte car la poussee > poids.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#fluides"></div>
+          </section>
+
+        <section id="oscillateurs">
+          <h2>8. Oscillateurs</h2>
+          <p>
+            Chaque fois qu'un système est ramené vers un équilibre stable par une force
+            proportionnelle à l'écart, il oscille. C'est le modèle le plus réutilisé de
+            toute la physique.
+          </p>
+          <div class="formula-box">
+            <span class="f-label">Oscillateur harmonique</span>
+            <span class="eq">\[ \ddot x+\omega_0^2 x=0 \quad\Rightarrow\quad x(t)=A\cos(\omega_0 t+\varphi) \]</span>
+          </div>
+          <p>Avec, par exemple, \(\omega_0=\sqrt{k/m}\) pour un ressort et \(\omega_0=\sqrt{g/L}\) pour un pendule simple.</p>
+
+          <h3>Amortissement et forçage</h3>
+          <p>Avec frottement fluide linéaire et force excitatrice :</p>
+          <span class="eq">\[ \ddot x+2\gamma\dot x+\omega_0^2x=\frac{F_0}{m}\cos(\omega t) \]</span>
+          <p>
+            Le régime libre est pseudo-périodique si \(\gamma<\omega_0\), avec
+            \(\omega=\sqrt{\omega_0^2-\gamma^2}\). En régime forcé, l'amplitude vaut :
+          </p>
+          <span class="eq">\[ A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+4\gamma^2\omega^2}} \]</span>
+          <p>
+            Elle est maximale au voisinage de \(\omega_0\) : c'est la résonance. Le facteur de
+            qualité \(Q=\omega_0/(2\gamma)\) mesure l'acuité du pic.
+          </p>
+
+          <div class="formula-grid">
+            <div class="formula"><span class="f-name">Pendule simple</span><span class="f-eq">\(T=2\pi\sqrt{L/g}\)</span></div>
+            <div class="formula"><span class="f-name">Pendule élastique</span><span class="f-eq">\(T=2\pi\sqrt{m/k}\)</span></div>
+            <div class="formula"><span class="f-name">Pendule physique</span><span class="f-eq">\(T=2\pi\sqrt{J/(mgd)}\)</span></div>
+            <div class="formula"><span class="f-name">Circuit LC (analogue)</span><span class="f-eq">\(\omega_0=1/\sqrt{LC}\)</span></div>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>un oscillateur harmonique a une periode independante de l amplitude (petites oscillations).</p>
+              <h4>Exemple concret</h4>
+              <p>un pendule de 1 m a une periode de 2.0 s sur Terre.</p>
+              <h4>Application</h4>
+              <p>quelle est la periode sur la Lune ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple : un pendule de 1 m. Sa periode vaut 2 * pi * sqrt(1/9.81) = 2.0 s. Sur la Lune (g = 1.62), la periode vaut 2 * pi * sqrt(1/1.62) = 4.94 s.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#oscillateurs"></div>
+          </section>
+
+        <section id="exemple">
+          <h2>9. Exemple résolu : le looping</h2>
+          <p>
+            <strong>Énoncé.</strong> Un wagonnet de masse \(m\) part d'une hauteur \(h\) sur un
+            rail qui se termine par une boucle verticale de rayon \(R\). Frottements
+            négligés. Quelle hauteur minimale \(h\) permet de faire le tour sans décrocher ?
+          </p>
+
+          <h3>Étape 1 — Condition de non-décrochage</h3>
+          <p>
+            Au sommet de la boucle, les forces sont le poids et la réaction du rail, toutes
+            deux vers le bas. La résultante fournit l'accélération centripète :
+          </p>
+          <span class="eq">\[ mg+N = m\frac{v_{\text{haut}}^2}{R} \]</span>
+          <p>
+            Le contact est maintenu tant que \(N\ge0\). La vitesse minimale correspond à
+            \(N=0\), soit :
+          </p>
+          <span class="eq">\[ v_{\text{haut}}^2 = gR \]</span>
+
+          <h3>Étape 2 — Conservation de l'énergie</h3>
+          <p>
+            Entre le point de départ (vitesse nulle, altitude \(h\)) et le sommet (altitude
+            \(2R\)), l'énergie mécanique se conserve :
+          </p>
+          <span class="eq">\[ mgh = mg(2R)+\tfrac12mv_{\text{haut}}^2 \]</span>
+          <p>En remplaçant \(v_{\text{haut}}^2=gR\) :</p>
+          <div class="key-result">
+            \[ h_{\min}=2R+\frac{R}{2}=\frac{5R}{2} \]
+          </div>
+
+          <h3>Étape 3 — Vérifications</h3>
+          <ul class="list-check">
+            <li><strong>Dimensions :</strong> \(h\) et \(R\) sont des longueurs, cohérent.</li>
+            <li><strong>Cas limite :</strong> si \(R\to0\), \(h_{\min}\to0\), cohérent.</li>
+            <li><strong>Ordre de grandeur :</strong> pour \(R=5\) m, il faut \(h=12{,}5\) m, soit environ 2,5 fois le rayon. Plausible.</li>
+            <li><strong>Sens physique :</strong> sans la condition \(v^2=gR\), on aurait trouvé \(h=2R\), insuffisant car le wagon décroche.</li>
+          </ul>
+          <div class="tip">
+            <span class="note-tag">Variante IPhO</span>
+            <p>Avec frottement, il faut ajouter le travail dissipé : \(mgh = mg(2R)+\tfrac12mv^2+W_f\). La condition \(N\ge0\) reste inchangée. On peut alors demander la fraction d'énergie perdue maximale admissible — un grand classique.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>le looping illustre la combinaison energie et dynamique.</p>
+              <h4>Exemple concret</h4>
+              <p>a la position la plus haute, v2 >= gR. Si R = 10 m, v >= 9.9 m/s.</p>
+              <h4>Application</h4>
+              <p>quelle hauteur minimale faut-il pour ne pas decrocher ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple : le looping. A la position la plus haute, la condition de non-decrochage est v2 >= gR. Si R = 10 m, il faut v >= sqrt(98.1) = 9.9 m/s.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#exemple"></div>
+          </section>
+
+        <section id="pieges">
+          <h2>10. Pièges classiques</h2>
+          <ul class="list-cross">
+            <li>Confondre vitesse et accélération : une vitesse nulle n'implique pas une accélération nulle (sommet d'un projectile).</li>
+            <li>Oublier que la réaction normale n'est pas toujours \(mg\cos\theta\) : cela dépend du mouvement.</li>
+            <li>Appliquer la conservation de l'énergie mécanique en présence de frottement.</li>
+            <li>Utiliser \(T=2\pi\sqrt{L/g}\) pour de grandes amplitudes : l'erreur dépasse 1 % dès \(20^\circ\).</li>
+            <li>Négliger le moment cinétique dans un choc avec rotation.</li>
+            <li>Écrire \(\vec F=m\vec v\) au lieu de \(m\vec a\).</li>
+            <li>Dans un référentiel tournant, oublier Coriolis dans un problème de longue durée.</li>
+          </ul>
+
+          <div class="panel" style="margin-top:26px;">
+            <h3 style="margin-top:0;">À retenir</h3>
+            <ul class="list-check">
+              <li>Un bon schéma et un bon repère valent mieux qu'une formule supplémentaire.</li>
+              <li>Choisir entre Newton et l'énergie selon ce que l'on cherche : durée → Newton ; vitesse ou position → énergie.</li>
+              <li>Les collisions se traitent dans le référentiel du centre de masse.</li>
+              <li>Tout système au voisinage d'un équilibre stable est un oscillateur harmonique.</li>
+            </ul>
+          </div>
+
+          <div class="lesson-nav">
+            <a class="btn btn-ghost" href="cours.html">← Tous les cours</a>
+            <a class="btn btn-primary" href="cours-electromagnetisme.html">Chapitre suivant : électromagnétisme →</a>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>les pieges classiques coutent des points. Masse vs poids, radians vs degres.</p>
+              <h4>Exemple concret</h4>
+              <p>une masse de 2 kg a un poids de 19.6 N. Ne pas confondre !</p>
+              <h4>Application</h4>
+              <p>dans quelle unite s exprime la pulsation omega ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Piege classique : confondre masse et poids. La masse est en kg, le poids est en N (P = mg).</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-mecanique.html#pieges"></div>
+          </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique.</p>
+        </div>
+        <div><h4>Parcours</h4><ul><li><a href="guide.html">Guide complet</a></li><li><a href="cours.html">Cours</a></li></ul></div>
+        <div><h4>Entraînement</h4><ul><li><a href="problemes.html">Problèmes</a></li><li><a href="examens.html">Examens blancs</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="cours.html#experimental">Expérimental</a></li></ul></div>
+        <div><h4>Repères</h4><ul><li><a href="guide.html#format">Format</a></li><li><a href="guide.html#syllabus">Syllabus</a></li><li><a href="guide.html#methode">Méthode</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

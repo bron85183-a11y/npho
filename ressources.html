@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ressources — Orbite, préparation IPhO</title>
+  <meta name="description" content="Ressources triées pour préparer l'IPhO : livres de physique, annales officielles, sites, outils de calcul et vidéos.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide</a>
+                <a href="cours.html">Cours</a>
+                <a href="problemes.html">Problèmes</a>
+        <a href="examens.html">Examens blancs</a>
+        <a href="ressources.html" class="active">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:34px;">
+      <div class="container">
+        <span class="eyebrow">Ressources · Triées et commentées</span>
+        <h1 class="display" style="max-width:860px;">Les bons outils,<br>au bon moment.</h1>
+        <p class="lead">
+          Une sélection de livres, annales, sites, outils de calcul et chaînes vidéo,
+          classés par niveau et par usage. Privilégiez la profondeur à la quantité :
+          un bon livre suffit.
+        </p>
+      </div>
+    </section>
+
+    <!-- LIVRES -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Livres</span>
+          <h2>Les références qui comptent</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="panel">
+            <h3 style="margin-top:0;">Niveau fondations</h3>
+            <ul class="list-plain" style="font-size:.9rem;">
+              <li><strong>Physique, tout-en-un MPSI/PCSI</strong> (Dunod) — le cours de référence pour consolider les bases.</li>
+              <li><strong>Mécanique, cours et exercices</strong> (H. Gié) — très progressif, nombreux exercices corrigés.</li>
+              <li><strong>Thermodynamique</strong> (R. Taillet) — clair et complet.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;">Niveau olympiade</h3>
+            <ul class="list-plain" style="font-size:.9rem;">
+              <li><strong>Problems in General Physics</strong> (Irodov) — la bible des problèmes longs, indispensable.</li>
+              <li><strong>Physics for Scientists and Engineers</strong> (Serway) — pour les fondements et les applications.</li>
+              <li><strong>Aptitude Test Problems in Physics</strong> (Krotov) — problèmes courts et astucieux.</li>
+              <li><strong>200 Puzzling Physics Problems</strong> (Gnadig) — pour l'intuition et les ordres de grandeur.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;">Expérimental</h3>
+            <ul class="list-plain" style="font-size:.9rem;">
+              <li><strong>Guide de l'expérimentateur</strong> — protocoles, incertitudes, régression.</li>
+              <li><strong>An Introduction to Error Analysis</strong> (Taylor) — la référence sur les incertitudes.</li>
+              <li><strong>Précis de métrologie</strong> — pour les conventions et les bonnes pratiques.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;">Mathématiques</h3>
+            <ul class="list-plain" style="font-size:.9rem;">
+              <li><strong>Mathématiques pour la physique</strong> (Taillet) — dérivées, intégrales, équations différentielles.</li>
+              <li><strong>Advanced Engineering Mathematics</strong> (Erwin Kreyszig) — référence pour les outils avancés.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNALES -->
+    <section class="section-sm bg-2">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Annales</span>
+          <h2>Les épreuves officielles</h2>
+          <p>Travaillez les annales par thème d'abord, puis en conditions réelles. Le site officiel de l'IPhO publie les énoncés et les solutions.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="panel">
+            <h3 style="margin-top:0;">Site officiel</h3>
+            <p style="font-size:.9rem;">Le site de l'IPhO (<a href="https://www.ipho-new.org/" target="_blank" rel="noopener">ipho-new.org</a>) publie les énoncés, solutions et résultats de toutes les éditions récentes.</p>
+            <p style="font-size:.9rem;">Les annales sont la source la plus fidèle du style et du niveau attendus. Commencez par les cinq dernières éditions.</p>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;">Comment les utiliser</h3>
+            <ul class="list-check" style="font-size:.9rem;">
+              <li>Lisez l'énoncé en entier avant de calculer.</li>
+              <li>Tentez le problème seul pendant 45 min.</li>
+              <li>Comparez avec le corrigé officiel.</li>
+              <li>Notez les idées manquantes dans le carnet d'erreurs.</li>
+              <li>Refaite le problème une semaine plus tard.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note" style="margin-top:22px;">
+          <span class="note-tag">Conseil</span>
+          <p>Ne vous contentez pas de lire les solutions : une annale lue sans travail actif n'apporte presque rien. Visez deux annales complètes par mois en phase d'intensification.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SITES -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Sites et outils</span>
+          <h2>Sur le web</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="panel">
+            <h3 style="margin-top:0;">Cours et exercices</h3>
+            <ul class="list-plain" style="font-size:.88rem;">
+              <li><a href="https://physique.ostralo.net/" target="_blank" rel="noopener">Physique (Ostralo)</a> — cours et exercices de prépa.</li>
+              <li><a href="https://www.femto-physique.fr/" target="_blank" rel="noopener">Femto-physique</a> — cours détaillés et simulations.</li>
+              <li><a href="https://www.khanacademy.org/science/physics" target="_blank" rel="noopener">Khan Academy</a> — pour consolider les bases.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;">Problèmes et olympiades</h3>
+            <ul class="list-plain" style="font-size:.88rem;">
+              <li><a href="https://www.ipho-new.org/" target="_blank" rel="noopener">IPhO officiel</a> — énoncés et résultats.</li>
+              <li><a href="https://www.artofproblemsolving.com/" target="_blank" rel="noopener">Art of Problem Solving</a> — communauté et problèmes.</li>
+              <li><a href="https://brilliant.org/" target="_blank" rel="noopener">Brilliant</a> — problèmes interactifs.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;">Outils de calcul</h3>
+            <ul class="list-plain" style="font-size:.88rem;">
+              <li><strong>Python + numpy/scipy</strong> — pour les simulations et régressions.</li>
+              <li><strong>GeoGebra</strong> — pour les graphiques et la géométrie.</li>
+              <li><strong>Wolfram Alpha</strong> — pour vérifier des calculs symboliques.</li>
+              <li><strong>Desmos</strong> — pour tracer des fonctions rapidement.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDÉOS -->
+    <section class="section-sm bg-2">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Vidéos</span>
+          <h2>Pour visualiser</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="panel">
+            <h3 style="margin-top:0;">Chaînes recommandées</h3>
+            <ul class="list-plain" style="font-size:.88rem;">
+              <li><strong>3Blue1Brown</strong> — pour l'intuition mathématique et physique.</li>
+              <li><strong>Physics Girl</strong> — expériences et phénomènes.</li>
+              <li><strong>MIT OpenCourseWare</strong> — cours universitaires complets.</li>
+              <li><strong>CrashCourse Physics</strong> — révisions rapides.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;">Comment les utiliser</h3>
+            <p style="font-size:.9rem;">Les vidéos sont un complément, pas un substitut. Regardez-les après avoir tenté un problème, pour comprendre une idée manquante, puis refaites le calcul de mémoire.</p>
+            <div class="warn" style="margin-top:14px;">
+              <span class="note-tag">Attention</span>
+              <p style="font-size:.86rem;margin:0;">Ne tombez pas dans la consommation passive. Une vidéo regardée sans travail actif donne une illusion de compréhension.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <span class="eyebrow">Poursuivre</span>
+          <h2 style="font-size:1.7rem;">La physique ne se lit pas. Elle se pratique.</h2>
+          <p>Revenez aux problèmes et aux examens blancs pour ancrer ce que vous venez de découvrir.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="problemes.html">Voir les problèmes →</a>
+            <a class="btn btn-ghost" href="examens.html">Passer un examen blanc</a>
+            <a class="btn btn-ghost" href="cours.html">Revoir les cours</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique.</p>
+        </div>
+        <div><h4>Parcours</h4><ul><li><a href="guide.html">Guide complet</a></li><li><a href="cours.html">Cours</a></li></ul></div>
+        <div><h4>Entraînement</h4><ul><li><a href="problemes.html">Problèmes</a></li><li><a href="examens.html">Examens blancs</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="cours.html#experimental">Expérimental</a></li></ul></div>
+        <div><h4>Repères</h4><ul><li><a href="guide.html#format">Format</a></li><li><a href="guide.html#syllabus">Syllabus</a></li><li><a href="guide.html#methode">Méthode</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

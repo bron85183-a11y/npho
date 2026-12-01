@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thermodynamique — Cours IPhO | Orbite</title>
+  <meta name="description" content="Cours de thermodynamique pour l'IPhO : gaz parfaits, premier et second principes, entropie, cycles de Carnot, transferts thermiques et changements d'état, avec exemple résolu.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/exercises-data.js"></script>
+  <script defer src="assets/js/lesson-exercises.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide</a>
+                <a href="cours.html" class="active">Cours</a>
+                <a href="problemes.html">Problèmes</a>
+        <a href="examens.html">Examens blancs</a>
+        <a href="ressources.html">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:18px;">
+      <div class="container">
+        <span class="eyebrow">Cours · Chapitre 03</span>
+        <h1 class="display" style="max-width:820px;font-size:clamp(2.1rem,5vw,3.2rem);">Thermodynamique</h1>
+        <p class="lead">
+          Le chapitre où l'on ne peut pas se contenter de calculer : il faut interpréter.
+          Un résultat thermodynamique juste mais physiquement absurde (rendement supérieur
+          à celui de Carnot, chaleur qui remonte spontanément) est un résultat faux.
+        </p>
+        <div class="lesson-meta">
+          <span class="pill cyan">Niveau : fondamental</span>
+          <span class="pill">≈ 2 h de lecture</span>
+          <span class="pill amber">Prérequis : gaz parfaits, intégrales</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container lesson-layout" style="padding-bottom:30px;">
+      <aside class="lesson-toc" aria-label="Sommaire du chapitre">
+        <span class="toc-label">Sommaire</span>
+        <ol>
+          <li><a href="#gaz">Gaz parfaits</a></li>
+          <li><a href="#premier">Premier principe</a></li>
+          <li><a href="#second">Second principe</a></li>
+          <li><a href="#transferts">Transferts thermiques</a></li>
+          <li><a href="#phases">Changements d'état</a></li>
+          <li><a href="#exemple">Exemple résolu</a></li>
+          <li><a href="#pieges">Pièges classiques</a></li>
+        </ol>
+        <div class="toc-progress">
+          <button class="btn btn-ghost btn-sm btn-block" data-print type="button">Imprimer le cours</button>
+        </div>
+      </aside>
+
+      <article class="lesson-article">
+        <div class="note">
+          <span class="note-tag">Objectifs du chapitre</span>
+          <p>Savoir choisir la transformation adaptée, calculer un travail et une variation d'entropie, comparer un rendement à celui de Carnot, et modéliser une conduction thermique simple.</p>
+        </div>
+
+        <section id="gaz">
+          <h2>1. Le gaz parfait</h2>
+          <p>
+            Le gaz parfait est un modèle : molécules ponctuelles, sans interaction à distance,
+            chocs élastiques. Il décrit remarquablement bien les gaz réels à faible pression.
+          </p>
+          <span class="eq">\[ PV=nRT=Nk_BT \]</span>
+          <p>La théorie cinétique relie la pression à l'agitation microscopique :</p>
+          <span class="eq">\[ P=\frac13\frac{N}{V}m\langle v^2\rangle,\qquad
+          \langle E_c\rangle=\frac32k_BT,\qquad v_{\text{rms}}=\sqrt{\frac{3k_BT}{m}} \]</span>
+
+          <h3>Degrés de liberté et capacité calorifique</h3>
+          <p>
+            Chaque degré de liberté quadratique porte une énergie moyenne \(\tfrac12k_BT\).
+            Pour \(n\) moles :
+          </p>
+          <span class="eq">\[ U=\frac{f}{2}nRT,\qquad C_V=\frac{f}{2}R,\qquad \gamma=\frac{C_P}{C_V}=1+\frac{2}{f} \]</span>
+          <div class="table-wrap">
+            <table class="data compact">
+              <thead><tr><th>Gaz</th><th>\(f\)</th><th>\(C_V\)</th><th>\(\gamma\)</th></tr></thead>
+              <tbody>
+                <tr><td>Monoatomique (He, Ne)</td><td class="num">3</td><td class="num">\(\tfrac32R\)</td><td class="num">5/3 ≈ 1,67</td></tr>
+                <tr><td>Diatomique (N₂, O₂) à température ordinaire</td><td class="num">5</td><td class="num">\(\tfrac52R\)</td><td class="num">7/5 = 1,40</td></tr>
+                <tr><td>Polyatomique (CO₂, H₂O)</td><td class="num">6</td><td class="num">3R</td><td class="num">4/3 ≈ 1,33</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="warn">
+            <span class="note-tag">Piège</span>
+            <p>\(C_V\) et \(C_P\) dépendent de la température pour les gaz réels (vibrations activées). À l'IPhO, on précise généralement « gaz parfait » et on suppose \(C_V\) constant.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>un gaz parfait suit la loi PV = nRT. La theorie cinetique donne la pression a partir des collisions moleculaires.</p>
+              <h4>Exemple concret</h4>
+              <p>1 mole de gaz a 300 K et 1 atm occupe 24.6 L.</p>
+              <h4>Application</h4>
+              <p>que se passe-t-il si on chauffe a volume constant ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-thermodynamique.html#gaz"></div>
+          </section>
+
+        <section id="premier">
+          <h2>2. Premier principe</h2>
+          <p>
+            L'énergie se conserve, mais elle peut changer de forme. Avec la convention
+            « énergie reçue » :
+          </p>
+          <div class="formula-box">
+            <span class="f-label">Premier principe</span>
+            <span class="eq">\[ \Delta U=Q+W,\qquad W=-\int_{V_i}^{V_f}P\,dV \]</span>
+          </div>
+          <p>
+            Le travail est <em>reçu</em> par le gaz : une compression (\(dV<0\)) correspond à
+            \(W>0\). Cette convention, courante en physique, est l'opposée de celle de
+            certains manuels de chimie — vérifiez toujours celle de votre énoncé.
+          </p>
+
+          <h3>Les transformations à connaître</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Transformation</th><th>Contrainte</th><th>Travail</th><th>Chaleur</th></tr></thead>
+              <tbody>
+                <tr><td>Isochore</td><td class="num">\(V=\text{cste}\)</td><td class="num">\(0\)</td><td class="num">\(nC_V\Delta T\)</td></tr>
+                <tr><td>Isobare</td><td class="num">\(P=\text{cste}\)</td><td class="num">\(-P\Delta V\)</td><td class="num">\(nC_P\Delta T\)</td></tr>
+                <tr><td>Isotherme</td><td class="num">\(T=\text{cste}\)</td><td class="num">\(-nRT\ln\frac{V_f}{V_i}\)</td><td class="num">\(-W\)</td></tr>
+                <tr><td>Adiabatique</td><td class="num">\(Q=0\)</td><td class="num">\(\Delta U=nC_V\Delta T\)</td><td class="num">\(0\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Loi de Laplace</h3>
+          <p>Pour une adiabatique réversible d'un gaz parfait :</p>
+          <span class="eq">\[ PV^\gamma=\text{cste},\qquad TV^{\gamma-1}=\text{cste},\qquad
+          T^\gamma P^{1-\gamma}=\text{cste} \]</span>
+          <div class="key-result">
+            <strong>Attention.</strong> La loi de Laplace suppose <em>réversible</em> et <em>adiabatique</em>. Une détente adiabatique brutale (dans le vide) n'est pas réversible : elle ne suit pas \(PV^\gamma=\text{cste}\).
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>le premier principe est la conservation de l energie. Le travail et la chaleur modifient l energie interne.</p>
+              <h4>Exemple concret</h4>
+              <p>on compresse un gaz adiabatiquement. Sa temperature augmente.</p>
+              <h4>Application</h4>
+              <p>calculez le travail pour une compression isotherme.</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-thermodynamique.html#premier"></div>
+          </section>
+
+        <section id="second">
+          <h2>3. Second principe et entropie</h2>
+          <p>
+            Le premier principe dit <em>combien</em> d'énergie se transforme ; le second dit
+            <em>dans quel sens</em>. L'entropie est la grandeur qui mesure l'irréversibilité.
+          </p>
+          <span class="eq">\[ dS=\frac{\delta Q_{\text{rév}}}{T},\qquad \Delta S_{\text{univers}}\ge0 \]</span>
+          <p>Pour un gaz parfait, entre deux états d'équilibre :</p>
+          <span class="eq">\[ \Delta S=nC_V\ln\frac{T_f}{T_i}+nR\ln\frac{V_f}{V_i} \]</span>
+
+          <h3>Détente de Joule-Gay-Lussac</h3>
+          <p>
+            Un gaz s'échappe dans le vide, dans une enceinte isolée. Comme \(Q=0\) et
+            \(W=0\), \(\Delta U=0\), donc \(T\) est constante. Pourtant :
+          </p>
+          <span class="eq">\[ \Delta S=nR\ln\frac{V_f}{V_i}>0 \]</span>
+          <p>
+            Aucune énergie n'a été échangée, mais l'entropie a augmenté : la transformation
+            est irréversible. C'est un excellent exemple pour distinguer « énergie » et
+            « ordre ».
+          </p>
+
+          <h3>Machines thermiques et Carnot</h3>
+          <p>
+            Une machine réversible fonctionnant entre une source chaude \(T_c\) et une source
+            froide \(T_f\) possède le rendement maximal possible :
+          </p>
+          <span class="eq">\[ \eta_C=1-\frac{T_f}{T_c} \]</span>
+          <p>
+            Aucune machine réelle ne peut faire mieux. Toute machine réelle a
+            \(\eta<\eta_C\), et l'écart mesure l'irréversibilité. Pour une pompe à chaleur,
+            on utilise plutôt l'efficacité \(\mathrm{COP}=Q_c/W\).
+          </p>
+          <div class="tip">
+            <span class="note-tag">Réflexe IPhO</span>
+            <p>Face à un cycle, calculez toujours d'abord \(\eta_C\) entre les températures extrêmes. Si votre résultat dépasse cette borne, il y a une erreur de signe ou de bilan.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>le second principe dit que l entropie d un systeme isole augmente. Le rendement de Carnot est la limite.</p>
+              <h4>Exemple concret</h4>
+              <p>une machine fonctionne entre 500 C et 30 C. Son rendement maximal vaut 61 %.</p>
+              <h4>Application</h4>
+              <p>pourquoi le rendement reel est-il plus faible ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-thermodynamique.html#second"></div>
+          </section>
+
+        <section id="transferts">
+          <h2>4. Transferts thermiques</h2>
+          <p>Trois modes, souvent combinés.</p>
+          <h3>Conduction</h3>
+          <span class="eq">\[ \Phi=-kS\frac{dT}{dx}\quad\Rightarrow\quad
+          \Phi=\frac{\Delta T}{R_{\text{th}}},\qquad R_{\text{th}}=\frac{e}{kS} \]</span>
+          <p>
+            En régime permanent, le flux est constant le long d'une tige isolée
+            latéralement : le gradient de température est alors linéaire.
+          </p>
+
+          <h3>Convection et rayonnement</h3>
+          <p>
+            La convection se modélise par une loi de Newton \(\Phi=hS(T_s-T_\infty)\), où \(h\)
+            dépend de l'écoulement. Le rayonnement suit la loi de Stefan-Boltzmann :
+          </p>
+          <span class="eq">\[ \Phi=\varepsilon\sigma S\left(T^4-T_{\text{env}}^4\right) \]</span>
+          <p>
+            Un corps noir (\(\varepsilon=1\)) à température ambiante rayonne environ
+            \(450\ \text{W·m}^{-2}\). La dépendance en \(T^4\) rend le rayonnement dominant aux
+            hautes températures.
+          </p>
+
+          <h3>Refroidissement d'un corps</h3>
+          <p>
+            Si les pertes sont proportionnelles à l'écart de température, on obtient une
+            décroissance exponentielle :
+          </p>
+          <span class="eq">\[ T(t)-T_\infty=(T_0-T_\infty)\,e^{-t/\tau},\qquad
+          \tau=\frac{mc}{hS} \]</span>
+          <div class="note">
+            <span class="note-tag">Application</span>
+            <p>Loi barométrique : dans une atmosphère isotherme, la pression décroît exponentiellement, \(P=P_0e^{-mgz/(k_BT)}\). Même structure mathématique, autre physique.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>la chaleur se transmet par conduction, convection et rayonnement.</p>
+              <h4>Exemple concret</h4>
+              <p>un mur de 20 cm et k=0.8 transmet 800 W pour 20 K de difference.</p>
+              <h4>Application</h4>
+              <p>comment ameliorer l isolation ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-thermodynamique.html#transferts"></div>
+          </section>
+
+        <section id="phases">
+          <h2>5. Changements d'état</h2>
+          <p>
+            Pendant un changement d'état à pression constante, la température reste
+            constante : l'énergie sert à rompre les liaisons, pas à augmenter l'agitation.
+          </p>
+          <span class="eq">\[ Q=mL \]</span>
+          <div class="table-wrap">
+            <table class="data compact">
+              <caption>Ordres de grandeur (eau)</caption>
+              <thead><tr><th>Grandeur</th><th>Valeur</th></tr></thead>
+              <tbody>
+                <tr><td>Chaleur massique liquide</td><td class="num">4,18 kJ·kg⁻¹·K⁻¹</td></tr>
+                <tr><td>Chaleur latente de fusion</td><td class="num">334 kJ·kg⁻¹</td></tr>
+                <tr><td>Chaleur latente de vaporisation</td><td class="num">2 257 kJ·kg⁻¹</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            La vaporisation coûte près de sept fois plus que la fusion : c'est pourquoi la
+            transpiration est un mécanisme de refroidissement si efficace.
+          </p>
+          <div class="warn">
+            <span class="note-tag">Piège</span>
+            <p>Un bilan thermique avec changement d'état doit être découpé en phases : chauffage jusqu'à la température de transition, plateau latent, puis chauffage de la nouvelle phase. Vérifiez toujours si la glace a entièrement fondu.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>les changements d etat absorbent ou liberent de la chaleur latente.</p>
+              <h4>Exemple concret</h4>
+              <p>faire fondre 100 g de glace demande 33.4 kJ.</p>
+              <h4>Application</h4>
+              <p>que se passe-t-il si on melange glace et eau chaude ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-thermodynamique.html#phases"></div>
+          </section>
+
+        <section id="exemple">
+          <h2>6. Exemple résolu : compression puis détente libre</h2>
+          <p>
+            <strong>Énoncé.</strong> Une mole d'hélium (monoatomique, \(\gamma=5/3\)) à
+            \(T_1=300\) K occupe \(V_1=25\) L. On la comprime adiabatiquement et
+            réversiblement jusqu'à \(V_2=V_1/8\). Puis on la laisse se détendre dans le vide
+            jusqu'à retrouver \(V_1\), l'enceinte étant calorifugée. Calculer \(T_2\), le
+            travail reçu, puis la variation d'entropie totale.
+          </p>
+
+          <h3>Étape 1 — Compression adiabatique réversible</h3>
+          <p>La loi de Laplace donne :</p>
+          <span class="eq">\[ T_2=T_1\left(\frac{V_1}{V_2}\right)^{\gamma-1}
+          =300\times8^{2/3}=300\times4=1\,200\ \text{K} \]</span>
+          <p>Le travail reçu vaut, puisque \(Q=0\) :</p>
+          <span class="eq">\[ W=\Delta U=nC_V(T_2-T_1)=\tfrac32R\,(900)\approx11{,}2\ \text{kJ} \]</span>
+
+          <h3>Étape 2 — Détente libre</h3>
+          <p>
+            Dans le vide et sans échange thermique, \(W=0\) et \(Q=0\), donc \(\Delta U=0\) et
+            \(T_3=T_2=1\,200\) K. La détente est irréversible.
+          </p>
+
+          <h3>Étape 3 — Entropie</h3>
+          <p>
+            L'entropie est une fonction d'état : on peut la calculer sur un chemin
+            réversible fictif entre les mêmes états. Ici, \(T\) est constante et le volume
+            passe de \(V_2\) à \(V_1\) :
+          </p>
+          <span class="eq">\[ \Delta S=nR\ln\frac{V_1}{V_2}=R\ln8\approx17{,}3\ \text{J·K}^{-1}>0 \]</span>
+          <p>
+            Pour la compression initiale, \(\Delta S=0\) car réversible et adiabatique. La
+            variation totale est donc celle de la détente libre, positive : cohérent avec
+            l'irréversibilité.
+          </p>
+
+          <h3>Vérifications</h3>
+          <ul class="list-check">
+            <li><strong>Température :</strong> une compression par 8 en volume multiplie \(T\) par 4 pour un monoatomique. Plausible.</li>
+            <li><strong>Énergie :</strong> 11,2 kJ pour 1 mol chauffée de 900 K, avec \(C_V\approx12{,}5\) J·mol⁻¹·K⁻¹. Cohérent.</li>
+            <li><strong>Entropie :</strong> \(\Delta S>0\) pour une transformation spontanée. Cohérent.</li>
+          </ul>
+          <div class="tip">
+            <span class="note-tag">Leçon</span>
+            <p>L'énergie interne ne dit rien de la réversibilité. Deux transformations peuvent avoir le même \(\Delta U\) et des \(\Delta S\) très différents.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>le cycle de Carnot illustre le rendement maximal.</p>
+              <h4>Exemple concret</h4>
+              <p>un moteur de Carnot entre 400 K et 300 K a un rendement de 25 %.</p>
+              <h4>Application</h4>
+              <p>comment augmenter le rendement ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-thermodynamique.html#exemple"></div>
+          </section>
+
+        <section id="pieges">
+          <h2>7. Pièges classiques</h2>
+          <ul class="list-cross">
+            <li>Confondre température et chaleur : la température est une mesure de l'agitation moyenne, la chaleur un transfert.</li>
+            <li>Appliquer \(PV=nRT\) à un gaz réel à haute pression.</li>
+            <li>Utiliser \(C_P\) dans une transformation isochore (ou l'inverse).</li>
+            <li>Oublier que le travail d'une isotherme n'est pas nul.</li>
+            <li>Appliquer Laplace à une détente brutale non réversible.</li>
+            <li>Écrire \(\Delta S=Q/T\) avec un \(Q\) irréversible.</li>
+            <li>Oublier la chaleur latente dans un bilan de changement d'état.</li>
+            <li>Additionner des températures en °C dans un rapport de Carnot : il faut des kelvins.</li>
+          </ul>
+
+          <div class="panel" style="margin-top:26px;">
+            <h3 style="margin-top:0;">À retenir</h3>
+            <ul class="list-check">
+              <li>Le premier principe est un bilan comptable ; le second fixe le sens des échanges.</li>
+              <li>Une transformation irréversible ne peut pas être décrite par une suite d'états d'équilibre : on calcule \(\Delta S\) sur un chemin fictif réversible.</li>
+              <li>Le rendement de Carnot est une borne absolue, exprimée en kelvins.</li>
+              <li>En régime permanent, un bilan thermique est un bilan de flux, pas d'énergie stockée.</li>
+            </ul>
+          </div>
+
+          <div class="lesson-nav">
+            <a class="btn btn-ghost" href="cours-electromagnetisme.html">← Électromagnétisme</a>
+            <a class="btn btn-primary" href="cours-optique-ondes.html">Chapitre suivant : ondes et optique →</a>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>les pieges classiques coutent des points. Oublier les signes, les changements d etat.</p>
+              <h4>Exemple concret</h4>
+              <p>une compression adiabatique augmente la temperature. Ne pas confondre avec isotherme.</p>
+              <h4>Application</h4>
+              <p>dans quelle transformation Q = 0 ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-thermodynamique.html#pieges"></div>
+          </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique.</p>
+        </div>
+        <div><h4>Parcours</h4><ul><li><a href="guide.html">Guide complet</a></li><li><a href="cours.html">Cours</a></li></ul></div>
+        <div><h4>Entraînement</h4><ul><li><a href="problemes.html">Problèmes</a></li><li><a href="examens.html">Examens blancs</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="cours.html#experimental">Expérimental</a></li></ul></div>
+        <div><h4>Repères</h4><ul><li><a href="guide.html#format">Format</a></li><li><a href="guide.html#syllabus">Syllabus</a></li><li><a href="guide.html#methode">Méthode</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

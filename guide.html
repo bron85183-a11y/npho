@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide complet — Orbite, préparation IPhO</title>
+  <meta name="description" content="Le guide complet pour préparer les Olympiades internationales de physique : format des épreuves, prérequis mathématiques, syllabus détaillé, méthode de résolution, épreuve expérimentale et checklist de préparation.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html" class="active">Guide</a>
+                <a href="cours.html">Cours</a>
+                <a href="problemes.html">Problèmes</a>
+        <a href="examens.html">Examens blancs</a>
+        <a href="ressources.html">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:34px;">
+      <div class="container">
+        <span class="eyebrow">Guide · De zéro à l'IPhO</span>
+        <h1 class="display" style="max-width:820px;">Tout ce qu'il faut savoir<br>avant de commencer.</h1>
+        <p class="lead">
+          Ce guide répond aux questions que tout candidat se pose : à quoi ressemble
+          l'épreuve, quels sont les prérequis, quel programme couvrir, comment travailler
+          et comment éviter les pièges qui coûtent des points. Lisez-le une fois en entier,
+          puis revenez-y par sections.
+        </p>
+        <div class="tags" style="margin-top:24px;">
+          <span class="pill">Lecture ≈ 35 min</span>
+          <span class="pill cyan">Niveau : tous</span>
+          <span class="pill amber">Mis à jour 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container lesson-layout" style="padding-bottom:40px;">
+      <aside class="lesson-toc" aria-label="Sommaire du guide">
+        <span class="toc-label">Sommaire</span>
+        <ol>
+          <li><a href="#comprendre">Comprendre l'IPhO</a></li>
+          <li><a href="#format">Format des épreuves</a></li>
+          <li><a href="#maths">Prérequis mathématiques</a></li>
+          <li><a href="#syllabus">Syllabus détaillé</a></li>
+          <li><a href="#niveaux">Trois parcours</a></li>
+          <li><a href="#methode">Méthode de résolution</a></li>
+          <li><a href="#experimental">Épreuve expérimentale</a></li>
+          <li><a href="#calendrier">Calendrier d'une année</a></li>
+          <li><a href="#checklist">Checklist de préparation</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+        </ol>
+      </aside>
+
+      <article class="lesson-article">
+        <!-- 1 -->
+        <section id="comprendre">
+          <h2>1. Comprendre l'IPhO</h2>
+          <p>
+            Les Olympiades internationales de physique (<em>International Physics Olympiad</em>,
+            IPhO) sont une compétition annuelle qui réunit les meilleurs lycéens de plus de
+            90 pays. Chaque pays envoie une petite délégation — généralement quatre ou cinq
+            élèves — sélectionnée par un concours national.
+          </p>
+          <p>
+            L'épreuve ne teste pas la quantité de connaissances, mais la capacité à
+            <strong>faire de la physique</strong> : modéliser une situation inconnue, choisir les
+            approximations pertinentes, mener un calcul propre et interpréter un résultat.
+            Les problèmes sont souvent inspirés de la recherche ou de la vie quotidienne.
+          </p>
+
+          <div class="grid grid-2" style="margin:26px 0;">
+            <div class="note">
+              <span class="note-tag">Ce que l'IPhO mesure</span>
+              <p>La profondeur de compréhension, la créativité dans la modélisation, la rigueur du raisonnement et la clarté de la communication scientifique.</p>
+            </div>
+            <div class="warn">
+              <span class="note-tag">Ce que l'IPhO ne mesure pas</span>
+              <p>La vitesse de calcul mental, la mémoire des formules ou l'érudition hors programme. Un candidat qui réfléchit bien bat un candidat qui récite.</p>
+            </div>
+          </div>
+
+          <h3>Une édition, comment ça se passe ?</h3>
+          <p>
+            L'olympiade dure environ une semaine et demie. Elle alterne épreuves, activités
+            culturelles et temps de correction. Le déroulé typique :
+          </p>
+          <ul class="timeline">
+            <li>
+              <span class="tl-when">Jour 0</span>
+              <span class="tl-title">Arrivée et cérémonie d'ouverture</span>
+              <span class="tl-desc">Accueil des délégations, présentation du programme, règles et matériel autorisé.</span>
+            </li>
+            <li>
+              <span class="tl-when">Jour 1</span>
+              <span class="tl-title">Épreuve théorique — 5 heures</span>
+              <span class="tl-desc">Trois problèmes indépendants, souvent ambitieux, couvrant plusieurs domaines.</span>
+            </li>
+            <li>
+              <span class="tl-when">Jour 2</span>
+              <span class="tl-title">Épreuve expérimentale — 5 heures</span>
+              <span class="tl-desc">Deux problèmes de laboratoire : protocole, mesures, exploitation quantitative.</span>
+            </li>
+            <li>
+              <span class="tl-when">Jour 3</span>
+              <span class="tl-title">Sortie, puis corrections</span>
+              <span class="tl-desc">Les jurys corrigent, les participants visitent. Les traductions et recours sont traités.</span>
+            </li>
+            <li>
+              <span class="tl-when">Jour 4</span>
+              <span class="tl-title">Cérémonie de clôture</span>
+              <span class="tl-desc">Attribution des médailles (or, argent, bronze) et des mentions honorables.</span>
+            </li>
+          </ul>
+
+          <div class="tip">
+            <span class="note-tag">À retenir</span>
+            <p>L'IPhO se prépare sur des mois, pas sur quelques semaines. La régularité (6 à 10 h par semaine) est le meilleur prédicteur de progrès.</p>
+          </div>
+        </section>
+
+        <!-- 2 -->
+        <section id="format">
+          <h2>2. Le format des épreuves</h2>
+          <p>
+            Le format exact varie légèrement selon l'édition et le pays hôte. Les ordres de
+            grandeur ci-dessous sont ceux des éditions récentes et vous donnent le bon cadre
+            d'entraînement.
+          </p>
+
+          <div class="table-wrap" style="margin:22px 0;">
+            <table class="data">
+              <caption>Répartition typique des points</caption>
+              <thead>
+                <tr><th>Épreuve</th><th>Durée</th><th>Structure</th><th>Points</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Théorie</strong></td>
+                  <td class="num">5 h</td>
+                  <td>3 problèmes en plusieurs parties, avec sous-questions guidées.</td>
+                  <td class="num">30</td>
+                </tr>
+                <tr>
+                  <td><strong>Expérimental</strong></td>
+                  <td class="num">5 h</td>
+                  <td>2 problèmes : un protocole à concevoir, des mesures, une exploitation.</td>
+                  <td class="num">20</td>
+                </tr>
+                <tr>
+                  <td><strong>Épreuve finale</strong></td>
+                  <td class="num">5 h</td>
+                  <td>Selon les éditions, pour une sélection de candidats.</td>
+                  <td class="num">variable</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Vérifiez toujours le règlement officiel de l'édition visée : le nombre de problèmes et le barème peuvent évoluer.</p>
+
+          <h3>Comment est construit un problème ?</h3>
+          <p>
+            Un problème IPhO n'est pas un exercice de calcul. C'est une <strong>histoire physique</strong>
+            découpée en parties où chaque réponse sert souvent à la suivante. On y trouve :
+          </p>
+          <ul class="list-num">
+            <li><strong>Un contexte</strong> — parfois très long — qui fixe les ordres de grandeur et les hypothèses.</li>
+            <li><strong>Des questions de modélisation</strong> : établir une équation différentielle, justifier une approximation.</li>
+            <li><strong>Des questions techniques</strong> : intégrer, résoudre, calculer une valeur numérique.</li>
+            <li><strong>Des questions de synthèse</strong> : comparer théorie et expérience, discuter les limites du modèle.</li>
+          </ul>
+
+          <h3>Ce que les correcteurs valorisent</h3>
+          <div class="grid grid-2" style="margin-top:18px;">
+            <ul class="list-check">
+              <li>Un raisonnement explicite, même inachevé</li>
+              <li>Les lois nommées et les hypothèses posées</li>
+              <li>Les calculs littéraux avant l'application numérique</li>
+              <li>Les unités et les chiffres significatifs corrects</li>
+            </ul>
+            <ul class="list-cross">
+              <li>Un résultat « magique » sans justification</li>
+              <li>Des pages de calcul sans phrase de conclusion</li>
+              <li>Des formules utilisées hors de leur domaine de validité</li>
+              <li>Des résultats non vérifiés (ordre de grandeur absurde)</li>
+            </ul>
+          </div>
+
+          <div class="key-result">
+            <strong>La règle des 3 vérifications.</strong> Avant de passer à la question suivante : les dimensions sont-elles correctes ? Le signe a-t-il un sens ? L'ordre de grandeur est-il plausible ? Ces trois contrôles prennent trente secondes et sauvent des points.
+          </div>
+        </section>
+
+        <!-- 3 -->
+        <section id="maths">
+          <h2>3. Les prérequis mathématiques</h2>
+          <p>
+            Pas besoin d'analyse complexe ni de topologie. En revanche, certains outils
+            doivent être <strong>totalement automatiques</strong>, car ils apparaissent dans presque
+            tous les problèmes. Cochez ce que vous maîtrisez : le site enregistre votre
+            progression et vous pouvez revenir plus tard.
+          </p>
+
+          <div class="panel" data-progress="maths" style="margin:22px 0;">
+            <div class="progress-meta">
+              <span>Maîtrise des outils</span>
+              <span><b data-pct>0 %</b> · <span data-count class="mono">0 / 0</span></span>
+            </div>
+            <div class="progress-track" style="margin-bottom:18px;"><i data-bar></i></div>
+
+            <h4 style="margin-top:0;">Algèbre et trigonométrie</h4>
+            <div class="check-list" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr));display:grid;">
+              <label class="check"><input type="checkbox" data-check="a1"><span>Résoudre équations et systèmes, isoler une inconnue</span></label>
+              <label class="check"><input type="checkbox" data-check="a2"><span>Puissances, racines, logarithmes et exponentielles</span></label>
+              <label class="check"><input type="checkbox" data-check="a3"><span>Identités trigonométriques, radians, petits angles</span></label>
+              <label class="check"><input type="checkbox" data-check="a4"><span>Vecteurs : somme, produit scalaire, produit vectoriel</span></label>
+              <label class="check"><input type="checkbox" data-check="a5"><span>Nombres complexes : module, argument, formule d'Euler</span></label>
+              <label class="check"><input type="checkbox" data-check="a6"><span>Équations du second degré et discriminant</span></label>
+            </div>
+
+            <h4>Analyse</h4>
+            <div class="check-list" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr));display:grid;">
+              <label class="check"><input type="checkbox" data-check="b1"><span>Dérivées usuelles et règle de composition</span></label>
+              <label class="check"><input type="checkbox" data-check="b2"><span>Intégrales usuelles, par parties, par substitution</span></label>
+              <label class="check"><input type="checkbox" data-check="b3"><span>Équations différentielles linéaires d'ordre 1 et 2</span></label>
+              <label class="check"><input type="checkbox" data-check="b4"><span>Développements limités et approximations</span></label>
+              <label class="check"><input type="checkbox" data-check="b5"><span>Signification physique de la dérivée et de l'intégrale</span></label>
+            </div>
+
+            <h4>Géométrie et statistiques</h4>
+            <div class="check-list" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr));display:grid;">
+              <label class="check"><input type="checkbox" data-check="c1"><span>Aires, volumes, théorème de Pythagore, Thalès</span></label>
+              <label class="check"><input type="checkbox" data-check="c2"><span>Coordonnées polaires, cylindriques, sphériques</span></label>
+              <label class="check"><input type="checkbox" data-check="c3"><span>Moyenne, écart-type, incertitudes, régression linéaire</span></label>
+              <label class="check"><input type="checkbox" data-check="c4"><span>Ordres de grandeur et notation scientifique</span></label>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;">
+              <span class="text-muted" style="font-size:.78rem;">Tout cocher ne suffit pas : il faut savoir le faire sans hésiter.</span>
+              <button class="btn btn-ghost btn-sm" data-reset type="button">Réinitialiser</button>
+            </div>
+          </div>
+
+          <h3>Les cinq outils qui reviennent partout</h3>
+          <div class="formula-grid">
+            <div class="formula">
+              <span class="f-name">Dérivée composée</span>
+              <span class="f-eq">\((f\circ g)' = g' \cdot f'(g)\)</span>
+            </div>
+            <div class="formula">
+              <span class="f-name">Petits angles</span>
+              <span class="f-eq">\(\sin\theta \approx \theta,\ \cos\theta \approx 1-\theta^2/2\)</span>
+            </div>
+            <div class="formula">
+              <span class="f-name">Euler</span>
+              <span class="f-eq">\(e^{i\theta} = \cos\theta + i\sin\theta\)</span>
+            </div>
+            <div class="formula">
+              <span class="f-name">Équation différentielle</span>
+              <span class="f-eq">\(\dot{x} + x/\tau = 0 \Rightarrow x = x_0 e^{-t/\tau}\)</span>
+            </div>
+            <div class="formula">
+              <span class="f-name">Intégration par parties</span>
+              <span class="f-eq">\(\int u\,dv = uv - \int v\,du\)</span>
+            </div>
+            <div class="formula">
+              <span class="f-name">Incertitudes composées</span>
+              <span class="f-eq">\(\Delta f = \sqrt{\sum_i \left(\frac{\partial f}{\partial x_i}\Delta x_i\right)^2}\)</span>
+            </div>
+          </div>
+
+          <div class="warn" style="margin-top:22px;">
+            <span class="note-tag">Piège classique</span>
+            <p>Travailler en degrés dans une formule qui exige des radians, ou oublier le facteur \(\omega\) en dérivant \(\sin(\omega t)\). Écrivez toujours les arguments en radians et vérifiez la dimension de chaque terme.</p>
+          </div>
+        </section>
+
+        <!-- 4 -->
+        <section id="syllabus">
+          <h2>4. Le syllabus détaillé</h2>
+          <p>
+            Voici une version condensée et commentée du programme. Elle sert de feuille de
+            route : chaque thème indique ce qu'il faut savoir <em>faire</em>, pas seulement
+            connaître. Les chapitres correspondants sont développés dans les
+            <a href="cours.html">cours</a>.
+          </p>
+
+          <details class="acc">
+            <summary>Mécanique <span class="sum-meta">Le socle · 30 % des sujets</span></summary>
+            <div class="acc-body">
+              <p><strong>Attendu :</strong> ramener tout problème de mouvement à un bilan des forces ou à une loi de conservation, puis résoudre l'équation obtenue.</p>
+              <ul class="list-check">
+                <li>Cinématique : vecteurs position, vitesse, accélération ; mouvement circulaire.</li>
+                <li>Dynamique newtonienne, référentiels galiléens et non galiléens (forces d'inertie).</li>
+                <li>Travail, énergie cinétique et potentielle, conservation de l'énergie mécanique.</li>
+                <li>Quantité de mouvement, collisions élastiques et inélastiques, centre de masse.</li>
+                <li>Gravitation, lois de Kepler, forces centrales, vitesse de libération.</li>
+                <li>Solide rigide : moment d'inertie, théorème de Huygens, roulement sans glissement.</li>
+                <li>Mécanique des fluides : pression, poussée d'Archimède, équation de Bernoulli, viscosité.</li>
+                <li>Oscillateurs : harmonique simple, amorti, forcé ; résonance et facteur de qualité.</li>
+              </ul>
+              <div class="formula-grid" style="margin-top:14px;">
+                <div class="formula"><span class="f-name">Newton</span><span class="f-eq">\(\sum \vec{F} = m\vec{a}\)</span></div>
+                <div class="formula"><span class="f-name">Énergie mécanique</span><span class="f-eq">\(E_m = \tfrac12 mv^2 + E_p\)</span></div>
+                <div class="formula"><span class="f-name">Pendule simple</span><span class="f-eq">\(T = 2\pi\sqrt{L/g}\)</span></div>
+                <div class="formula"><span class="f-name">Oscillateur amorti</span><span class="f-eq">\(\ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = 0\)</span></div>
+              </div>
+              <p style="margin-top:14px;"><a class="link-arrow" href="cours-mecanique.html">Chapitre complet : mécanique →</a></p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Ondes et acoustique <span class="sum-meta">Superposition, résonance, Doppler</span></summary>
+            <div class="acc-body">
+              <ul class="list-check">
+                <li>Équation d'onde, célérité, relation \(\lambda = vT\).</li>
+                <li>Superposition, interférences, battements, ondes stationnaires.</li>
+                <li>Réflexion, transmission, impédance, adaptation.</li>
+                <li>Effet Doppler pour le son et pour la lumière (approche non relativiste).</li>
+                <li>Intensité, niveau sonore en décibels, atténuation géométrique.</li>
+              </ul>
+              <div class="formula-grid" style="margin-top:14px;">
+                <div class="formula"><span class="f-name">Corde vibrante</span><span class="f-eq">\(f_n = \dfrac{n}{2L}\sqrt{\dfrac{T}{\mu}}\)</span></div>
+                <div class="formula"><span class="f-name">Doppler sonore</span><span class="f-eq">\(f' = f\dfrac{v \pm v_o}{v \mp v_s}\)</span></div>
+                <div class="formula"><span class="f-name">Niveau sonore</span><span class="f-eq">\(L = 10\log_{10}(I/I_0)\)</span></div>
+              </div>
+              <p style="margin-top:14px;"><a class="link-arrow" href="cours-optique-ondes.html">Chapitre complet : ondes et optique →</a></p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Thermodynamique <span class="sum-meta">Énergie, entropie, cycles</span></summary>
+            <div class="acc-body">
+              <ul class="list-check">
+                <li>Gaz parfaits, théorie cinétique, équipartition de l'énergie.</li>
+                <li>Premier principe, travail des forces de pression, chaleur, calorimétrie.</li>
+                <li>Transformations réversibles, isothermes, adiabatiques.</li>
+                <li>Second principe, entropie, machines thermiques, rendement de Carnot.</li>
+                <li>Transferts thermiques : conduction de Fourier, convection, rayonnement.</li>
+                <li>Changements d'état, chaleur latente, humidité (selon les éditions).</li>
+              </ul>
+              <div class="formula-grid" style="margin-top:14px;">
+                <div class="formula"><span class="f-name">Gaz parfait</span><span class="f-eq">\(PV = nRT\)</span></div>
+                <div class="formula"><span class="f-name">Adiabatique</span><span class="f-eq">\(PV^{\gamma} = \text{cste}\)</span></div>
+                <div class="formula"><span class="f-name">Carnot</span><span class="f-eq">\(\eta = 1 - T_f/T_c\)</span></div>
+                <div class="formula"><span class="f-name">Fourier</span><span class="f-eq">\(\Phi = -kS\,\dfrac{dT}{dx}\)</span></div>
+              </div>
+              <p style="margin-top:14px;"><a class="link-arrow" href="cours-thermodynamique.html">Chapitre complet : thermodynamique →</a></p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Électromagnétisme <span class="sum-meta">Champs, induction, Maxwell</span></summary>
+            <div class="acc-body">
+              <ul class="list-check">
+                <li>Électrostatique : Coulomb, champ, potentiel, théorème de Gauss, conducteurs.</li>
+                <li>Condensateurs, capacité, diélectriques, énergie stockée.</li>
+                <li>Courants : loi d'Ohm, effet Joule, lois de Kirchhoff, circuits RC.</li>
+                <li>Magnétostatique : Biot et Savart, Ampère, spire, solénoïde.</li>
+                <li>Force de Lorentz, mouvement dans un champ, force de Laplace.</li>
+                <li>Induction : Faraday, Lenz, auto-induction, circuits RL, transformateurs.</li>
+                <li>Courant alternatif : impédances, résonance, puissance moyenne.</li>
+                <li>Équations de Maxwell : compréhension qualitative et onde électromagnétique.</li>
+              </ul>
+              <div class="formula-grid" style="margin-top:14px;">
+                <div class="formula"><span class="f-name">Gauss</span><span class="f-eq">\(\oint \vec{E}\cdot d\vec{S} = \dfrac{Q}{\varepsilon_0}\)</span></div>
+                <div class="formula"><span class="f-name">Lorentz</span><span class="f-eq">\(\vec{F} = q(\vec{E} + \vec{v}\times\vec{B})\)</span></div>
+                <div class="formula"><span class="f-name">Faraday</span><span class="f-eq">\(e = -\dfrac{d\Phi}{dt}\)</span></div>
+                <div class="formula"><span class="f-name">Onde EM</span><span class="f-eq">\(c = 1/\sqrt{\varepsilon_0\mu_0}\)</span></div>
+              </div>
+              <p style="margin-top:14px;"><a class="link-arrow" href="cours-electromagnetisme.html">Chapitre complet : électromagnétisme →</a></p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Optique <span class="sum-meta">Géométrique et ondulatoire</span></summary>
+            <div class="acc-body">
+              <ul class="list-check">
+                <li>Réflexion, réfraction, indice, réflexion totale, lame à faces parallèles, prisme.</li>
+                <li>Lentilles minces, miroirs sphériques, constructions géométriques, grandissement.</li>
+                <li>Instruments : œil, loupe, microscope, lunette, appareil photo.</li>
+                <li>Interférences à deux ondes (Young, lames minces), cohérence.</li>
+                <li>Diffraction par une fente, par un trou, pouvoir séparateur, réseau.</li>
+                <li>Polarisation, loi de Malus, Brewster (notions).</li>
+              </ul>
+              <div class="formula-grid" style="margin-top:14px;">
+                <div class="formula"><span class="f-name">Snell-Descartes</span><span class="f-eq">\(n_1\sin i_1 = n_2\sin i_2\)</span></div>
+                <div class="formula"><span class="f-name">Lentille mince</span><span class="f-eq">\(\dfrac{1}{f} = \dfrac{1}{p} + \dfrac{1}{p'}\)</span></div>
+                <div class="formula"><span class="f-name">Young</span><span class="f-eq">\(i = \dfrac{\lambda D}{a}\)</span></div>
+                <div class="formula"><span class="f-name">Réseau</span><span class="f-eq">\(d\sin\theta = k\lambda\)</span></div>
+              </div>
+              <p style="margin-top:14px;"><a class="link-arrow" href="cours-optique-ondes.html">Chapitre complet : optique →</a></p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Physique quantique et nucléaire <span class="sum-meta">Photons, atomes, radioactivité</span></summary>
+            <div class="acc-body">
+              <ul class="list-check">
+                <li>Photon, énergie \(E = h\nu\), effet photoélectrique, travail de sortie.</li>
+                <li>Dualité onde-corpuscule, longueur d'onde de de Broglie.</li>
+                <li>Modèle de Bohr, niveaux d'énergie, spectres d'émission et d'absorption.</li>
+                <li>Notions d'équation de Schrödinger, puits de potentiel infini.</li>
+                <li>Noyau, défaut de masse, énergie de liaison, décroissance radioactive.</li>
+                <li>Interactions rayonnement-matière, applications (datation, médecine).</li>
+              </ul>
+              <div class="formula-grid" style="margin-top:14px;">
+                <div class="formula"><span class="f-name">Photon</span><span class="f-eq">\(E = h\nu = hc/\lambda\)</span></div>
+                <div class="formula"><span class="f-name">de Broglie</span><span class="f-eq">\(\lambda = h/p\)</span></div>
+                <div class="formula"><span class="f-name">Bohr</span><span class="f-eq">\(E_n = -13{,}6\,\text{eV}/n^2\)</span></div>
+                <div class="formula"><span class="f-name">Décroissance</span><span class="f-eq">\(N = N_0\,2^{-t/T_{1/2}}\)</span></div>
+              </div>
+              <p style="margin-top:14px;"><a class="link-arrow" href="cours-quantique.html">Chapitre complet : quantique et relativité →</a></p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Relativité restreinte <span class="sum-meta">Un chapitre qui rapporte</span></summary>
+            <div class="acc-body">
+              <ul class="list-check">
+                <li>Postulats d'Einstein, relativité de la simultanéité.</li>
+                <li>Transformations de Lorentz, facteur \(\gamma\), dilatation des durées, contraction des longueurs.</li>
+                <li>Composition des vitesses, effet Doppler relativiste (notions).</li>
+                <li>Énergie et quantité de mouvement relativistes, \(E = mc^2\), énergie de repos.</li>
+                <li>Applications : muons, accélérateurs, GPS, réacteurs.</li>
+              </ul>
+              <div class="formula-grid" style="margin-top:14px;">
+                <div class="formula"><span class="f-name">Facteur de Lorentz</span><span class="f-eq">\(\gamma = 1/\sqrt{1-\beta^2}\)</span></div>
+                <div class="formula"><span class="f-name">Temps propre</span><span class="f-eq">\(\Delta t = \gamma\,\Delta\tau\)</span></div>
+                <div class="formula"><span class="f-name">Énergie totale</span><span class="f-eq">\(E = \gamma mc^2\)</span></div>
+                <div class="formula"><span class="f-name">Invariant</span><span class="f-eq">\(E^2 = (pc)^2 + (mc^2)^2\)</span></div>
+              </div>
+              <p style="margin-top:14px;"><a class="link-arrow" href="cours-quantique.html#relativite">Chapitre complet : relativité →</a></p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Expérimental et incertitudes <span class="sum-meta">20 points décisifs</span></summary>
+            <div class="acc-body">
+              <ul class="list-check">
+                <li>Choisir et justifier un protocole ; identifier les grandeurs à mesurer.</li>
+                <li>Utiliser un pied à coulisse, une balance, un oscilloscope, un multimètre, un capteur.</li>
+                <li>Évaluer les incertitudes de type A et B, les propager correctement.</li>
+                <li>Tracer un graphique, linéariser, estimer une pente et son incertitude.</li>
+                <li>Distinguer erreurs aléatoires et systématiques, proposer des améliorations.</li>
+                <li>Conclure : le modèle est-il validé ? dans quel domaine ?</li>
+              </ul>
+              <p style="margin-top:14px;"><a class="link-arrow" href="#experimental">Méthode expérimentale détaillée →</a></p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 5 -->
+        <section id="niveaux">
+          <h2>5. Trois parcours selon votre point de départ</h2>
+          <p>
+            Il n'existe pas un seul bon rythme. Voici trois plans réalistes, du lycée à la
+            sélection. Le parcours les adapte à vos
+            dates et à vos heures disponibles.
+          </p>
+
+          <div class="grid grid-3" style="margin-top:24px;">
+            <div class="panel">
+              <span class="pill green">12 mois</span>
+              <h4 style="margin-top:12px;">Débutant sérieux</h4>
+              <p class="text-muted" style="font-size:.84rem;">6 à 8 h/semaine</p>
+              <ul class="list-plain" style="font-size:.86rem;">
+                <li>Mois 1–3 : maths + mécanique</li>
+                <li>Mois 4–6 : thermo + électricité</li>
+                <li>Mois 7–9 : ondes, optique, quantique</li>
+                <li>Mois 10–12 : problèmes et examens</li>
+              </ul>
+            </div>
+            <div class="panel" style="border-color:rgba(69,226,207,.3);">
+              <span class="pill cyan">6 mois</span>
+              <h4 style="margin-top:12px;">Intermédiaire</h4>
+              <p class="text-muted" style="font-size:.84rem;">10 à 12 h/semaine</p>
+              <ul class="list-plain" style="font-size:.86rem;">
+                <li>Mois 1 : diagnostic + lacunes</li>
+                <li>Mois 2–3 : domaines faibles</li>
+                <li>Mois 4–5 : problèmes longs</li>
+                <li>Mois 6 : examens chronométrés</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <span class="pill amber">3 mois</span>
+              <h4 style="margin-top:12px;">Confirmé</h4>
+              <p class="text-muted" style="font-size:.84rem;">12 à 15 h/semaine</p>
+              <ul class="list-plain" style="font-size:.86rem;">
+                <li>Semaine 1–2 : diagnostic ciblé</li>
+                <li>Semaine 3–8 : annales par thème</li>
+                <li>Semaine 9–11 : épreuves complètes</li>
+                <li>Semaine 12 : carnet d'erreurs</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="note" style="margin-top:20px;">
+            <span class="note-tag">Conseil</span>
+            <p>Quel que soit le parcours, gardez <strong>une séance hebdomadaire de problèmes longs</strong> dès le début. C'est la compétence la plus lente à construire et la plus déterminante le jour J.</p>
+          </div>
+        </section>
+
+        <!-- 6 -->
+        <section id="methode">
+          <h2>6. La méthode de résolution</h2>
+          <p>
+            Voici un protocole en six étapes, testé et efficace. Il doit devenir un réflexe,
+            y compris sous pression.
+          </p>
+
+          <ol class="list-num">
+            <li>
+              <strong>Reformuler.</strong> Lisez deux fois. Notez à part : données avec unités,
+              inconnues, hypothèses suggérées. Reformulez l'objectif en une phrase.
+            </li>
+            <li>
+              <strong>Schématiser.</strong> Dessinez le système, le référentiel, les forces et les
+              grandeurs. Un bon schéma vaut souvent la moitié du raisonnement.
+            </li>
+            <li>
+              <strong>Modéliser.</strong> Choisissez les approximations (masse négligeable, régime
+              permanent, petit angle…), justifiez-les par un ordre de grandeur, puis écrivez
+              les lois applicables.
+            </li>
+            <li>
+              <strong>Résoudre littéralement.</strong> Manipulez les symboles jusqu'au bout.
+              L'application numérique vient en dernier, avec les unités.
+            </li>
+            <li>
+              <strong>Vérifier.</strong> Dimensions, signes, cas limites, ordre de grandeur.
+              Si un résultat est absurde, remontez l'étape précédente.
+            </li>
+            <li>
+              <strong>Rédiger.</strong> Une phrase par idée, résultats encadrés, unités et chiffres
+              significatifs. Le correcteur doit pouvoir suivre sans effort.
+            </li>
+          </ol>
+
+          <h3>Le carnet d'erreurs : l'outil le plus rentable</h3>
+          <p>
+            Chaque erreur sérieuse mérite une fiche de trois lignes. Relu une fois par
+            semaine, ce carnet élimine les fautes répétitives — souvent 20 à 30 % des points
+            perdus.
+          </p>
+          <div class="table-wrap">
+            <table class="data compact">
+              <thead><tr><th>Date</th><th>Problème</th><th>Erreur</th><th>Règle personnelle</th></tr></thead>
+              <tbody>
+                <tr><td class="num">12/03</td><td>Oscillateur amorti</td><td>Facteur 2 oublié dans l'énergie</td><td>Toujours écrire \(E = \tfrac12 kx^2\) avant de dériver.</td></tr>
+                <tr><td class="num">19/03</td><td>Circuit RL</td><td>Confusion constante de temps \(L/R\) et \(R/L\)</td><td>Vérifier la dimension : \(L/R\) a la dimension d'un temps.</td></tr>
+                <tr><td class="num">02/04</td><td>Lentille</td><td>Signe de \(p'\) dans la relation de conjugaison</td><td>Tracer le rayon avant de calculer.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>La séance type de 90 minutes</h3>
+          <div class="grid grid-2" style="margin-top:16px;">
+            <div class="panel panel-tight">
+              <h4 style="margin-top:0;color:var(--cyan);">Phase 1 · 10 min</h4>
+              <p style="font-size:.9rem;margin:0;">Relire les fiches du carnet d'erreurs et l'essentiel du chapitre en cours.</p>
+            </div>
+            <div class="panel panel-tight">
+              <h4 style="margin-top:0;color:var(--cyan);">Phase 2 · 55 min</h4>
+              <p style="font-size:.9rem;margin:0;">Un problème long, sans regarder le corrigé, en notant les blocages.</p>
+            </div>
+            <div class="panel panel-tight">
+              <h4 style="margin-top:0;color:var(--cyan);">Phase 3 · 15 min</h4>
+              <p style="font-size:.9rem;margin:0;">Correction active : comparer, comprendre chaque écart, compléter le carnet.</p>
+            </div>
+            <div class="panel panel-tight">
+              <h4 style="margin-top:0;color:var(--cyan);">Phase 4 · 10 min</h4>
+              <p style="font-size:.9rem;margin:0;">Refaire de mémoire la démonstration clé ou le calcul fautif.</p>
+            </div>
+          </div>
+
+          <h3>Les dix erreurs qui coûtent le plus</h3>
+          <ul class="list-cross">
+            <li>Oublier les unités ou mélanger les systèmes (cm/m, g/kg, min/s).</li>
+            <li>Travailler avec des valeurs numériques intermédiaires arrondies.</li>
+            <li>Confondre masse et poids, énergie et puissance, champ et potentiel.</li>
+            <li>Utiliser une formule hors de son domaine de validité (petits angles, gaz parfait).</li>
+            <li>Ignorer le signe physique d'une grandeur (travail moteur ou résistant).</li>
+            <li>Négliger la chaleur latente dans un bilan thermique.</li>
+            <li>Oublier que l'énergie d'un condensateur varie en \(U^2\).</li>
+            <li>Appliquer la conservation de l'énergie mécanique en présence de frottement.</li>
+            <li>Ne pas vérifier la cohérence dimensionnelle d'une expression littérale.</li>
+            <li>Rendre un résultat sans phrase de conclusion ni interprétation.</li>
+          </ul>
+        </section>
+
+        <!-- 7 -->
+        <section id="experimental">
+          <h2>7. Réussir l'épreuve expérimentale</h2>
+          <p>
+            L'épreuve expérimentale fait peur, souvent à tort : elle est <strong>plus prévisible</strong>
+            que la théorie. On attend une démarche propre, pas un résultat parfait.
+          </p>
+
+          <h3>Le protocole en sept temps</h3>
+          <ol class="list-num">
+            <li><strong>Comprendre la grandeur cible</strong> et la relation qui la relie aux mesures.</li>
+            <li><strong>Choisir le matériel</strong> et justifier les calibres/résolutions.</li>
+            <li><strong>Écrire le protocole</strong> avant de manipuler : qui mesure quoi, comment, combien de fois.</li>
+            <li><strong>Faire des mesures répétées</strong> et noter immédiatement dans un tableau.</li>
+            <li><strong>Tracer le graphique</strong> avant tout calcul : linéariser si nécessaire.</li>
+            <li><strong>Ajuster</strong> (régression) et déterminer la grandeur avec son incertitude.</li>
+            <li><strong>Conclure</strong> : comparer à la valeur attendue, discuter les écarts et les améliorations.</li>
+          </ol>
+
+          <div class="grid grid-2" style="margin:22px 0;">
+            <div class="panel">
+              <h4 style="margin-top:0;">Incertitudes : le minimum vital</h4>
+              <p style="font-size:.9rem;">Incertitude de type A sur \(n\) mesures :</p>
+              <span class="eq">\[ u_A = \frac{\sigma}{\sqrt{n}} \]</span>
+              <p style="font-size:.9rem;">Type B pour un instrument de résolution \(\Delta\) :</p>
+              <span class="eq">\[ u_B = \frac{\Delta}{\sqrt{12}} \ \text{(ou } \Delta/\sqrt{3}\text{ selon la convention)} \]</span>
+              <p style="font-size:.9rem;">Composition :</p>
+              <span class="eq">\[ u = \sqrt{u_A^2 + u_B^2} \]</span>
+            </div>
+            <div class="panel">
+              <h4 style="margin-top:0;">Linéariser une loi</h4>
+              <p style="font-size:.9rem;">Loi de puissance \(y = a x^n\) :</p>
+              <span class="eq">\[ \ln y = \ln a + n \ln x \]</span>
+              <p style="font-size:.9rem;">Loi exponentielle \(y = a e^{-x/\tau}\) :</p>
+              <span class="eq">\[ \ln y = \ln a - x/\tau \]</span>
+              <p style="font-size:.9rem;">Dans les deux cas, la pente du graphe linéarisé donne directement \(n\) ou \(-1/\tau\).</p>
+            </div>
+          </div>
+
+          <h3>Les réflexes qui rapportent des points</h3>
+          <ul class="list-check">
+            <li>Écrire l'unité dans chaque colonne du tableau de mesures.</li>
+            <li>Indiquer l'incertitude de chaque instrument utilisé.</li>
+            <li>Tracer à la main ou avec un tableur, mais toujours avec axes, unités et échelle.</li>
+            <li>Vérifier la linéarité par les résidus, pas seulement « à l'œil ».</li>
+            <li>Donner un résultat final avec son incertitude et l'unité : \(g = (9{,}81 \pm 0{,}04)\ \text{m·s}^{-2}\).</li>
+            <li>Proposer une source d'erreur systématique et une amélioration concrète.</li>
+          </ul>
+
+          <div class="warn">
+            <span class="note-tag">Erreur fréquente</span>
+            <p>Multiplier les mesures sans but. Mieux vaut 8 mesures bien réparties sur la plage utile que 40 mesures au même endroit. Pensez « gamme de variation », pas « quantité ».</p>
+          </div>
+        </section>
+
+        <!-- 8 -->
+        <section id="calendrier">
+          <h2>8. Le calendrier d'une année</h2>
+          <p>
+            La sélection nationale a généralement lieu au printemps, l'IPhO en été. Voici un
+            déroulé annuel réaliste, à décaler selon votre pays.
+          </p>
+          <ul class="timeline">
+            <li><span class="tl-when">Septembre – octobre</span><span class="tl-title">Fondations</span><span class="tl-desc">Mathématiques, mécanique, électricité de base. Deux séances par semaine, exercices faciles et réguliers.</span></li>
+            <li><span class="tl-when">Novembre – décembre</span><span class="tl-title">Cœur du programme</span><span class="tl-desc">Thermodynamique, ondes, optique. Premiers problèmes en deux parties. Mise en route du carnet d'erreurs.</span></li>
+            <li><span class="tl-when">Janvier – février</span><span class="tl-title">Approfondissement</span><span class="tl-desc">Électromagnétisme, quantique, relativité. Problèmes longs hebdomadaires. Première épreuve expérimentale chronométrée.</span></li>
+            <li><span class="tl-when">Mars – avril</span><span class="tl-title">Sélection et rythme de croisière</span><span class="tl-desc">Concours national, annales IPhO par thème, un examen blanc toutes les deux semaines.</span></li>
+            <li><span class="tl-when">Mai – juin</span><span class="tl-title">Intensification</span><span class="tl-desc">Épreuves complètes en conditions réelles, révision ciblée par le carnet d'erreurs, simulations expérimentales.</span></li>
+            <li><span class="tl-when">Juillet</span><span class="tl-title">IPhO</span><span class="tl-desc">Repos, logistique, gestion du sommeil. Pendant l'épreuve : commencer par ce que vous savez faire.</span></li>
+          </ul>
+          <p></p>
+        </section>
+
+        <!-- 9 -->
+        <section id="checklist">
+          <h2>9. Checklist : suis-je prêt ?</h2>
+          <p>Une auto-évaluation honnête, à refaire tous les deux mois. Visez 80 % avant l'épreuve.</p>
+
+          <div class="panel" data-progress="pret" style="margin-top:20px;">
+            <div class="progress-meta">
+              <span>Niveau de préparation</span>
+              <span><b data-pct>0 %</b> · <span data-count class="mono">0 / 0</span></span>
+            </div>
+            <div class="progress-track" style="margin-bottom:18px;"><i data-bar></i></div>
+
+            <h4 style="margin-top:0;">Connaissances</h4>
+            <div class="check-list">
+              <label class="check"><input type="checkbox" data-check="k1"><span>Je peux énoncer et justifier les lois fondamentales de chaque domaine.</span></label>
+              <label class="check"><input type="checkbox" data-check="k2"><span>Je connais les ordres de grandeur usuels (masses, énergies, constantes).</span></label>
+              <label class="check"><input type="checkbox" data-check="k3"><span>Je sais démontrer les résultats classiques (Kepler, Carnot, lentille, Bohr).</span></label>
+              <label class="check"><input type="checkbox" data-check="k4"><span>Je maîtrise les outils mathématiques sans hésitation.</span></label>
+            </div>
+
+            <h4>Savoir-faire</h4>
+            <div class="check-list">
+              <label class="check"><input type="checkbox" data-check="s1"><span>Je résous un problème de 3 parties en 45 minutes, seul.</span></label>
+              <label class="check"><input type="checkbox" data-check="s2"><span>Je sais poser une équation différentielle et l'interpréter.</span></label>
+              <label class="check"><input type="checkbox" data-check="s3"><span>Je vérifie systématiquement dimensions, signes et ordres de grandeur.</span></label>
+              <label class="check"><input type="checkbox" data-check="s4"><span>Je sais estimer une grandeur par analyse dimensionnelle.</span></label>
+            </div>
+
+            <h4>Expérimental</h4>
+            <div class="check-list">
+              <label class="check"><input type="checkbox" data-check="x1"><span>Je construis un tableau de mesures avec incertitudes.</span></label>
+              <label class="check"><input type="checkbox" data-check="x2"><span>Je linéarise et j'exploite un graphique avec régression.</span></label>
+              <label class="check"><input type="checkbox" data-check="x3"><span>Je rédige une conclusion quantitative avec comparaison à la théorie.</span></label>
+            </div>
+
+            <h4>Épreuve</h4>
+            <div class="check-list">
+              <label class="check"><input type="checkbox" data-check="e1"><span>J'ai fait au moins trois épreuves complètes en 5 heures.</span></label>
+              <label class="check"><input type="checkbox" data-check="e2"><span>Je gère mon temps : 3 problèmes, 100 minutes chacun, marge de relecture.</span></label>
+              <label class="check"><input type="checkbox" data-check="e3"><span>Je dors suffisamment la semaine précédente et je connais la logistique.</span></label>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;">
+              <span class="text-muted" style="font-size:.78rem;">Objectif : 80 % avant l'épreuve.</span>
+              <button class="btn btn-ghost btn-sm" data-reset type="button">Réinitialiser</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10 -->
+        <section id="faq">
+          <h2>10. Questions fréquentes</h2>
+
+          <details class="acc"><summary>Faut-il être en terminale pour participer ?</summary>
+            <div class="acc-body"><p>Non. Les règles varient selon les pays : certains autorisent des élèves plus jeunes, d'autres exigent d'être inscrit dans le secondaire au moment du concours. Consultez le règlement de votre sélection nationale, généralement publié par le ministère de l'Éducation ou la société de physique locale.</p></div>
+          </details>
+          <details class="acc"><summary>Quel niveau de mathématiques faut-il vraiment ?</summary>
+            <div class="acc-body"><p>Le niveau d'un bon lycée scientifique suffit : dérivées, intégrales, vecteurs, trigonométrie, équations différentielles simples. Les outils plus avancés (séries de Fourier, analyse complexe) ne sont pas exigés, mais savoir utiliser les complexes en électricité et en ondes est un vrai avantage.</p></div>
+          </details>
+          <details class="acc"><summary>Combien de temps faut-il consacrer à la préparation ?</summary>
+            <div class="acc-body"><p>Comptez 6 à 10 heures par semaine sur 6 à 12 mois pour une préparation sérieuse. La qualité prime : une séance de 90 minutes bien structurée vaut mieux que quatre heures de lecture passive.</p></div>
+          </details>
+          <details class="acc"><summary>Peut-on se préparer seul, sans professeur ?</summary>
+            <div class="acc-body"><p>Oui, à condition d'avoir des corrigés détaillés et un retour sur vos raisonnements. Ce site fournit cours, exercices corrigés, problèmes et examens. Un mentor reste utile pour repérer les erreurs de méthode invisibles à l'auto-évaluation.</p></div>
+          </details>
+          <details class="acc"><summary>L'épreuve expérimentale est-elle éliminatoire ?</summary>
+            <div class="acc-body"><p>Rarement éliminatoire, mais elle pèse souvent 40 % de la note et discrimine fortement. Beaucoup de candidats théoriciens y perdent leur médaille : ne la négligez jamais.</p></div>
+          </details>
+          <details class="acc"><summary>Faut-il apprendre les formules par cœur ?</summary>
+            <div class="acc-body"><p>Il faut connaître les lois et savoir les retrouver. Apprendre une formule sans comprendre son domaine de validité est dangereux. En revanche, les constantes et les ordres de grandeur doivent être disponibles mentalement.</p></div>
+          </details>
+          <details class="acc"><summary>Comment gérer le temps pendant les 5 heures ?</summary>
+            <div class="acc-body"><p>Commencez par survoler les trois problèmes, puis attaquez celui qui vous semble le plus accessible. Visez environ 90 minutes par problème avec 20 à 30 minutes de marge. Si vous bloquez plus de dix minutes, passez à autre chose et revenez.</p></div>
+          </details>
+          <details class="acc"><summary>Que faire le dernier mois ?</summary>
+            <div class="acc-body"><p>Arrêtez d'accumuler du contenu neuf. Faites des épreuves complètes en conditions réelles, relisez votre carnet d'erreurs, entretenez les chapitres faibles et dormez. La performance le jour J dépend beaucoup de la fraîcheur mentale.</p></div>
+          </details>
+          <details class="acc"><summary>Et si je ne suis pas sélectionné ?</summary>
+            <div class="acc-body"><p>Le travail accompli reste : méthode scientifique, autonomie, culture physique et souvent un excellent dossier scolaire. Beaucoup de candidats retentent l'année suivante et réussissent. L'important est de comprendre <em>où</em> vous avez perdu des points, pas seulement le classement.</p></div>
+          </details>
+        </section>
+
+        <div class="cta-band" style="margin-top:50px;padding:36px;">
+          <span class="eyebrow">Étape suivante</span>
+          <h2 style="font-size:1.7rem;">Construisez votre planning en 2 minutes.</h2>
+          <p>Choisissez une échéance, un volume horaire et un niveau : le générateur répartit les thèmes semaine par semaine.</p>
+          <div class="cta-row">
+            
+            <a class="btn btn-ghost" href="cours.html">Ouvrir les cours</a>
+          </div>
+        </div>
+
+        <div class="lesson-nav">
+          <a class="btn btn-ghost" href="index.html">← Accueil</a>
+          
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique.</p>
+        </div>
+        <div><h4>Parcours</h4><ul><li><a href="guide.html">Guide complet</a></li><li><a href="cours.html">Cours</a></li></ul></div>
+        <div><h4>Entraînement</h4><ul><li><a href="problemes.html">Problèmes</a></li><li><a href="examens.html">Examens blancs</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="cours.html#experimental">Expérimental</a></li></ul></div>
+        <div><h4>Repères</h4><ul><li><a href="guide.html#format">Format</a></li><li><a href="guide.html#syllabus">Syllabus</a></li><li><a href="guide.html#methode">Méthode</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

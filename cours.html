@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cours de physique — Orbite, préparation IPhO</title>
+  <meta name="description" content="Neuf chapitres de cours pour l'IPhO : mécanique, électromagnétisme, thermodynamique, ondes et optique, quantique et relativité, mathématiques, expérimental. Formulaire essentiel et constantes physiques.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide</a>
+                <a href="cours.html" class="active">Cours</a>
+                <a href="problemes.html">Problèmes</a>
+        <a href="examens.html">Examens blancs</a>
+        <a href="ressources.html">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:40px;">
+      <div class="container">
+        <span class="eyebrow">Cours · Le programme</span>
+        <h1 class="display" style="max-width:900px;">Neuf chapitres,<br>une seule <span class="accent">physique</span>.</h1>
+        <p class="lead">
+          Chaque chapitre suit la même structure : notions essentielles, formules à
+          maîtriser, démonstrations clés, pièges classiques et exemple résolu. Objectif :
+          que vous puissiez <strong>reconstruire</strong> le cours de mémoire, pas le réciter.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="cours-mecanique.html">Commencer par la mécanique →</a>
+          <a class="btn btn-ghost" href="#formulaire">Formulaire essentiel</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRES -->
+    <section class="section-sm" id="chapitres">
+      <div class="container">
+        <div class="grid grid-2">
+          <a class="card reveal" href="cours-mecanique.html" style="padding:30px;">
+            <span class="card-num">Ch. 01</span>
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-24 12 12)"/><circle cx="20" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3>Mécanique</h3>
+            <p>Cinématique, lois de Newton, énergie, quantité de mouvement, gravitation, solide rigide, fluides et oscillateurs. Le chapitre le plus rentable.</p>
+            <div class="tags" style="margin-top:8px;">
+              <span class="tag">8 sections</span><span class="tag">12 formules clés</span><span class="tag">3 exemples</span>
+            </div>
+            <span class="card-foot">Ouvrir le chapitre →</span>
+          </a>
+
+          <a class="card reveal" href="cours-electromagnetisme.html" style="padding:30px;">
+            <span class="card-num">Ch. 02</span>
+            <span class="card-icon violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12h4l2-6 3 12 2.5-8 2 4h4.5"/></svg>
+            </span>
+            <h3>Électromagnétisme</h3>
+            <p>Électrostatique, condensateurs, circuits, magnétostatique, induction, courant alternatif et équations de Maxwell. Le domaine le plus transversal.</p>
+            <div class="tags" style="margin-top:8px;">
+              <span class="tag">7 sections</span><span class="tag">14 formules clés</span><span class="tag">3 exemples</span>
+            </div>
+            <span class="card-foot">Ouvrir le chapitre →</span>
+          </a>
+
+          <a class="card reveal" href="cours-thermodynamique.html" style="padding:30px;">
+            <span class="card-num">Ch. 03</span>
+            <span class="card-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 3h4v9.2a4 4 0 1 1-4 0z"/><path d="M12 8v6"/><path d="M17 5h4M17 9h3"/></svg>
+            </span>
+            <h3>Thermodynamique</h3>
+            <p>Gaz parfaits, premier et second principes, entropie, cycles et transferts thermiques. Le chapitre où le sens physique compte le plus.</p>
+            <div class="tags" style="margin-top:8px;">
+              <span class="tag">6 sections</span><span class="tag">11 formules clés</span><span class="tag">3 exemples</span>
+            </div>
+            <span class="card-foot">Ouvrir le chapitre →</span>
+          </a>
+
+          <a class="card reveal" href="cours-optique-ondes.html" style="padding:30px;">
+            <span class="card-num">Ch. 04</span>
+            <span class="card-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 9c3-5 6 5 9 0s6 5 9 0"/><path d="M2 15c3-5 6 5 9 0s6 5 9 0" opacity=".5"/></svg>
+            </span>
+            <h3>Ondes &amp; optique</h3>
+            <p>Équation d'onde, superposition, ondes stationnaires, Doppler, optique géométrique, interférences et diffraction.</p>
+            <div class="tags" style="margin-top:8px;">
+              <span class="tag">7 sections</span><span class="tag">12 formules clés</span><span class="tag">3 exemples</span>
+            </div>
+            <span class="card-foot">Ouvrir le chapitre →</span>
+          </a>
+
+          <a class="card reveal" href="cours-quantique.html" style="padding:30px;">
+            <span class="card-num">Ch. 05</span>
+            <span class="card-icon rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 4"/></svg>
+            </span>
+            <h3>Quantique &amp; relativité</h3>
+            <p>Photons, effet photoélectrique, Bohr, de Broglie, puits de potentiel, puis transformations de Lorentz et énergie relativiste.</p>
+            <div class="tags" style="margin-top:8px;">
+              <span class="tag">6 sections</span><span class="tag">10 formules clés</span><span class="tag">3 exemples</span>
+            </div>
+            <span class="card-foot">Ouvrir le chapitre →</span>
+          </a>
+
+          <a class="card reveal" href="#experimental" style="padding:30px;">
+            <span class="card-num">Ch. 06</span>
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 8.5A2 2 0 0 0 6.7 21h10.6a2 2 0 0 0 1.7-3.5L14 9V3"/><path d="M7.5 15h9"/></svg>
+            </span>
+            <h3>Expérimental &amp; incertitudes</h3>
+            <p>Protocole, mesures, incertitudes de type A et B, propagation, régression, graphiques et conclusion quantitative.</p>
+            <div class="tags" style="margin-top:8px;">
+              <span class="tag">Méthode</span><span class="tag">20 points</span><span class="tag">Fiches</span>
+            </div>
+            <span class="card-foot">Voir la méthode →</span>
+          </a>
+
+          <a class="card reveal" href="#maths" style="padding:30px;">
+            <span class="card-num">Ch. 07</span>
+            <span class="card-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 18c4 0 4-12 8-12s4 12 8 12"/><path d="M3 21h18"/></svg>
+            </span>
+            <h3>Mathématiques pour la physique</h3>
+            <p>Dérivées, intégrales, équations différentielles, vecteurs, complexes et approximations. La boîte à outils indispensable.</p>
+            <div class="tags" style="margin-top:8px;">
+              <span class="tag">Référence</span><span class="tag">À garder ouvert</span>
+            </div>
+            <span class="card-foot">Voir la boîte à outils →</span>
+          </a>
+
+          <a class="card reveal" href="problemes.html" style="padding:30px;">
+            <span class="card-num">Ch. 08</span>
+            <span class="card-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+            </span>
+            <h3>Problèmes &amp; stratégie</h3>
+            <p>Comment attaquer un énoncé long, choisir ses approximations, rédiger et gérer son temps. Passer du cours à la compétition.</p>
+            <div class="tags" style="margin-top:8px;">
+              <span class="tag">Méthode</span><span class="tag">8 problèmes</span>
+            </div>
+            <span class="card-foot">Voir les problèmes →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUIVI -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="panel" data-progress="cours" style="padding:26px;">
+          <div class="progress-meta">
+            <span>Progression dans les chapitres</span>
+            <span><b data-pct>0 %</b> · <span data-count class="mono">0 / 0</span></span>
+          </div>
+          <div class="progress-track" style="margin-bottom:16px;"><i data-bar></i></div>
+          <div class="check-list" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));display:grid;">
+            <label class="check"><input type="checkbox" data-check="meca"><span>Mécanique — lu et exercices faits</span></label>
+            <label class="check"><input type="checkbox" data-check="em"><span>Électromagnétisme — lu et exercices faits</span></label>
+            <label class="check"><input type="checkbox" data-check="thermo"><span>Thermodynamique — lu et exercices faits</span></label>
+            <label class="check"><input type="checkbox" data-check="ondes"><span>Ondes &amp; optique — lu et exercices faits</span></label>
+            <label class="check"><input type="checkbox" data-check="quant"><span>Quantique &amp; relativité — lu et exercices faits</span></label>
+            <label class="check"><input type="checkbox" data-check="maths"><span>Outils mathématiques maîtrisés</span></label>
+            <label class="check"><input type="checkbox" data-check="labo"><span>Méthode expérimentale maîtrisée</span></label>
+            <label class="check"><input type="checkbox" data-check="formulaire"><span>Formulaire reconstruit de mémoire</span></label>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+            <button class="btn btn-ghost btn-sm" data-reset type="button">Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATHS -->
+    <section class="section" id="maths">
+      <div class="container container-narrow" style="width:min(900px,calc(100% - 44px));">
+        <span class="eyebrow">Chapitre 07</span>
+        <h2>La boîte à outils mathématiques</h2>
+        <p class="lead" style="font-size:1rem;">Les sept opérations qui reviennent dans presque tous les problèmes. Si l'une d'elles vous demande un effort, c'est là qu'il faut investir en premier.</p>
+
+        <div class="grid grid-2" style="margin-top:30px;">
+          <div class="panel">
+            <h4 style="margin-top:0;color:var(--cyan);">1 · Dériver</h4>
+            <p style="font-size:.9rem;">La dérivée est un <em>taux de variation</em> : vitesse, courant, pente d'une courbe.</p>
+            <span class="eq">\[ (uv)' = u'v + uv' \qquad \left(\frac{u}{v}\right)' = \frac{u'v-uv'}{v^2} \]</span>
+            <span class="eq">\[ \frac{d}{dt}\sin(\omega t) = \omega\cos(\omega t) \]</span>
+            <p class="text-muted" style="font-size:.82rem;margin:0;">Piège : ne jamais oublier le facteur \(\omega\) ou \(2x\) de la composition.</p>
+          </div>
+          <div class="panel">
+            <h4 style="margin-top:0;color:var(--cyan);">2 · Intégrer</h4>
+            <p style="font-size:.9rem;">L'intégrale accumule : énergie, charge, flux, aire sous la courbe.</p>
+            <span class="eq">\[ \int x^n dx = \frac{x^{n+1}}{n+1} \qquad \int \frac{dx}{x} = \ln|x| \]</span>
+            <span class="eq">\[ \int u\,dv = uv - \int v\,du \]</span>
+            <p class="text-muted" style="font-size:.82rem;margin:0;">Réflexe : vérifier en dérivant le résultat.</p>
+          </div>
+          <div class="panel">
+            <h4 style="margin-top:0;color:var(--cyan);">3 · Résoudre une équation différentielle</h4>
+            <p style="font-size:.9rem;">Le schéma universel : régime transitoire exponentiel + régime permanent.</p>
+            <span class="eq">\[ \tau\dot{x} + x = A \;\Rightarrow\; x(t) = A + (x_0-A)e^{-t/\tau} \]</span>
+            <p class="text-muted" style="font-size:.82rem;margin:0;">Pour l'ordre 2 : \(\ddot{x} + 2\gamma\dot{x} + \omega_0^2x = 0\), chercher \(e^{rt}\).</p>
+          </div>
+          <div class="panel">
+            <h4 style="margin-top:0;color:var(--cyan);">4 · Manipuler les vecteurs</h4>
+            <p style="font-size:.9rem;">Deux produits, deux usages.</p>
+            <span class="eq">\[ \vec{a}\cdot\vec{b} = ab\cos\theta \quad \text{(travail, flux)} \]</span>
+            <span class="eq">\[ |\vec{a}\times\vec{b}| = ab\sin\theta \quad \text{(moment, Lorentz)} \]</span>
+            <p class="text-muted" style="font-size:.82rem;margin:0;">Toujours dessiner le trièdre et vérifier le sens (règle de la main droite).</p>
+          </div>
+          <div class="panel">
+            <h4 style="margin-top:0;color:var(--cyan);">5 · Approximer</h4>
+            <p style="font-size:.9rem;">Les développements limités sont l'outil n°1 du physicien.</p>
+            <span class="eq">\[ (1+x)^n \approx 1+nx \quad (|x|\ll1) \]</span>
+            <span class="eq">\[ \sin x \approx x,\quad \cos x \approx 1-\frac{x^2}{2},\quad e^x \approx 1+x \]</span>
+            <p class="text-muted" style="font-size:.82rem;margin:0;">Toujours préciser l'ordre de l'approximation utilisé.</p>
+          </div>
+          <div class="panel">
+            <h4 style="margin-top:0;color:var(--cyan);">6 · Passer en complexes</h4>
+            <p style="font-size:.9rem;">Indispensable pour les circuits en alternatif et les ondes.</p>
+            <span class="eq">\[ \underline{Z}_R = R,\quad \underline{Z}_L = jL\omega,\quad \underline{Z}_C = \frac{1}{jC\omega} \]</span>
+            <p class="text-muted" style="font-size:.82rem;margin:0;">La partie réelle est la grandeur physique ; le module donne l'amplitude.</p>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:22px;">
+          <span class="note-tag">Méthode · l'analyse dimensionnelle</span>
+          <p>Avant tout calcul, écrivez les dimensions des grandeurs. Une relation fausse se trahit presque toujours par ses unités. L'analyse dimensionnelle permet aussi de <em>deviner</em> une loi : si la période d'un pendule ne peut dépendre que de \(L\) et \(g\), alors \(T \propto \sqrt{L/g}\) — sans résoudre l'équation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPÉRIMENTAL -->
+    <section class="section bg-2" id="experimental">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow amber">Chapitre 06</span>
+            <h2>L'expérimental, cette épreuve qui change tout</h2>
+            <p>
+              Deux problèmes, cinq heures, vingt points : l'expérimental pèse souvent
+              autant qu'un tiers de la note finale. La bonne nouvelle ? Les attentes sont
+              très codifiées. Un candidat méthodique y gagne beaucoup plus qu'un théoricien
+              brillant mais désorganisé.
+            </p>
+            <ul class="list-check">
+              <li>Un protocole écrit et justifié avant de manipuler.</li>
+              <li>Un tableau de mesures avec unités et incertitudes.</li>
+              <li>Un graphique avant tout calcul, linéarisé si nécessaire.</li>
+              <li>Une régression et une incertitude sur la pente.</li>
+              <li>Une conclusion qui compare à la théorie et discute les écarts.</li>
+            </ul>
+            <a class="link-arrow" href="guide.html#experimental">Méthode expérimentale détaillée →</a>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Les formules à connaître</h3>
+            <div class="formula-grid" style="grid-template-columns:1fr;">
+              <div class="formula"><span class="f-name">Moyenne et écart-type</span><span class="f-eq">\(\bar{x}=\frac1n\sum x_i,\quad \sigma=\sqrt{\frac{\sum(x_i-\bar{x})^2}{n-1}}\)</span></div>
+              <div class="formula"><span class="f-name">Incertitude de type A</span><span class="f-eq">\(u_A = \sigma/\sqrt{n}\)</span></div>
+              <div class="formula"><span class="f-name">Incertitude composée</span><span class="f-eq">\(u_f=\sqrt{\sum_i\left(\frac{\partial f}{\partial x_i}u_{x_i}\right)^2}\)</span></div>
+              <div class="formula"><span class="f-name">Régression linéaire</span><span class="f-eq">\(a=\frac{\mathrm{cov}(x,y)}{\mathrm{var}(x)},\quad b=\bar{y}-a\bar{x}\)</span></div>
+              <div class="formula"><span class="f-name">Écart relatif</span><span class="f-eq">\(\varepsilon = \frac{|x_{\text{mes}}-x_{\text{th}}|}{x_{\text{th}}}\)</span></div>
+            </div>
+            <p class="text-muted" style="font-size:.78rem;margin-top:14px;">Conventions variables selon les pays : précisez toujours celle que vous utilisez.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULAIRE -->
+    <section class="section" id="formulaire">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Référence</span>
+          <h2>Le formulaire essentiel</h2>
+          <p>À connaître par cœur, mais surtout à savoir <em>retrouver</em>. Chaque formule doit être accompagnée de son domaine de validité.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="panel">
+            <h3 style="margin-top:0;">Mécanique</h3>
+            <div class="formula-grid" style="grid-template-columns:1fr;">
+              <div class="formula"><span class="f-name">Cinématique</span><span class="f-eq">\(v=\dot{x},\quad a=\dot{v}=\ddot{x}\)</span></div>
+              <div class="formula"><span class="f-name">Deuxième loi de Newton</span><span class="f-eq">\(\sum\vec{F}=m\vec{a}\)</span></div>
+              <div class="formula"><span class="f-name">Énergies</span><span class="f-eq">\(E_c=\tfrac12mv^2,\quad E_{pp}=mgh,\quad E_{pe}=\tfrac12kx^2\)</span></div>
+              <div class="formula"><span class="f-name">Quantité de mouvement</span><span class="f-eq">\(\vec{p}=m\vec{v},\quad \sum\vec{p}=\text{cste}\)</span></div>
+              <div class="formula"><span class="f-name">Gravitation</span><span class="f-eq">\(F=G\frac{m_1m_2}{r^2},\quad E_p=-G\frac{m_1m_2}{r}\)</span></div>
+              <div class="formula"><span class="f-name">Troisième loi de Kepler</span><span class="f-eq">\(T^2=\frac{4\pi^2}{GM}a^3\)</span></div>
+              <div class="formula"><span class="f-name">Pendule simple (petites oscillations)</span><span class="f-eq">\(T=2\pi\sqrt{L/g}\)</span></div>
+              <div class="formula"><span class="f-name">Moment d'inertie (tige, disque, sphère)</span><span class="f-eq">\(\frac{1}{12}mL^2,\ \frac12mR^2,\ \frac25mR^2\)</span></div>
+              <div class="formula"><span class="f-name">Bernoulli (fluide parfait, permanent)</span><span class="f-eq">\(p+\tfrac12\rho v^2+\rho gz=\text{cste}\)</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Électromagnétisme</h3>
+            <div class="formula-grid" style="grid-template-columns:1fr;">
+              <div class="formula"><span class="f-name">Coulomb</span><span class="f-eq">\(F=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}\)</span></div>
+              <div class="formula"><span class="f-name">Champ et potentiel</span><span class="f-eq">\(\vec{E}=-\vec{\nabla}V,\quad V=\frac{q}{4\pi\varepsilon_0 r}\)</span></div>
+              <div class="formula"><span class="f-name">Théorème de Gauss</span><span class="f-eq">\(\oint\vec{E}\cdot d\vec{S}=Q_{\text{int}}/\varepsilon_0\)</span></div>
+              <div class="formula"><span class="f-name">Condensateur plan</span><span class="f-eq">\(C=\varepsilon_0\frac{S}{e},\quad E=\tfrac12CU^2\)</span></div>
+              <div class="formula"><span class="f-name">Loi d'Ohm / effet Joule</span><span class="f-eq">\(U=RI,\quad P=RI^2\)</span></div>
+              <div class="formula"><span class="f-name">Circuit RC</span><span class="f-eq">\(\tau=RC,\quad u_C=U(1-e^{-t/\tau})\)</span></div>
+              <div class="formula"><span class="f-name">Biot et Savart (fil infini)</span><span class="f-eq">\(B=\frac{\mu_0I}{2\pi r}\)</span></div>
+              <div class="formula"><span class="f-name">Force de Laplace / Lorentz</span><span class="f-eq">\(\vec{F}=I\vec{\ell}\times\vec{B},\quad \vec{F}=q(\vec{E}+\vec{v}\times\vec{B})\)</span></div>
+              <div class="formula"><span class="f-name">Induction</span><span class="f-eq">\(e=-\frac{d\Phi}{dt},\quad \Phi=BS\cos\theta\)</span></div>
+              <div class="formula"><span class="f-name">Circuit RL</span><span class="f-eq">\(\tau=L/R,\quad i=I_\infty(1-e^{-t/\tau})\)</span></div>
+              <div class="formula"><span class="f-name">Résonance LC</span><span class="f-eq">\(\omega_0=\frac{1}{\sqrt{LC}}\)</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Thermodynamique</h3>
+            <div class="formula-grid" style="grid-template-columns:1fr;">
+              <div class="formula"><span class="f-name">Gaz parfait</span><span class="f-eq">\(PV=nRT=Nk_BT\)</span></div>
+              <div class="formula"><span class="f-name">Énergie interne (monoatomique)</span><span class="f-eq">\(U=\tfrac32nRT\)</span></div>
+              <div class="formula"><span class="f-name">Premier principe</span><span class="f-eq">\(\Delta U=Q+W,\quad W=-\int P\,dV\)</span></div>
+              <div class="formula"><span class="f-name">Adiabatique réversible</span><span class="f-eq">\(PV^\gamma=\text{cste},\quad TV^{\gamma-1}=\text{cste}\)</span></div>
+              <div class="formula"><span class="f-name">Entropie (réversible)</span><span class="f-eq">\(dS=\frac{\delta Q_{\text{rév}}}{T}\)</span></div>
+              <div class="formula"><span class="f-name">Carnot</span><span class="f-eq">\(\eta_C=1-\frac{T_f}{T_c}\)</span></div>
+              <div class="formula"><span class="f-name">Conduction (Fourier)</span><span class="f-eq">\(\Phi=-kS\frac{dT}{dx}\)</span></div>
+              <div class="formula"><span class="f-name">Rayonnement (Stefan)</span><span class="f-eq">\(\Phi=\varepsilon\sigma S T^4\)</span></div>
+              <div class="formula"><span class="f-name">Calorimétrie</span><span class="f-eq">\(Q=mc\Delta T,\quad Q=mL\)</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Ondes, optique, quantique</h3>
+            <div class="formula-grid" style="grid-template-columns:1fr;">
+              <div class="formula"><span class="f-name">Onde</span><span class="f-eq">\(v=\lambda f=\lambda/T\)</span></div>
+              <div class="formula"><span class="f-name">Corde fixée aux deux bouts</span><span class="f-eq">\(f_n=\frac{n}{2L}\sqrt{\frac{T}{\mu}}\)</span></div>
+              <div class="formula"><span class="f-name">Effet Doppler (son)</span><span class="f-eq">\(f'=f\frac{v\pm v_o}{v\mp v_s}\)</span></div>
+              <div class="formula"><span class="f-name">Niveau sonore</span><span class="f-eq">\(L=10\log_{10}(I/I_0)\), \(I_0=10^{-12}\,\text{W·m}^{-2}\)</span></div>
+              <div class="formula"><span class="f-name">Snell-Descartes</span><span class="f-eq">\(n_1\sin i_1=n_2\sin i_2\)</span></div>
+              <div class="formula"><span class="f-name">Lentille mince</span><span class="f-eq">\(\frac1f=\frac1p+\frac1{p'},\quad \gamma=-\frac{p'}{p}\)</span></div>
+              <div class="formula"><span class="f-name">Interférences de Young</span><span class="f-eq">\(i=\frac{\lambda D}{a}\)</span></div>
+              <div class="formula"><span class="f-name">Réseau / diffraction</span><span class="f-eq">\(d\sin\theta=k\lambda,\quad \sin\theta\approx\frac{\lambda}{a}\)</span></div>
+              <div class="formula"><span class="f-name">Photon</span><span class="f-eq">\(E=h\nu=\frac{hc}{\lambda}\)</span></div>
+              <div class="formula"><span class="f-name">de Broglie</span><span class="f-eq">\(\lambda=\frac{h}{p}\)</span></div>
+              <div class="formula"><span class="f-name">Bohr</span><span class="f-eq">\(E_n=-\frac{13{,}6}{n^2}\ \text{eV},\quad r_n=n^2a_0\)</span></div>
+              <div class="formula"><span class="f-name">Lorentz</span><span class="f-eq">\(\gamma=\frac{1}{\sqrt{1-\beta^2}},\quad E=\gamma mc^2\)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTANTES -->
+    <section class="section bg-2">
+      <div class="container">
+        <div class="split split-wide">
+          <div>
+            <span class="eyebrow">À mémoriser</span>
+            <h2>Constantes et ordres de grandeur</h2>
+            <p>
+              Vous n'avez pas besoin de connaître dix chiffres significatifs, mais vous
+              devez savoir situer une grandeur. Sauriez-vous dire, sans calculatrice, si
+              l'énergie d'un photon visible vaut \(10^{-3}\), \(10^{-19}\) ou \(10^{-30}\) joules ?
+            </p>
+            <p style="font-size:.9rem;color:var(--muted);">Astuce : retenez les valeurs à 2 ou 3 chiffres significatifs, et les conversions utiles (1 eV ≈ 1,6 × 10⁻¹⁹ J).</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data compact">
+              <caption>Constantes fondamentales</caption>
+              <thead><tr><th>Grandeur</th><th>Valeur</th></tr></thead>
+              <tbody>
+                <tr><td>Vitesse de la lumière \(c\)</td><td class="num">2,998 × 10⁸ m·s⁻¹</td></tr>
+                <tr><td>Constante de Planck \(h\)</td><td class="num">6,626 × 10⁻³⁴ J·s</td></tr>
+                <tr><td>Charge élémentaire \(e\)</td><td class="num">1,602 × 10⁻¹⁹ C</td></tr>
+                <tr><td>Masse de l'électron \(m_e\)</td><td class="num">9,109 × 10⁻³¹ kg</td></tr>
+                <tr><td>Masse du proton \(m_p\)</td><td class="num">1,673 × 10⁻²⁷ kg</td></tr>
+                <tr><td>Constante de gravitation \(G\)</td><td class="num">6,674 × 10⁻¹¹ m³·kg⁻¹·s⁻²</td></tr>
+                <tr><td>Constante de Boltzmann \(k_B\)</td><td class="num">1,381 × 10⁻²³ J·K⁻¹</td></tr>
+                <tr><td>Nombre d'Avogadro \(N_A\)</td><td class="num">6,022 × 10²³ mol⁻¹</td></tr>
+                <tr><td>Constante des gaz \(R\)</td><td class="num">8,314 J·mol⁻¹·K⁻¹</td></tr>
+                <tr><td>Permittivité du vide \(\varepsilon_0\)</td><td class="num">8,854 × 10⁻¹² F·m⁻¹</td></tr>
+                <tr><td>Perméabilité du vide \(\mu_0\)</td><td class="num">1,257 × 10⁻⁶ H·m⁻¹</td></tr>
+                <tr><td>Champ de pesanteur \(g\)</td><td class="num">9,81 m·s⁻²</td></tr>
+                <tr><td>Constante de Stefan \(\sigma\)</td><td class="num">5,670 × 10⁻⁸ W·m⁻²·K⁻⁴</td></tr>
+                <tr><td>Rayon de Bohr \(a_0\)</td><td class="num">5,292 × 10⁻¹¹ m</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <span class="eyebrow">Le cours ne suffit pas</span>
+          <h2>Un chapitre lu n'est pas un chapitre su.</h2>
+          <p>Après chaque section, faites au moins trois exercices : un direct, un de réflexion, un problème long. C'est là que la compréhension se construit.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#chapitres">Voir les cours et leurs exercices →</a>
+            <a class="btn btn-ghost" href="problemes.html">Voir les problèmes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique.</p>
+        </div>
+        <div><h4>Parcours</h4><ul><li><a href="guide.html">Guide complet</a></li><li><a href="cours.html">Cours</a></li></ul></div>
+        <div><h4>Entraînement</h4><ul><li><a href="problemes.html">Problèmes</a></li><li><a href="examens.html">Examens blancs</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="cours.html#experimental">Expérimental</a></li></ul></div>
+        <div><h4>Repères</h4><ul><li><a href="guide.html#format">Format</a></li><li><a href="guide.html#syllabus">Syllabus</a></li><li><a href="guide.html#methode">Méthode</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

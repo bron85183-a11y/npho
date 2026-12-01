@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Électromagnétisme — Cours IPhO | Orbite</title>
+  <meta name="description" content="Cours d'électromagnétisme pour l'IPhO : électrostatique, condensateurs, circuits, magnétostatique, induction, courant alternatif et équations de Maxwell, avec exemple résolu.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/exercises-data.js"></script>
+  <script defer src="assets/js/lesson-exercises.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide</a>
+                <a href="cours.html" class="active">Cours</a>
+                <a href="problemes.html">Problèmes</a>
+        <a href="examens.html">Examens blancs</a>
+        <a href="ressources.html">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:18px;">
+      <div class="container">
+        <span class="eyebrow">Cours · Chapitre 02</span>
+        <h1 class="display" style="max-width:820px;font-size:clamp(2.1rem,5vw,3.2rem);">Électromagnétisme</h1>
+        <p class="lead">
+          Un seul jeu d'équations pour la lumière, les circuits, les moteurs et les
+          accélérateurs. Le chapitre le plus transversal de l'IPhO : il fournit des outils
+          que l'on retrouve en optique, en thermo (rayonnement) et même en mécanique
+          (rails de Laplace, particules chargées).
+        </p>
+        <div class="lesson-meta">
+          <span class="pill cyan">Niveau : fondamental</span>
+          <span class="pill">≈ 2 h 30 de lecture</span>
+          <span class="pill amber">Prérequis : intégrales, complexes</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container lesson-layout" style="padding-bottom:30px;">
+      <aside class="lesson-toc" aria-label="Sommaire du chapitre">
+        <span class="toc-label">Sommaire</span>
+        <ol>
+          <li><a href="#electrostatique">Électrostatique</a></li>
+          <li><a href="#condensateurs">Condensateurs</a></li>
+          <li><a href="#circuits">Circuits et RC</a></li>
+          <li><a href="#magnetostatique">Magnétostatique</a></li>
+          <li><a href="#induction">Induction</a></li>
+          <li><a href="#ac">Courant alternatif</a></li>
+          <li><a href="#maxwell">Maxwell et ondes</a></li>
+          <li><a href="#exemple">Exemple résolu</a></li>
+          <li><a href="#pieges">Pièges classiques</a></li>
+        </ol>
+        <div class="toc-progress">
+          <button class="btn btn-ghost btn-sm btn-block" data-print type="button">Imprimer le cours</button>
+        </div>
+      </aside>
+
+      <article class="lesson-article">
+        <div class="note">
+          <span class="note-tag">Objectifs du chapitre</span>
+          <p>Savoir calculer un champ par symétrie (Gauss, Ampère), traiter un régime transitoire RC ou RL, appliquer Faraday avec le bon signe, et interpréter un circuit RLC en résonance.</p>
+        </div>
+
+        <section id="electrostatique">
+          <h2>1. Électrostatique</h2>
+          <p>
+            Les charges immobiles créent un champ électrique et un potentiel. Toute la
+            discipline découle de la loi de Coulomb et du principe de superposition.
+          </p>
+          <span class="eq">\[ \vec F_{12}=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}\,\vec u_{12},
+          \qquad k=\frac{1}{4\pi\varepsilon_0}\approx9\times10^9\ \text{S.I.} \]</span>
+
+          <div class="formula-grid">
+            <div class="formula"><span class="f-name">Champ</span><span class="f-eq">\(\vec E=\vec F/q\)</span></div>
+            <div class="formula"><span class="f-name">Potentiel</span><span class="f-eq">\(V=kq/r,\quad \vec E=-\vec\nabla V\)</span></div>
+            <div class="formula"><span class="f-name">Énergie potentielle</span><span class="f-eq">\(E_p=qV\)</span></div>
+            <div class="formula"><span class="f-name">Théorème de Gauss</span><span class="f-eq">\(\oint\vec E\cdot d\vec S=Q_{\text{int}}/\varepsilon_0\)</span></div>
+          </div>
+
+          <h3>Le réflexe Gauss</h3>
+          <p>
+            On choisit une surface de Gauss adaptée à la symétrie. Trois résultats à
+            connaître parfaitement :
+          </p>
+          <div class="table-wrap">
+            <table class="data compact">
+              <thead><tr><th>Distribution</th><th>Champ</th><th>Potentiel</th></tr></thead>
+              <tbody>
+                <tr><td>Sphère de rayon \(R\), charge \(Q\)</td><td class="num">\(E=kQ/r^2\) si \(r>R\), \(0\) dedans</td><td class="num">\(V=kQ/r\) dehors, constant dedans</td></tr>
+                <tr><td>Fil infini, densité \(\lambda\)</td><td class="num">\(E=\dfrac{\lambda}{2\pi\varepsilon_0 r}\)</td><td class="num">\(V=-\dfrac{\lambda}{2\pi\varepsilon_0}\ln r+\text{cste}\)</td></tr>
+                <tr><td>Plan infini, densité \(\sigma\)</td><td class="num">\(E=\dfrac{\sigma}{2\varepsilon_0}\)</td><td class="num">varie linéairement</td></tr>
+                <tr><td>Conducteur en équilibre</td><td class="num">\(E=0\) à l'intérieur</td><td class="num">\(V\) constant</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Le champ au voisinage immédiat d'un conducteur vaut \(E=\sigma/\varepsilon_0\) :
+            le facteur 2 par rapport au plan vient de ce que tout le champ est d'un seul
+            côté. Cette distinction est une source classique d'erreur.
+          </p>
+
+          <div class="tip">
+            <span class="note-tag">Méthode</span>
+            <p>Avant tout calcul de champ, identifier la symétrie (sphérique, cylindrique, plane). Si aucune symétrie exploitable n'existe, on revient à l'intégration directe par superposition.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>le champ electrique est cree par les charges. La loi de Coulomb donne la force entre deux charges.</p>
+              <h4>Exemple concret</h4>
+              <p>deux charges de 1 uC a 10 cm s attirent avec une force de 0.9 N.</p>
+              <h4>Application</h4>
+              <p>que se passe-t-il si on double la distance ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-electromagnetisme.html#electrostatique"></div>
+          </section>
+
+        <section id="condensateurs">
+          <h2>2. Condensateurs et énergie électrostatique</h2>
+          <span class="eq">\[ Q=CU,\qquad C=\varepsilon_0\varepsilon_r\frac{S}{e}\ \text{(plan)} \]</span>
+          <p>Les associations suivent les règles inverses de celles des résistances :</p>
+          <div class="formula-grid">
+            <div class="formula"><span class="f-name">Série</span><span class="f-eq">\(\dfrac{1}{C_{eq}}=\sum\dfrac{1}{C_i}\)</span></div>
+            <div class="formula"><span class="f-name">Parallèle</span><span class="f-eq">\(C_{eq}=\sum C_i\)</span></div>
+            <div class="formula"><span class="f-name">Énergie stockée</span><span class="f-eq">\(E=\tfrac12CU^2=\dfrac{Q^2}{2C}\)</span></div>
+            <div class="formula"><span class="f-name">Densité d'énergie</span><span class="f-eq">\(u=\tfrac12\varepsilon_0E^2\)</span></div>
+          </div>
+
+          <h3>Pourquoi l'énergie varie en \(U^2\)</h3>
+          <p>
+            Pour charger un condensateur, il faut fournir un travail contre la répulsion des
+            charges déjà présentes. À mesure que \(U\) augmente, chaque charge supplémentaire
+            coûte davantage : \(\int_0^Q (q/C)\,dq = Q^2/2C\). C'est la même structure que
+            l'énergie d'un ressort, \(\tfrac12kx^2\).
+          </p>
+          <div class="warn">
+            <span class="note-tag">Piège</span>
+            <p>Lorsqu'on insère un diélectrique, il faut préciser si le condensateur est <em>isolé</em> (charge constante, \(U\) diminue) ou <em>connecté</em> (tension constante, charge augmente). Les résultats, et parfois le signe du travail, changent.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>un condensateur stocke de l energie electrique. Sa capacite depend de la geometrie.</p>
+              <h4>Exemple concret</h4>
+              <p>un condensateur plan de 100 cm2 et 1 mm d epaisseur a C = 88.5 pF.</p>
+              <h4>Application</h4>
+              <p>comment augmenter la capacite ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-electromagnetisme.html#condensateurs"></div>
+          </section>
+
+        <section id="circuits">
+          <h2>3. Circuits et régimes transitoires</h2>
+          <p>Deux lois suffisent pour tout réseau linéaire :</p>
+          <ul class="list-plain">
+            <li><strong>Nœuds :</strong> \(\sum I_{\text{entrant}}=\sum I_{\text{sortant}}\).</li>
+            <li><strong>Mailles :</strong> \(\sum \pm U_i=0\) le long d'une maille fermée.</li>
+          </ul>
+
+          <h3>Circuit RC</h3>
+          <p>Pour la charge sous tension constante \(U_0\) :</p>
+          <span class="eq">\[ u_C(t)=U_0\left(1-e^{-t/\tau}\right),\qquad i(t)=\frac{U_0}{R}e^{-t/\tau},\qquad \tau=RC \]</span>
+          <p>
+            La constante de temps \(\tau\) est le temps caractéristique : au bout de \(\tau\),
+            la grandeur a parcouru 63 % de sa variation ; au bout de \(5\tau\), on considère
+            le régime permanent atteint à 99 %.
+          </p>
+
+          <h3>Mesures et instruments</h3>
+          <ul class="list-plain">
+            <li>Un <strong>ampèremètre</strong> se branche en série, de faible résistance.</li>
+            <li>Un <strong>voltmètre</strong> se branche en parallèle, de forte résistance.</li>
+            <li>Un <strong>oscilloscope</strong> mesure une tension : pour observer un courant, on mesure la tension aux bornes d'une résistance shunt.</li>
+          </ul>
+          <div class="tip">
+            <span class="note-tag">Ordre de grandeur</span>
+            <p>Un circuit RC de laboratoire a typiquement \(\tau\) entre 1 ms et 10 s. Si vous trouvez \(10^{-9}\) s ou \(10^6\) s, vérifiez vos unités (µF, kΩ).</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>les circuits RC et RL ont une constante de temps tau. La charge se fait de facon exponentielle.</p>
+              <h4>Exemple concret</h4>
+              <p>un condensateur de 100 uF charge a travers 10 kOhm. tau = 1 s.</p>
+              <h4>Application</h4>
+              <p>au bout de combien de temps la charge atteint 90 % ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-electromagnetisme.html#circuits"></div>
+          </section>
+
+        <section id="magnetostatique">
+          <h2>4. Magnétostatique</h2>
+          <p>Les charges en mouvement créent un champ magnétique, décrit par Biot et Savart :</p>
+          <span class="eq">\[ d\vec B=\frac{\mu_0}{4\pi}\frac{i\,d\vec\ell\times\vec u_r}{r^2} \]</span>
+
+          <div class="table-wrap">
+            <table class="data compact">
+              <caption>Champs magnétiques à connaître</caption>
+              <thead><tr><th>Configuration</th><th>Champ</th></tr></thead>
+              <tbody>
+                <tr><td>Fil infini, courant \(I\), distance \(r\)</td><td class="num">\(B=\dfrac{\mu_0I}{2\pi r}\)</td></tr>
+                <tr><td>Spire de rayon \(R\), au centre</td><td class="num">\(B=\dfrac{\mu_0I}{2R}\)</td></tr>
+                <tr><td>Solénoïde, \(n\) spires par mètre</td><td class="num">\(B=\mu_0nI\)</td></tr>
+                <tr><td>Intérieur d'un tore</td><td class="num">\(B=\dfrac{\mu_0NI}{2\pi r}\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Force magnétique</h3>
+          <span class="eq">\[ \vec F=q\vec v\times\vec B \qquad (\text{force de Lorentz}), \qquad
+          \vec F=I\vec\ell\times\vec B \qquad (\text{Laplace}) \]</span>
+          <p>
+            La force magnétique ne travaille jamais : elle est toujours perpendiculaire à la
+            vitesse. Elle courbe la trajectoire sans modifier l'énergie cinétique.
+          </p>
+
+          <h3>Mouvement circulaire d'une particule chargée</h3>
+          <span class="eq">\[ r=\frac{mv}{qB},\qquad T=\frac{2\pi m}{qB},\qquad \omega_c=\frac{qB}{m} \]</span>
+          <p>
+            La période est indépendante de la vitesse en régime non relativiste : c'est le
+            principe du cyclotron. Un <strong>sélecteur de vitesse</strong> combine champs
+            électrique et magnétique pour ne laisser passer que \(v=E/B\).
+          </p>
+
+          <div class="note">
+            <span class="note-tag">Relativité</span>
+            <p>Quand \(v\) devient proche de \(c\), il faut remplacer \(m\) par \(\gamma m\) : le rayon croît et la fréquence du cyclotron diminue. C'est la limite des cyclotrons classiques.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>un courant cree un champ magnetique. La force de Lorentz agit sur les charges en mouvement.</p>
+              <h4>Exemple concret</h4>
+              <p>un fil infini portant 10 A cree un champ de 2e-5 T a 10 cm.</p>
+              <h4>Application</h4>
+              <p>quelle est la force sur un proton dans ce champ ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-electromagnetisme.html#magnetostatique"></div>
+          </section>
+
+        <section id="induction">
+          <h2>5. Induction électromagnétique</h2>
+          <p>
+            Le cœur du chapitre, et une source inépuisable de problèmes IPhO. Un flux
+            magnétique variable crée une force électromotrice.
+          </p>
+          <span class="eq">\[ \Phi=BS\cos\theta,\qquad e=-\frac{d\Phi}{dt} \]</span>
+
+          <h3>La loi de Lenz, expliquée</h3>
+          <p>
+            Le signe « moins » n'est pas une convention arbitraire : il traduit la
+            <strong>conservation de l'énergie</strong>. Le courant induit crée un champ qui
+            s'oppose à la variation du flux. Sans cela, on pourrait créer de l'énergie à
+            partir de rien.
+          </p>
+          <p>Quelques cas à reconnaître instantanément :</p>
+          <ul class="list-check">
+            <li>Tige mobile sur rails : \(e=BLv\), \(i=BLv/R\), force de freinage \(F=B^2L^2v/R\).</li>
+            <li>Bobine tournante dans un champ : \(e=NBA\omega\sin(\omega t)\).</li>
+            <li>Transformateur idéal : \(U_2/U_1=N_2/N_1\), \(I_1/I_2=N_2/N_1\).</li>
+            <li>Auto-induction : \(e=-L\,di/dt\), énergie stockée \(\tfrac12Li^2\).</li>
+          </ul>
+
+          <h3>Circuit RL</h3>
+          <span class="eq">\[ i(t)=I_\infty\left(1-e^{-t/\tau}\right),\qquad \tau=\frac{L}{R},\qquad I_\infty=\frac{U}{R} \]</span>
+          <p>
+            À l'ouverture d'un circuit inductif, la continuité du courant peut produire une
+            surtension importante : c'est l'origine de l'étincelle aux bornes d'un relais.
+          </p>
+          <div class="formula-box">
+            <span class="f-label">Énergie magnétique</span>
+            <span class="eq">\[ E_L=\tfrac12Li^2,\qquad u_B=\frac{B^2}{2\mu_0} \]</span>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>une variation de flux magnetique cree une tension induite (Faraday). Lenz donne le sens.</p>
+              <h4>Exemple concret</h4>
+              <p>une spire de 10 cm2 dans un champ de 0.1 T qui s annule en 0.1 s. e = 0.01 V.</p>
+              <h4>Application</h4>
+              <p>comment augmenter la tension induite ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-electromagnetisme.html#induction"></div>
+          </section>
+
+        <section id="ac">
+          <h2>6. Courant alternatif</h2>
+          <p>
+            En régime sinusoïdal forcé, on représente chaque grandeur par un complexe. La
+            dérivée devient une multiplication par \(j\omega\).
+          </p>
+          <div class="formula-grid">
+            <div class="formula"><span class="f-name">Résistance</span><span class="f-eq">\(\underline Z_R=R\)</span></div>
+            <div class="formula"><span class="f-name">Bobine</span><span class="f-eq">\(\underline Z_L=jL\omega\)</span></div>
+            <div class="formula"><span class="f-name">Condensateur</span><span class="f-eq">\(\underline Z_C=\dfrac{1}{jC\omega}\)</span></div>
+            <div class="formula"><span class="f-name">Module</span><span class="f-eq">\(Z=\sqrt{R^2+(L\omega-1/C\omega)^2}\)</span></div>
+          </div>
+
+          <h3>Résonance série</h3>
+          <p>
+            À \(\omega_0=1/\sqrt{LC}\), les réactances s'annulent : l'impédance est minimale
+            et égale à \(R\), le courant est maximal. Le facteur de qualité vaut :
+          </p>
+          <span class="eq">\[ Q=\frac{L\omega_0}{R}=\frac{1}{R}\sqrt{\frac{L}{C}} \]</span>
+          <p>
+            Il mesure la finesse du pic : plus \(Q\) est grand, plus la résonance est aiguë.
+          </p>
+
+          <h3>Valeurs efficaces et puissance</h3>
+          <span class="eq">\[ U_{\text{eff}}=\frac{U_{\max}}{\sqrt2},\qquad
+          P=U_{\text{eff}}I_{\text{eff}}\cos\varphi \]</span>
+          <p>
+            Le facteur \(\cos\varphi\) est le facteur de puissance. Une charge inductive
+            consomme de la puissance réactive sans la dissiper : d'où la compensation par
+            condensateurs sur le réseau.
+          </p>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>en courant alternatif, on utilise les impedances. La resonance amplifie le courant.</p>
+              <h4>Exemple concret</h4>
+              <p>un circuit RLC avec R=10, L=50mH, C=10uF resonne a 225 Hz.</p>
+              <h4>Application</h4>
+              <p>que se passe-t-il si on augmente R ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-electromagnetisme.html#ac"></div>
+          </section>
+
+        <section id="maxwell">
+          <h2>7. Équations de Maxwell et ondes électromagnétiques</h2>
+          <p>Les quatre équations, sous forme intégrale, résument toute l'électromagnétisme classique :</p>
+          <div class="table-wrap">
+            <table class="data compact">
+              <thead><tr><th>Loi</th><th>Énoncé</th><th>Contenu</th></tr></thead>
+              <tbody>
+                <tr><td>Gauss (E)</td><td class="num">\(\oint\vec E\cdot d\vec S=Q/\varepsilon_0\)</td><td>Les charges créent le champ électrique.</td></tr>
+                <tr><td>Gauss (B)</td><td class="num">\(\oint\vec B\cdot d\vec S=0\)</td><td>Pas de monopôle magnétique.</td></tr>
+                <tr><td>Faraday</td><td class="num">\(\oint\vec E\cdot d\vec\ell=-\dfrac{d\Phi_B}{dt}\)</td><td>Un flux variable crée un champ électrique.</td></tr>
+                <tr><td>Ampère-Maxwell</td><td class="num">\(\oint\vec B\cdot d\vec\ell=\mu_0I+\mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}\)</td><td>Courants et champ variable créent \(\vec B\).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>En l'absence de charges, ces équations donnent l'équation d'onde :</p>
+          <span class="eq">\[ \Delta\vec E=\frac{1}{c^2}\frac{\partial^2\vec E}{\partial t^2},\qquad
+          c=\frac{1}{\sqrt{\varepsilon_0\mu_0}}\approx3\times10^8\ \text{m·s}^{-1} \]</span>
+          <p>
+            Dans une onde plane, \(\vec E\perp\vec B\perp\vec k\) et \(E=cB\). L'intensité
+            moyenne vaut \(\langle I\rangle=\tfrac12\varepsilon_0cE_0^2\).
+          </p>
+          <div class="key-result">
+            <strong>Unification.</strong> La lumière est une onde électromagnétique : sa vitesse se déduit des constantes de l'électricité et du magnétisme. C'est l'un des résultats les plus profonds de la physique.
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>les equations de Maxwell unifient electricite et magnetisme. La lumiere est une onde electromagnetique.</p>
+              <h4>Exemple concret</h4>
+              <p>la vitesse de la lumiere vaut 1/sqrt(eps0*mu0) = 3e8 m/s.</p>
+              <h4>Application</h4>
+              <p>pourquoi la lumiere se propage dans le vide ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-electromagnetisme.html#maxwell"></div>
+          </section>
+
+        <section id="exemple">
+          <h2>8. Exemple résolu : la tige qui tombe</h2>
+          <p>
+            <strong>Énoncé.</strong> Une tige conductrice de masse \(m\), de longueur \(L\),
+            tombe verticalement en restant horizontale dans un champ magnétique uniforme
+            horizontal \(\vec B\), perpendiculaire à la tige. Ses extrémités glissent sur deux
+            rails verticaux reliés par une résistance \(R\). Déterminer la vitesse limite,
+            le courant et le bilan d'énergie.
+          </p>
+
+          <h3>Étape 1 — Force électromotrice</h3>
+          <p>Le flux balayé varie. La tige coupe les lignes de champ à la vitesse \(v\) :</p>
+          <span class="eq">\[ e=BLv \quad\Rightarrow\quad i=\frac{BLv}{R} \]</span>
+
+          <h3>Étape 2 — Force de freinage</h3>
+          <p>La force de Laplace s'oppose au mouvement (loi de Lenz) :</p>
+          <span class="eq">\[ F=BIL=\frac{B^2L^2v}{R} \]</span>
+
+          <h3>Étape 3 — Équation du mouvement</h3>
+          <span class="eq">\[ m\frac{dv}{dt}=mg-\frac{B^2L^2}{R}v \]</span>
+          <p>
+            C'est une équation du premier ordre avec une vitesse limite lorsque
+            \(dv/dt=0\) :
+          </p>
+          <div class="key-result">
+            \[ v_{\lim}=\frac{mgR}{B^2L^2},\qquad \tau=\frac{mR}{B^2L^2} \]
+          </div>
+          <p>La solution complète, partant du repos, est :</p>
+          <span class="eq">\[ v(t)=v_{\lim}\left(1-e^{-t/\tau}\right) \]</span>
+
+          <h3>Étape 4 — Bilan d'énergie</h3>
+          <p>
+            En régime permanent, toute l'énergie potentielle perdue est dissipée par effet
+            Joule :
+          </p>
+          <span class="eq">\[ mgv_{\lim}=Ri^2=\frac{B^2L^2v_{\lim}^2}{R} \]</span>
+          <p>La cohérence de cette égalité avec l'expression de \(v_{\lim}\) confirme le résultat.</p>
+
+          <h3>Étape 5 — Vérifications</h3>
+          <ul class="list-check">
+            <li><strong>Dimensions :</strong> \(mgR/(B^2L^2)\) s'exprime bien en m·s⁻¹.</li>
+            <li><strong>Cas limites :</strong> si \(B\to0\), \(v_{\lim}\to\infty\) (chute libre) ; si \(R\to0\), freinage parfait.</li>
+            <li><strong>Ordre de grandeur :</strong> avec \(m=10\) g, \(R=1\ \Omega\), \(B=1\) T, \(L=10\) cm, on trouve \(v_{\lim}\approx1\) m·s⁻¹. Plausible.</li>
+          </ul>
+          <div class="tip">
+            <span class="note-tag">Variante</span>
+            <p>Si les rails sont inclinés d'un angle \(\alpha\), remplacez \(mg\) par \(mg\sin\alpha\). Si la tige a une inductance propre, ajoutez \(L\,di/dt\) : le régime devient oscillant amorti.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>le circuit RLC illustre la resonance et l amortissement.</p>
+              <h4>Exemple concret</h4>
+              <p>a la resonance, le courant est maximal et vaut U/R.</p>
+              <h4>Application</h4>
+              <p>comment calculer la bande passante ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-electromagnetisme.html#exemple"></div>
+          </section>
+
+        <section id="pieges">
+          <h2>9. Pièges classiques</h2>
+          <ul class="list-cross">
+            <li>Confondre champ et potentiel : \(E\) en V·m⁻¹, \(V\) en V.</li>
+            <li>Utiliser \(E=\sigma/\varepsilon_0\) pour un plan chargé isolé (c'est \(\sigma/2\varepsilon_0\)).</li>
+            <li>Oublier que la charge d'un condensateur isolé reste constante quand on change le diélectrique.</li>
+            <li>Se tromper de signe dans la loi de Lenz : le courant induit s'oppose à la <em>variation</em> du flux, pas au flux.</li>
+            <li>Appliquer la loi des mailles sans définir les orientations de courant.</li>
+            <li>Oublier que la force magnétique ne travaille pas.</li>
+            <li>Traiter un circuit RLC comme trois résistances en série.</li>
+            <li>Négliger l'effet relativiste dans un accélérateur.</li>
+          </ul>
+
+          <div class="panel" style="margin-top:26px;">
+            <h3 style="margin-top:0;">À retenir</h3>
+            <ul class="list-check">
+              <li>La symétrie dicte la méthode : Gauss pour les charges, Ampère pour les courants.</li>
+              <li>\(\tau=RC\) ou \(L/R\) : toujours vérifier la dimension avant de calculer.</li>
+              <li>L'induction est un problème de conservation de l'énergie avant d'être un problème de signe.</li>
+              <li>En alternatif, les complexes transforment les équations différentielles en algèbre.</li>
+            </ul>
+          </div>
+
+          <div class="lesson-nav">
+            <a class="btn btn-ghost" href="cours-mecanique.html">← Mécanique</a>
+            <a class="btn btn-primary" href="cours-thermodynamique.html">Chapitre suivant : thermodynamique →</a>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>les pieges classiques coutent des points. Confondre champ et potentiel, oublier l induction.</p>
+              <h4>Exemple concret</h4>
+              <p>un condensateur charge stocke E = 0.5*C*U2. Ne pas utiliser E = C*U.</p>
+              <h4>Application</h4>
+              <p>quelle est l energie d un condensateur de 10 uF sous 10 V ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-electromagnetisme.html#pieges"></div>
+          </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique.</p>
+        </div>
+        <div><h4>Parcours</h4><ul><li><a href="guide.html">Guide complet</a></li><li><a href="cours.html">Cours</a></li></ul></div>
+        <div><h4>Entraînement</h4><ul><li><a href="problemes.html">Problèmes</a></li><li><a href="examens.html">Examens blancs</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="cours.html#experimental">Expérimental</a></li></ul></div>
+        <div><h4>Repères</h4><ul><li><a href="guide.html#format">Format</a></li><li><a href="guide.html#syllabus">Syllabus</a></li><li><a href="guide.html#methode">Méthode</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

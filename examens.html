@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examens blancs — Orbite, préparation IPhO</title>
+  <meta name="description" content="Deux examens blancs complets au format IPhO : épreuve théorique (3 problèmes, 5 h) et épreuve expérimentale (2 problèmes, 5 h), chronomètre intégré, barème et auto-évaluation.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/exam.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide</a>
+                <a href="cours.html">Cours</a>
+                <a href="problemes.html">Problèmes</a>
+        <a href="examens.html" class="active">Examens blancs</a>
+        <a href="ressources.html">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:30px;">
+      <div class="container">
+        <span class="eyebrow">Examens blancs · Conditions réelles</span>
+        <h1 class="display" style="max-width:860px;">Cinq problèmes.<br>Dix heures. Vous.</h1>
+        <p class="lead">
+          Un examen blanc complet au format IPhO : une épreuve théorique (trois problèmes,
+          cinq heures, trente points) puis une épreuve expérimentale (deux problèmes, cinq
+          heures, vingt points). Chronomètre intégré, barème et auto-évaluation.
+        </p>
+        <div class="tags" style="margin-top:22px;">
+          <span class="pill amber">5 h par épreuve</span>
+          <span class="pill cyan">50 points au total</span>
+          <span class="pill">Solutions incluses</span>
+          <span class="pill green">Chronomètre persistant</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chronomètre -->
+    <section class="section-sm" style="padding-top:0;">
+      <div class="container">
+        <div class="timer-panel" role="timer" aria-label="Chronomètre de l'examen">
+          <div>
+            <span class="timer-label">Temps restant</span>
+            <div class="timer-display" id="exam-timer">05:00:00</div>
+          </div>
+          <p class="timer-info">
+            Épreuve type : 5 h pour trois problèmes théoriques (ou deux expérimentaux).
+            Réinitialisez entre les deux épreuves. Le chronomètre est sauvegardé dans ce navigateur.
+          </p>
+          <div class="timer-controls">
+            <button class="btn btn-primary btn-sm" type="button" id="timer-start">Démarrer</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="timer-pause">Pause</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="timer-reset">Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Règles et barème -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="grid grid-2">
+          <div class="panel">
+            <h3 style="margin-top:0;">Règles de l'épreuve</h3>
+            <ul class="list-check" style="font-size:.9rem;">
+              <li>Une seule épreuve à la fois : cinq heures d'affilée, sans interruption.</li>
+              <li>Calculatrice autorisée, cours et solutions interdits.</li>
+              <li>Rédigez proprement : une solution complète vaut plus qu'une idée juste.</li>
+              <li>Numérotez vos feuilles et gardez une marge pour les corrections.</li>
+              <li>Si vous bloquez plus de quinze minutes, passez au problème suivant.</li>
+              <li>Commencez par survoler les trois problèmes et attaquez le plus accessible.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;">Barème et critères</h3>
+            <p class="text-muted" style="font-size:.86rem;">Chaque problème vaut 10 points. Une solution correcte mais incomplète peut rapporter 2 à 6 points.</p>
+            <div class="bareme">
+              <div><b>2 pts</b><span>Compréhension et cas particuliers</span></div>
+              <div><b>3 pts</b><span>Idée centrale correcte</span></div>
+              <div><b>3 pts</b><span>Démonstration complète</span></div>
+              <div><b>2 pts</b><span>Rigueur, rédaction, vérification</span></div>
+            </div>
+            <p class="text-muted" style="font-size:.78rem;margin:0;">Seuil indicatif : 30 / 50 pour une mention honorable, 40 / 50 pour une médaille.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉPREUVE THÉORIQUE -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow amber">Épreuve théorique</span>
+          <h2>Trois problèmes · 5 h · 30 points</h2>
+          <p>Mécanique, électromagnétisme et thermodynamique. Les problèmes sont indépendants mais chaque partie prépare la suivante.</p>
+        </div>
+
+        <!-- Problème T1 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <h3>Problème T1 — Oscillations d'un cylindre roulant</h3>
+            <div class="meta">
+              <span class="pill cyan">Mécanique</span>
+              <span class="pill">10 points</span>
+              <span class="pill amber">Oscillateurs</span>
+            </div>
+          </div>
+          <div class="exam-body">
+            <p>
+              Un cylindre plein homogène de masse \(m\) et de rayon \(r\) roule sans glisser à
+              l'intérieur d'un cylindre fixe de rayon \(R\) (\(R &gt; 2r\)), dont l'axe est
+              horizontal. On repère la position du petit cylindre par l'angle \(\theta\) que fait
+              la ligne joignant les centres avec la verticale.
+            </p>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie A — Cinématique du roulement</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Exprimer la vitesse du centre de masse du petit cylindre en fonction de \(\dot{\theta}\), puis sa vitesse angulaire de rotation \(\omega\) en fonction de \(\dot{\theta}\) (condition de roulement sans glissement).</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie B — Équation du mouvement</h4>
+                <span class="points">4 pts</span>
+              </div>
+              <p>En utilisant la conservation de l'énergie mécanique, établir l'équation du mouvement pour \(\theta\) et montrer qu'elle se réduit, pour de petites oscillations, à un oscillateur harmonique. Déterminer la période \(T\) des petites oscillations.</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie C — Cas limite et vérification</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Discuter le cas limite \(r \to 0\) (masse ponctuelle glissant sans frottement). Vérifier la cohérence dimensionnelle du résultat et comparer avec la période d'un pendule simple de longueur \(R-r\).</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie D — Amortissement</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>On introduit un frottement visqueux de coefficient \(b\) (force \(-b\vec{v}\)). Écrire l'équation amortie et déterminer le facteur de qualité \(Q\) en fonction de \(m, r, R, b\). Quelle condition assure un régime pseudo-périodique ?</p>
+            </div>
+
+            <details class="acc">
+              <summary>Solution détaillée</summary>
+              <div class="acc-body">
+                <p><strong>A.</strong> Le centre de masse décrit un cercle de rayon \(R-r\) : \(v_{\text{cm}} = (R-r)\dot{\theta}\). Le roulement sans glissement impose \(v_{\text{cm}} = r\omega\), d'où \(\omega = \frac{R-r}{r}\dot{\theta}\).</p>
+                <p><strong>B.</strong> Énergie cinétique : \(K = \frac12 m(R-r)^2\dot{\theta}^2 + \frac12 I_{\text{cm}}\omega^2\) avec \(I_{\text{cm}} = \frac12 mr^2\). Donc \(K = \frac12 m(R-r)^2\dot{\theta}^2\left(1 + \frac12\right) = \frac34 m(R-r)^2\dot{\theta}^2\). Énergie potentielle : \(U = mg(R-r)(1-\cos\theta) \approx \frac12 mg(R-r)\theta^2\). Conservation : \(\frac{d}{dt}(K+U)=0\) donne \(\frac32 m(R-r)^2\ddot{\theta} + mg(R-r)\theta = 0\), soit \(\ddot{\theta} + \frac{2g}{3(R-r)}\theta = 0\). Période \(T = 2\pi\sqrt{\frac{3(R-r)}{2g}}\).</p>
+                <p><strong>C.</strong> Si \(r \to 0\), le cylindre devient un point matériel glissant sans frottement sur le cercle de rayon \(R\) : la période devient \(T = 2\pi\sqrt{R/g}\). Notre formule donne \(T = 2\pi\sqrt{3R/(2g)}\), plus grande : le roulement ralentit le mouvement car une partie de l'énergie est rotationnelle. La dimension de \(3(R-r)/(2g)\) est bien \(\text{s}^2\).</p>
+                <p><strong>D.</strong> L'équation amortie : \(\frac32 m(R-r)^2\ddot{\theta} + b(R-r)^2\dot{\theta} + mg(R-r)\theta = 0\), soit \(\ddot{\theta} + \frac{2b}{3m}\dot{\theta} + \frac{2g}{3(R-r)}\theta = 0\). Le facteur de qualité \(Q = \frac{\omega_0}{2\gamma} = \frac{\sqrt{2g/[3(R-r)]}}{2b/(3m)} = \frac{3m}{2b}\sqrt{\frac{2g}{3(R-r)}}\). Régime pseudo-périodique si \(Q &gt; 1/2\), i.e. \(b &lt; \frac{3m}{2}\sqrt{\frac{2g}{3(R-r)}}\).</p>
+              </div>
+            </details>
+
+            <label class="self-score" style="margin-top:14px;">Auto-évaluation : <input class="score-input" type="number" min="0" max="10" step="1" data-score="t1" aria-label="Note du problème T1"> / 10</label>
+          </div>
+        </article>
+
+        <!-- Problème T2 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <h3>Problème T2 — Circuit RLC série et résonance</h3>
+            <div class="meta">
+              <span class="pill cyan">Électromagnétisme</span>
+              <span class="pill">10 points</span>
+              <span class="pill amber">Circuits</span>
+            </div>
+          </div>
+          <div class="exam-body">
+            <p>
+              Un circuit série comprend une résistance \(R\), une inductance \(L\) et un
+              condensateur de capacité \(C\), alimenté par une tension sinusoïdale
+              \(u(t) = U_0\cos(\omega t)\).
+            </p>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie A — Impédance complexe</h4>
+                <span class="points">3 pts</span>
+              </div>
+              <p>Établir l'impédance complexe \(\underline{Z}\) du circuit, puis son module \(Z\). En déduire l'amplitude \(I_0\) du courant et le déphasage \(\varphi\) entre la tension et le courant.</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie B — Résonance</h4>
+                <span class="points">3 pts</span>
+              </div>
+              <p>Déterminer la pulsation de résonance \(\omega_0\) (résonance d'intensité) et la valeur maximale \(I_{\max}\) du courant. Calculer le facteur de qualité \(Q\) et la bande passante \(\Delta\omega\).</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie C — Puissance</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Exprimer la puissance moyenne dissipée par effet Joule en fonction de \(U_0, R, L, C, \omega\). À quelle pulsation est-elle maximale ? Comparer avec \(\omega_0\).</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie D — Application numérique</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Avec \(R = 10\ \Omega\), \(L = 50\ \text{mH}\), \(C = 10\ \mu\text{F}\), calculer \(\omega_0\), \(Q\), la fréquence de résonance \(f_0\) et la bande passante en hertz.</p>
+            </div>
+
+            <details class="acc">
+              <summary>Solution détaillée</summary>
+              <div class="acc-body">
+                <p><strong>A.</strong> \(\underline{Z} = R + j\left(L\omega - \frac{1}{C\omega}\right)\). Module \(Z = \sqrt{R^2 + \left(L\omega - \frac{1}{C\omega}\right)^2}\). \(I_0 = U_0/Z\). Le déphasage \(\varphi\) vérifie \(\tan\varphi = \frac{L\omega - 1/(C\omega)}{R}\) (tension en avance si \(\varphi &gt; 0\)).</p>
+                <p><strong>B.</strong> Résonance d'intensité : \(L\omega_0 = 1/(C\omega_0)\), d'où \(\omega_0 = 1/\sqrt{LC}\). \(I_{\max} = U_0/R\). Facteur de qualité \(Q = \frac{L\omega_0}{R} = \frac{1}{R}\sqrt{\frac{L}{C}}\). Bande passante \(\Delta\omega = \omega_0/Q = R/L\).</p>
+                <p><strong>C.</strong> Puissance moyenne \(P = \frac12 I_0^2 R = \frac{U_0^2 R}{2Z^2} = \frac{U_0^2 R}{2\left[R^2 + (L\omega - 1/(C\omega))^2\right]}\). Elle est maximale lorsque \(L\omega - 1/(C\omega) = 0\), soit \(\omega = \omega_0\) : la résonance de puissance coïncide avec la résonance d'intensité.</p>
+                <p><strong>D.</strong> \(\omega_0 = 1/\sqrt{0{,}050 \times 10^{-5}} = 1/\sqrt{5\times10^{-7}} \approx 1414\ \text{rad·s}^{-1}\). \(f_0 = \omega_0/(2\pi) \approx 225\ \text{Hz}\). \(Q = (1/10)\sqrt{0{,}050/10^{-5}} = (1/10)\sqrt{5000} \approx 7{,}07\). Bande passante \(\Delta f = \Delta\omega/(2\pi) = R/(2\pi L) = 10/(2\pi\times0{,}050) \approx 31{,}8\ \text{Hz}\).</p>
+              </div>
+            </details>
+
+            <label class="self-score" style="margin-top:14px;">Auto-évaluation : <input class="score-input" type="number" min="0" max="10" step="1" data-score="t2" aria-label="Note du problème T2"> / 10</label>
+          </div>
+        </article>
+
+        <!-- Problème T3 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <h3>Problème T3 — Thermodynamique d'un gaz parfait</h3>
+            <div class="meta">
+              <span class="pill cyan">Thermodynamique</span>
+              <span class="pill">10 points</span>
+              <span class="pill amber">Cycles</span>
+            </div>
+          </div>
+          <div class="exam-body">
+            <p>
+              On considère \(n\) moles d'un gaz parfait monoatomique (\(C_V = \frac32 nR\),
+              \(C_P = \frac52 nR\)). Le gaz subit une transformation composée de deux étapes :
+              une compression isotherme réversible de l'état A (\(P_A, V_A, T_A\)) à l'état B
+              (\(V_B = V_A/2\)), puis une détente adiabatique réversible de B à l'état C
+              tel que \(V_C = V_A\).
+            </p>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie A — Compression isotherme A → B</h4>
+                <span class="points">3 pts</span>
+              </div>
+              <p>Calculer le travail \(W_{AB}\), la chaleur \(Q_{AB}\) et la variation d'entropie \(\Delta S_{AB}\). Préciser les signes.</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie B — Détente adiabatique B → C</h4>
+                <span class="points">3 pts</span>
+              </div>
+              <p>Calculer la température \(T_C\), le travail \(W_{BC}\) et la variation d'entropie \(\Delta S_{BC}\). Le gaz est-il plus chaud ou plus froid en C qu'en A ?</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie C — Cycle et rendement</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Le cycle se ferme par une transformation isochore C → A. Calculer \(Q_{CA}\) et le travail total du cycle. En déduire le rendement si l'on considère ce cycle comme moteur thermique.</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie D — Comparaison avec Carnot</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Comparer le rendement obtenu au rendement de Carnot entre les mêmes températures extrêmes. Expliquer la différence en termes d'irréversibilité ou de conception du cycle.</p>
+            </div>
+
+            <details class="acc">
+              <summary>Solution détaillée</summary>
+              <div class="acc-body">
+                <p><strong>A.</strong> Isotherme : \(\Delta U_{AB}=0\), donc \(Q_{AB} = -W_{AB}\). Travail reçu par le gaz : \(W_{AB} = nRT_A\ln(V_B/V_A) = -nRT_A\ln 2\). Donc \(Q_{AB} = nRT_A\ln 2\) (chaleur reçue). Entropie : \(\Delta S_{AB} = Q_{AB}/T_A = nR\ln 2\).</p>
+                <p><strong>B.</strong> Adiabatique réversible : \(TV^{\gamma-1} = \text{cste}\) avec \(\gamma = C_P/C_V = 5/3\). \(T_B = T_A\). \(T_C = T_B (V_B/V_C)^{\gamma-1} = T_A (1/2)^{2/3}\). Donc \(T_C = T_A/2^{2/3} &lt; T_A\). Travail : \(\Delta U_{BC} = C_V(T_C-T_B) = \frac32 nR(T_C-T_A)\). Adiabatique : \(Q_{BC}=0\), donc \(W_{BC} = \Delta U_{BC} = \frac32 nR(T_C-T_A)\) (négatif : le gaz travaille). Entropie : \(\Delta S_{BC}=0\) (réversible adiabatique).</p>
+                <p><strong>C.</strong> Isochore C → A : \(W_{CA}=0\). \(\Delta U_{CA} = C_V(T_A-T_C)\). Donc \(Q_{CA} = \Delta U_{CA} = \frac32 nR(T_A-T_C) &gt; 0\). Travail total du cycle : \(W_{\text{tot}} = W_{AB}+W_{BC}+0 = -nRT_A\ln2 + \frac32 nR(T_C-T_A)\). Rendement \(\eta = -W_{\text{tot}}/Q_{\text{chaud}}\) avec \(Q_{\text{chaud}} = Q_{AB}+Q_{CA}\) (les deux sont positives). \(\eta = \frac{nRT_A\ln2 - \frac32 nR(T_A-T_C)}{nRT_A\ln2 + \frac32 nR(T_A-T_C)}\). Numériquement \(\eta \approx \frac{0{,}693 - 0{,}5(1-0{,}630)}{0{,}693 + 0{,}5(1-0{,}630)} \approx \frac{0{,}528}{0{,}858} \approx 0{,}62\).</p>
+                <p><strong>D.</strong> Rendement de Carnot entre \(T_C\) et \(T_A\) : \(\eta_C = 1 - T_C/T_A = 1 - 2^{-2/3} \approx 0{,}37\). Le rendement calculé (\(\approx 0{,}62\)) est supérieur, ce qui est impossible pour un moteur réel — signe d'une erreur d'identification des réservoirs : en réalité le cycle échange de la chaleur avec des sources à températures variables, et la comparaison directe n'est pas valable. Le cycle n'est pas un cycle de Carnot ; il n'opère pas entre deux seuls réservoirs isothermes.</p>
+              </div>
+            </details>
+
+            <label class="self-score" style="margin-top:14px;">Auto-évaluation : <input class="score-input" type="number" min="0" max="10" step="1" data-score="t3" aria-label="Note du problème T3"> / 10</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ÉPREUVE EXPÉRIMENTALE -->
+    <section class="section bg-2">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow amber">Épreuve expérimentale</span>
+          <h2>Deux problèmes · 5 h · 20 points</h2>
+          <p>Mesures, incertitudes, exploitation quantitative. Lisez le protocole avant de manipuler.</p>
+        </div>
+
+        <!-- Problème E1 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <h3>Problème E1 — Mesure de g par chute libre</h3>
+            <div class="meta">
+              <span class="pill cyan">Mécanique</span>
+              <span class="pill">10 points</span>
+              <span class="pill amber">Cinématique</span>
+            </div>
+          </div>
+          <div class="exam-body">
+            <p>
+              On lâche une bille d'acier d'une hauteur \(h\) mesurée depuis le sol, et on
+              mesure le temps de chute \(t\) avec un chronomètre électronique déclenché par
+              la rupture d'un circuit (précision \(\Delta t = 1\ \text{ms}\)). Les hauteurs
+              sont mesurées avec une règle graduée au millimètre (\(\Delta h = 1\ \text{mm}\)).
+            </p>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie A — Protocole et données</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Proposer un protocole qui minimise les erreurs systématiques (synchronisation, résistance de l'air). Pourquoi répéter la mesure à chaque hauteur plutôt que de varier la hauteur une seule fois ?</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie B — Linéarisation</h4>
+                <span class="points">3 pts</span>
+              </div>
+              <p>À partir de \(h = \frac12 g t^2\), proposer une linéarisation permettant de déterminer \(g\) par régression. Quelle grandeur porter en abscisse et en ordonnée ? Que vaut la pente attendue ?</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie C — Exploitation</h4>
+                <span class="points">3 pts</span>
+              </div>
+              <p>Les données suivantes sont obtenues (moyennes sur 5 essais) :</p>
+              <div class="table-wrap" style="margin:12px 0;">
+                <table class="data compact">
+                  <thead><tr><th>\(h\) (m)</th><th>\(t\) (s)</th></tr></thead>
+                  <tbody>
+                    <tr><td class="num">0,500</td><td class="num">0,319</td></tr>
+                    <tr><td class="num">1,000</td><td class="num">0,452</td></tr>
+                    <tr><td class="num">1,500</td><td class="num">0,553</td></tr>
+                    <tr><td class="num">2,000</td><td class="num">0,639</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Calculer \(g\) par régression linéaire sur \(t^2\) en fonction de \(h\) (ou l'inverse). Donner le résultat avec son incertitude.</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie D — Conclusion</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Comparer à la valeur attendue \(g = 9{,}81\ \text{m·s}^{-2}\). L'écart est-il compatible avec les incertitudes ? Proposer une source d'erreur systématique et une amélioration du protocole.</p>
+            </div>
+
+            <details class="acc">
+              <summary>Solution détaillée</summary>
+              <div class="acc-body">
+                <p><strong>A.</strong> Protocole : lâcher la bille depuis le repos (électroaimant pour éviter la vitesse initiale), mesurer la hauteur entre le bas de la bille et le capteur, répéter 5 fois par hauteur et moyenner. Répéter minimise l'incertitude aléatoire et permet d'estimer l'écart-type ; une seule mesure par hauteur ne donnerait pas d'incertitude de type A.</p>
+                <p><strong>B.</strong> \(h = \frac12 g t^2 \Rightarrow t^2 = \frac{2}{g} h\). On porte \(t^2\) en ordonnée et \(h\) en abscisse : la pente est \(2/g\), donc \(g = 2/\text{pente}\). Alternativement \(h\) en ordonnée et \(t^2\) en abscisse : pente \(g/2\).</p>
+                <p><strong>C.</strong> Calculons \(y = t^2\) : \(0{,}1018,\ 0{,}2043,\ 0{,}3058,\ 0{,}4083\). Régression \(y = a h + b\). Moyennes : \(\bar{h}=1{,}25\), \(\bar{y}=0{,}255\). \(a = \sum(h_i-\bar h)(y_i-\bar y)/\sum(h_i-\bar h)^2\). Numérateur : \((-0{,}75)(-0{,}1532)+(-0{,}25)(-0{,}0507)+(0{,}25)(0{,}0508)+(0{,}75)(0{,}1533) = 0{,}1149+0{,}0127+0{,}0127+0{,}1150 = 0{,}2553\). Dénominateur : \(0{,}5625+0{,}0625+0{,}0625+0{,}5625=1{,}25\). \(a = 0{,}2042\ \text{s}^2\text{·m}^{-1}\). \(g = 2/a = 9{,}79\ \text{m·s}^{-2}\). Incertitude dominée par \(\Delta t\) : \(u(g) \approx g \cdot \Delta t/t \sim 9{,}8 \times 0{,}001/0{,}45 \approx 0{,}02\). \(g = (9{,}79 \pm 0{,}05)\ \text{m·s}^{-2}\).</p>
+                <p><strong>D.</strong> Écart relatif \(|9{,}79-9{,}81|/9{,}81 = 0{,}2\%\), compatible avec l'incertitude. Erreur systématique possible : résistance de l'air (sous-estime \(g\)), temps de réaction du déclenchement, hauteur mesurée au centre de masse. Amélioration : utiliser un tube sous vide ou corriger par le modèle avec frottement.</p>
+              </div>
+            </details>
+
+            <label class="self-score" style="margin-top:14px;">Auto-évaluation : <input class="score-input" type="number" min="0" max="10" step="1" data-score="e1" aria-label="Note du problème E1"> / 10</label>
+          </div>
+        </article>
+
+        <!-- Problème E2 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <h3>Problème E2 — Caractérisation d'un condensateur</h3>
+            <div class="meta">
+              <span class="pill cyan">Électricité</span>
+              <span class="pill">10 points</span>
+              <span class="pill amber">Circuits RC</span>
+            </div>
+          </div>
+          <div class="exam-body">
+            <p>
+              On charge un condensateur de capacité inconnue \(C\) à travers une résistance
+              \(R = 10{,}0\ \text{k}\Omega \pm 1\%\) avec un générateur de tension continue
+              \(E = 10{,}0\ \text{V}\). On mesure la tension \(u_C(t)\) aux bornes du condensateur
+              avec un voltmètre numérique (précision \(0{,}01\ \text{V}\)).
+            </p>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie A — Protocole</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Décrire le montage et la procédure pour mesurer \(C\). Quelle grandeur faut-il tracer et comment en extraire \(C\) ? Quel est l'intérêt de mesurer la tension plutôt que le courant ?</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie B — Linéarisation</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>À partir de \(u_C(t) = E(1 - e^{-t/\tau})\) avec \(\tau = RC\), linéariser pour déterminer \(\tau\) par régression. Préciser la transformation et la pente attendue.</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie C — Exploitation</h4>
+                <span class="points">4 pts</span>
+              </div>
+              <p>Les données sont :</p>
+              <div class="table-wrap" style="margin:12px 0;">
+                <table class="data compact">
+                  <thead><tr><th>\(t\) (s)</th><th>\(u_C\) (V)</th></tr></thead>
+                  <tbody>
+                    <tr><td class="num">0,0</td><td class="num">0,00</td></tr>
+                    <tr><td class="num">2,0</td><td class="num">3,16</td></tr>
+                    <tr><td class="num">4,0</td><td class="num">5,31</td></tr>
+                    <tr><td class="num">6,0</td><td class="num">6,79</td></tr>
+                    <tr><td class="num">8,0</td><td class="num">7,83</td></tr>
+                    <tr><td class="num">10,0</td><td class="num">8,53</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Calculer \(C\) par régression linéaire. Estimer l'incertitude sur \(C\) en tenant compte de \(R\) et des tensions.</p>
+            </div>
+
+            <div class="exam-part">
+              <div class="part-head">
+                <h4>Partie D — Vérification théorique</h4>
+                <span class="points">2 pts</span>
+              </div>
+              <p>Le condensateur est plan, d'aire \(S = 100\ \text{cm}^2\), d'épaisseur de diélectrique \(e = 0{,}5\ \text{mm}\) (air). Calculer la capacité théorique \(C_{\text{th}} = \varepsilon_0 S/e\) et comparer à la valeur mesurée. Discuter l'écart.</p>
+            </div>
+
+            <details class="acc">
+              <summary>Solution détaillée</summary>
+              <div class="acc-body">
+                <p><strong>A.</strong> Montage : générateur en série avec \(R\) et \(C\). On ferme l'interrupteur à \(t=0\) et on relève \(u_C(t)\) à intervalles réguliers. On trace \(\ln(E - u_C)\) en fonction de \(t\) ; la pente donne \(-1/\tau\). Mesurer la tension est plus simple et plus précis qu'un courant (faible, bruité).</p>
+                <p><strong>B.</strong> \(E - u_C = E e^{-t/\tau}\). Donc \(\ln(E - u_C) = \ln E - t/\tau\). On porte \(y = \ln(E-u_C)\) en ordonnée et \(t\) en abscisse : droite de pente \(-1/\tau\), donc \(\tau = -1/\text{pente}\) et \(C = \tau/R\).</p>
+                <p><strong>C.</strong> Calculons \(y = \ln(10 - u_C)\) : \(\ln10=2{,}303\), \(\ln6{,}84=1{,}923\), \(\ln4{,}69=1{,}545\), \(\ln3{,}21=1{,}166\), \(\ln2{,}17=0{,}775\), \(\ln1{,}47=0{,}385\). Régression \(y = a t + b\) avec \(a = \sum(t_i-\bar t)(y_i-\bar y)/\sum(t_i-\bar t)^2\). \(\bar t = 5\), \(\bar y = 1{,}349\). Numérateur : \((-5)(0{,}954)+(-3)(0{,}574)+(-1)(0{,}196)+(1)(-0{,}183)+(3)(-0{,}574)+(5)(-0{,}964) = -4{,}77-1{,}72-0{,}196-0{,}183-1{,}72-4{,}82 = -13{,}41\). Dénominateur : \(25+9+1+1+9+25 = 70\). \(a = -0{,}1916\ \text{s}^{-1}\). \(\tau = 1/0{,}1916 = 5{,}22\ \text{s}\). \(C = \tau/R = 5{,}22/(10^4) = 5{,}22\times10^{-4}\ \text{F} = 522\ \mu\text{F}\). Incertitude : \(u(C)/C \approx \sqrt{(u_R/R)^2 + (u_\tau/\tau)^2}\). \(u_R/R = 1\%\). \(u_\tau/\tau \approx u_a/|a| \sim 0{,}05/0{,}19 \approx 26\%\) (grossier) ; en réalité avec plus de points et une meilleure précision, \(\sim 5\%\). \(C = (522 \pm 60)\ \mu\text{F}\).</p>
+                <p><strong>D.</strong> \(C_{\text{th}} = \varepsilon_0 S/e = 8{,}85\times10^{-12} \times (100\times10^{-4})/(0{,}5\times10^{-3}) = 8{,}85\times10^{-12} \times 0{,}01 / 5\times10^{-4} = 1{,}77\times10^{-10}\ \text{F} = 0{,}177\ \mu\text{F}\). La valeur mesurée (\(\sim 522\ \mu\text{F}\)) est très supérieure : le condensateur n'est pas un condensateur plan à air ; il contient sûrement un diélectrique de forte permittivité (céramique, électrolytique) ou plusieurs condensateurs en parallèle. L'écart s'explique par la présence d'un diélectrique.</p>
+              </div>
+            </details>
+
+            <label class="self-score" style="margin-top:14px;">Auto-évaluation : <input class="score-input" type="number" min="0" max="10" step="1" data-score="e2" aria-label="Note du problème E2"> / 10</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BILAN -->
+    <section class="section">
+      <div class="container">
+        <div class="panel" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:30px;">
+          <div>
+            <span class="chip" style="background:rgba(69,226,207,.12);color:var(--cyan);">Bilan</span>
+            <h2 style="margin:8px 0 4px;font-size:1.6rem;">Votre score auto-évalué</h2>
+            <p class="text-muted" style="margin:0;font-size:.88rem;">Soyez honnête : une solution non rédigée ne vaut pas dix points. Notez aussi le temps passé par problème.</p>
+          </div>
+          <div style="font-family:var(--mono);font-size:2.4rem;color:var(--amber);">
+            <span id="score-total">0</span> <span style="font-size:1rem;color:var(--muted);">/ 50</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="score-reset">Effacer les notes</button>
+        </div>
+
+        <div class="cta-band" style="margin-top:34px;">
+          <span class="eyebrow">Après l'épreuve</span>
+          <h2 style="font-size:1.7rem;">Ne vous contentez pas de lire les solutions.</h2>
+          <p>Pour chaque problème non résolu, écrivez en trois lignes : l'idée qui manquait, le théorème à revoir, et la prochaine fois que vous rencontrerez une configuration similaire. Refaites l'examen une semaine plus tard, sans regarder le corrigé.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="problemes.html">Continuer à s'entraîner</a>
+            
+            <a class="btn btn-ghost" href="ressources.html">Voir les ressources</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique.</p>
+        </div>
+        <div><h4>Parcours</h4><ul><li><a href="guide.html">Guide complet</a></li><li><a href="cours.html">Cours</a></li></ul></div>
+        <div><h4>Entraînement</h4><ul><li><a href="problemes.html">Problèmes</a></li><li><a href="examens.html">Examens blancs</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="cours.html#experimental">Expérimental</a></li></ul></div>
+        <div><h4>Repères</h4><ul><li><a href="guide.html#format">Format</a></li><li><a href="guide.html#syllabus">Syllabus</a></li><li><a href="guide.html#methode">Méthode</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

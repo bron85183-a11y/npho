@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantique et relativité — Cours IPhO | Orbite</title>
+  <meta name="description" content="Cours de physique quantique et de relativité restreinte pour l'IPhO : photons, effet photoélectrique, Bohr, de Broglie, noyau, transformations de Lorentz, énergie relativiste, avec exemple résolu.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/exercises-data.js"></script>
+  <script defer src="assets/js/lesson-exercises.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide</a>
+                <a href="cours.html" class="active">Cours</a>
+                <a href="problemes.html">Problèmes</a>
+        <a href="examens.html">Examens blancs</a>
+        <a href="ressources.html">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:18px;">
+      <div class="container">
+        <span class="eyebrow">Cours · Chapitre 05</span>
+        <h1 class="display" style="max-width:820px;font-size:clamp(2.1rem,5vw,3.2rem);">Quantique &amp; relativité</h1>
+        <p class="lead">
+          Deux révolutions qui tiennent en quelques formules, mais qui demandent de
+          renoncer à l'intuition classique. À l'IPhO, ces chapitres sont souvent
+          « bonus » : peu de candidats les maîtrisent vraiment, et les problèmes y sont
+          souvent très guidés.
+        </p>
+        <div class="lesson-meta">
+          <span class="pill cyan">Niveau : avancé</span>
+          <span class="pill">≈ 2 h de lecture</span>
+          <span class="pill amber">Prérequis : ondes, énergie</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container lesson-layout" style="padding-bottom:30px;">
+      <aside class="lesson-toc" aria-label="Sommaire du chapitre">
+        <span class="toc-label">Sommaire</span>
+        <ol>
+          <li><a href="#photons">Photons</a></li>
+          <li><a href="#bohr">Atome de Bohr</a></li>
+          <li><a href="#matiere">Ondes de matière</a></li>
+          <li><a href="#nucleaire">Noyau et radioactivité</a></li>
+          <li><a href="#relativite">Relativité restreinte</a></li>
+          <li><a href="#energie">Énergie relativiste</a></li>
+          <li><a href="#exemple">Exemple résolu</a></li>
+          <li><a href="#pieges">Pièges classiques</a></li>
+        </ol>
+        <div class="toc-progress">
+          <button class="btn btn-ghost btn-sm btn-block" data-print type="button">Imprimer le cours</button>
+        </div>
+      </aside>
+
+      <article class="lesson-article">
+        <div class="note">
+          <span class="note-tag">Objectifs du chapitre</span>
+          <p>Savoir calculer l'énergie d'un photon, un seuil photoélectrique, une longueur d'onde de transition, une activité radioactive, un facteur \(\gamma\) et une énergie de repos.</p>
+        </div>
+
+        <section id="photons">
+          <h2>1. Photons et effet photoélectrique</h2>
+          <p>
+            Planck introduit en 1900 l'idée que l'énergie d'un oscillateur est quantifiée.
+            Einstein en 1905 va plus loin : la lumière elle-même est constituée de quanta.
+          </p>
+          <span class="eq">\[ E=h\nu=\frac{hc}{\lambda},\qquad p=\frac{h}{\lambda}=\frac{E}{c} \]</span>
+
+          <h3>L'effet photoélectrique</h3>
+          <p>
+            Une plaque métallique éclairée émet des électrons si la fréquence dépasse un
+            seuil. Le bilan d'énergie pour l'électron le plus rapide est :
+          </p>
+          <span class="eq">\[ h\nu = W + K_{\max} \]</span>
+          <p>
+            où \(W\) est le travail de sortie du métal. Trois conséquences, impossibles à
+            expliquer en physique classique :
+          </p>
+          <ul class="list-check">
+            <li>En dessous de \(\nu_0=W/h\), aucun électron n'est émis, quelle que soit l'intensité.</li>
+            <li>L'énergie cinétique maximale dépend de la fréquence, pas de l'intensité.</li>
+            <li>L'émission est quasi instantanée, même pour une lumière très faible.</li>
+          </ul>
+          <div class="table-wrap">
+            <table class="data compact">
+              <caption>Travaux de sortie typiques</caption>
+              <thead><tr><th>Métal</th><th>\(W\) (eV)</th><th>\(\lambda_0\) (nm)</th></tr></thead>
+              <tbody>
+                <tr><td>Césium</td><td class="num">2,1</td><td class="num">590</td></tr>
+                <tr><td>Zinc</td><td class="num">4,3</td><td class="num">288</td></tr>
+                <tr><td>Platine</td><td class="num">5,6</td><td class="num">221</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Ordres de grandeur à connaître</h3>
+          <p>
+            \(hc\approx1\,240\ \text{eV·nm}\). Un photon vert à 500 nm a donc une énergie
+            d'environ 2,5 eV. Un photon radio à 1 m a une énergie de \(1{,}2\ \mu\text{eV}\) : la
+            différence de 12 ordres de grandeur explique pourquoi les ondes radio ne sont
+            pas ionisantes.
+          </p>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>la lumiere est quantifiee en photons. L effet photoelectrique montre la dualite onde-corpuscule.</p>
+              <h4>Exemple concret</h4>
+              <p>un photon de 400 nm a une energie de 3.1 eV.</p>
+              <h4>Application</h4>
+              <p>quelle est la longueur d onde de seuil pour un metal de 2.2 eV ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-quantique.html#photons"></div>
+          </section>
+
+        <section id="bohr">
+          <h2>2. L'atome de Bohr</h2>
+          <p>
+            Bohr combine la mécanique classique et une condition de quantification du moment
+            cinétique : \(L=n\hbar\). Pour l'hydrogène :
+          </p>
+          <span class="eq">\[ r_n=n^2a_0,\qquad E_n=-\frac{13{,}6\ \text{eV}}{n^2},\qquad a_0=0{,}529\ \text{Å} \]</span>
+          <p>
+            L'énergie est négative : l'électron est lié. L'état fondamental correspond à
+            \(n=1\), le premier état excité à \(n=2\), etc. L'énergie d'ionisation de
+            l'hydrogène est donc 13,6 eV.
+          </p>
+
+          <h3>Spectres de raies</h3>
+          <p>
+            Lors d'une transition entre niveaux \(n_i\) et \(n_f\), un photon est émis ou
+            absorbé :
+          </p>
+          <span class="eq">\[ \frac{1}{\lambda}=R\left(\frac{1}{n_f^2}-\frac{1}{n_i^2}\right),
+          \qquad R=1{,}097\times10^7\ \text{m}^{-1} \]</span>
+          <div class="table-wrap">
+            <table class="data compact">
+              <thead><tr><th>Série</th><th>\(n_f\)</th><th>Domaine</th></tr></thead>
+              <tbody>
+                <tr><td>Lyman</td><td class="num">1</td><td>Ultraviolet</td></tr>
+                <tr><td>Balmer</td><td class="num">2</td><td>Visible</td></tr>
+                <tr><td>Paschen</td><td class="num">3</td><td>Infrarouge</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            La raie \(H_\alpha\) (transition 3 → 2) est à 656 nm : c'est le rouge caractéristique
+            des nébuleuses.
+          </p>
+          <div class="warn">
+            <span class="note-tag">Limites du modèle</span>
+            <p>Bohr ne décrit que l'hydrogène et les hydrogénoïdes. Il ne donne pas les intensités relatives, ni le spin, ni la structure fine. À l'IPhO, on l'utilise pour les ordres de grandeur, pas comme théorie fondamentale.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>l atome de Bohr a des niveaux d energie quantifies. Les spectres sont discrets.</p>
+              <h4>Exemple concret</h4>
+              <p>la raie H alpha (n=3 vers 2) a une longueur d onde de 656 nm.</p>
+              <h4>Application</h4>
+              <p>quelle est l energie du photon emis ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-quantique.html#bohr"></div>
+          </section>
+
+        <section id="matiere">
+          <h2>3. Dualité onde-matière</h2>
+          <p>de Broglie généralise : à toute particule d'impulsion \(p\) est associée une onde.</p>
+          <span class="eq">\[ \lambda=\frac{h}{p}=\frac{h}{mv}\quad(\text{non relativiste}) \]</span>
+          <p>
+            Pour un électron accéléré sous une tension \(U\), l'énergie cinétique vaut
+            \(eU\) et :
+          </p>
+          <span class="eq">\[ \lambda=\frac{h}{\sqrt{2m_eeU}}\approx\frac{1{,}226\ \text{nm}}{\sqrt{U/\text{V}}} \]</span>
+          <p>
+            Pour \(U=100\) V, \(\lambda\approx0{,}12\) nm, du même ordre que les distances
+            interatomiques : d'où la diffraction électronique, qui confirme la dualité.
+          </p>
+
+          <h3>Puits de potentiel infini</h3>
+          <p>
+            Une particule confinée sur une longueur \(L\) ne peut prendre que certains
+            niveaux d'énergie :
+          </p>
+          <span class="eq">\[ E_n=\frac{n^2h^2}{8mL^2} \]</span>
+          <p>
+            Le confinement produit une énergie minimale non nulle, même à \(T=0\). C'est une
+            différence essentielle avec la physique classique, où la particule pourrait être
+            immobile au fond du puits.
+          </p>
+
+          <h3>Heisenberg</h3>
+          <span class="eq">\[ \Delta x\,\Delta p\ge\frac{\hbar}{2} \]</span>
+          <p>
+            Cette relation n'est pas une limite de l'instrument, mais une propriété
+            fondamentale. Elle explique la taille de l'atome et la stabilité des étoiles
+            naines. On l'utilise souvent en IPhO pour estimer une énergie de confinement.
+          </p>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>la matiere a une nature ondulatoire. La longueur d onde de de Broglie depend de la quantite de mouvement.</p>
+              <h4>Exemple concret</h4>
+              <p>un electron accelere sous 100 V a une longueur d onde de 0.123 nm.</p>
+              <h4>Application</h4>
+              <p>pourquoi la diffraction electronique confirme de Broglie ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-quantique.html#matiere"></div>
+          </section>
+
+        <section id="nucleaire">
+          <h2>4. Noyau et radioactivité</h2>
+          <p>
+            La masse d'un noyau est inférieure à la somme des masses de ses nucléons : la
+            différence est l'énergie de liaison.
+          </p>
+          <span class="eq">\[ \Delta m=Zm_p+Nm_n-M_{\text{noyau}},\qquad E_B=\Delta m\,c^2 \]</span>
+          <p>
+            On utilise souvent \(1\ \text{u}\cdot c^2\approx931{,}5\ \text{MeV}\). L'énergie de
+            liaison par nucléon culmine autour du fer : c'est pourquoi la fusion libère de
+            l'énergie pour les noyaux légers et la fission pour les noyaux lourds.
+          </p>
+
+          <h3>Décroissance radioactive</h3>
+          <span class="eq">\[ N(t)=N_0e^{-\lambda t},\qquad T_{1/2}=\frac{\ln2}{\lambda},\qquad
+          A(t)=\lambda N(t) \]</span>
+          <p>
+            L'activité se mesure en becquerels (1 Bq = 1 désintégration par seconde). La
+            demi-vie est une propriété statistique : elle ne dit rien sur l'instant de
+            désintégration d'un noyau particulier.
+          </p>
+          <div class="tip">
+            <span class="note-tag">Datation</span>
+            <p>Avec le carbone 14 (\(T_{1/2}=5\,730\) ans), on peut dater jusqu'à environ 50 000 ans. La limite vient de la précision de la mesure, pas de la physique.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>le noyau a une energie de liaison par nucleon. La radioactivite est une decroissance exponentielle.</p>
+              <h4>Exemple concret</h4>
+              <p>l helium 4 a une energie de liaison de 7.07 MeV par nucleon.</p>
+              <h4>Application</h4>
+              <p>quelle fraction reste apres 30 jours si T = 8 jours ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-quantique.html#nucleaire"></div>
+          </section>
+
+        <section id="relativite">
+          <h2>5. Relativité restreinte</h2>
+          <p>Deux postulats suffisent :</p>
+          <ol class="list-num">
+            <li>Les lois de la physique sont les mêmes dans tous les référentiels galiléens.</li>
+            <li>La vitesse de la lumière dans le vide est la même dans tous ces référentiels.</li>
+          </ol>
+          <p>
+            La conséquence est que la simultanéité, les durées et les longueurs deviennent
+            relatives. On définit :
+          </p>
+          <span class="eq">\[ \beta=\frac{v}{c},\qquad \gamma=\frac{1}{\sqrt{1-\beta^2}}\ge1 \]</span>
+
+          <h3>Dilatation des durées et contraction des longueurs</h3>
+          <span class="eq">\[ \Delta t=\gamma\,\Delta\tau,\qquad L=\frac{L_0}{\gamma} \]</span>
+          <p>
+            \(\Delta\tau\) est le temps propre, mesuré dans le référentiel où les deux
+            événements ont lieu au même endroit. \(L_0\) est la longueur propre, mesurée dans
+            le référentiel où l'objet est au repos. Ces deux effets sont réciproques : chacun
+            voit l'horloge de l'autre ralentir, et c'est cohérent.
+          </p>
+
+          <h3>Composition des vitesses</h3>
+          <span class="eq">\[ v=\frac{v_1+v_2}{1+\dfrac{v_1v_2}{c^2}} \]</span>
+          <p>
+            Si \(v_1=v_2=c\), on retrouve \(v=c\). Aucune composition ne peut dépasser \(c\) :
+            c'est la structure profonde de l'espace-temps, pas une limitation technique.
+          </p>
+          <div class="note">
+            <span class="note-tag">Le paradoxe des jumeaux</span>
+            <p>Il n'est pas symétrique : le voyageur subit des accélérations pour faire demi-tour, il change donc de référentiel inertiel. Le jumeau resté sur Terre est effectivement plus vieux au retour.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>la relativite restreinte unifie espace et temps. La vitesse de la lumiere est invariante.</p>
+              <h4>Exemple concret</h4>
+              <p>un muon a 0.8c vit 3.33 us au lieu de 2 us.</p>
+              <h4>Application</h4>
+              <p>pourquoi les muons cosmiques atteignent le sol ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-quantique.html#relativite"></div>
+          </section>
+
+        <section id="energie">
+          <h2>6. Énergie et quantité de mouvement relativistes</h2>
+          <span class="eq">\[ \vec p=\gamma m\vec v,\qquad E=\gamma mc^2,\qquad
+          E^2=p^2c^2+m^2c^4 \]</span>
+          <p>
+            L'énergie totale inclut l'énergie de repos \(mc^2\). L'énergie cinétique est la
+            différence :
+          </p>
+          <span class="eq">\[ K=(\gamma-1)mc^2 \]</span>
+          <p>
+            Pour \(v\ll c\), un développement limité donne
+            \(K\approx\tfrac12mv^2\) : la mécanique classique est le régime des faibles
+            vitesses. Pour \(v\to c\), \(K\to\infty\) : il faudrait une énergie infinie pour
+            atteindre \(c\).
+          </p>
+          <div class="formula-grid">
+            <div class="formula"><span class="f-name">Photon</span><span class="f-eq">\(E=pc,\quad m=0\)</span></div>
+            <div class="formula"><span class="f-name">Électron relativiste</span><span class="f-eq">\(E\approx pc\) si \(E\gg mc^2\)</span></div>
+            <div class="formula"><span class="f-name">Annihilation</span><span class="f-eq">\(e^+e^-\to2\gamma\), \(E_\gamma=m_ec^2\)</span></div>
+          </div>
+          <p>
+            Applications classiques : accélérateurs de particules, GPS (correction de
+            \(\sim38\ \mu\)s par jour), réacteurs nucléaires, médecine (TEP).
+          </p>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>l energie relativiste inclut l energie de repos. E = gamma * m * c2.</p>
+              <h4>Exemple concret</h4>
+              <p>un proton a 0.9c a une energie cinetique de 1.2 GeV.</p>
+              <h4>Application</h4>
+              <p>l energie de repos d un proton vaut 938 MeV. Quelle est l energie totale ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-quantique.html#energie"></div>
+          </section>
+
+        <section id="exemple">
+          <h2>7. Exemple résolu : les muons atteignent-ils le sol ?</h2>
+          <p>
+            <strong>Énoncé.</strong> Des muons sont créés à 10 km d'altitude avec
+            \(v=0{,}999c\). Leur durée de vie propre est \(\tau=2{,}2\ \mu\text{s}\).
+            Quelle fraction atteint le sol ? Que prédirait la mécanique classique ?
+          </p>
+
+          <h3>Étape 1 — Facteur de Lorentz</h3>
+          <span class="eq">\[ \gamma=\frac{1}{\sqrt{1-0{,}999^2}}=\frac{1}{\sqrt{0{,}001999}}\approx22{,}4 \]</span>
+
+          <h3>Étape 2 — Durée de vie dans le référentiel terrestre</h3>
+          <span class="eq">\[ \tau_{\text{lab}}=\gamma\tau\approx22{,}4\times2{,}2\ \mu\text{s}
+          \approx49{,}2\ \mu\text{s} \]</span>
+
+          <h3>Étape 3 — Distance moyenne parcourue</h3>
+          <span class="eq">\[ d=v\tau_{\text{lab}}\approx0{,}999\times3\times10^8\times49{,}2\times10^{-6}
+          \approx14{,}7\ \text{km} \]</span>
+          <p>La probabilité de survie sur 10 km est donc :</p>
+          <span class="eq">\[ P=e^{-10/14{,}7}\approx0{,}51 \]</span>
+          <p>Environ la moitié des muons atteint le sol.</p>
+
+          <h3>Étape 4 — Comparaison classique</h3>
+          <span class="eq">\[ d_{\text{class}}=0{,}999c\tau\approx660\ \text{m},
+          \qquad P_{\text{class}}=e^{-10/0{,}66}\approx2{,}5\times10^{-7} \]</span>
+          <p>
+            La prédiction classique est fausse de plus de six ordres de grandeur. Les muons
+            observés au sol sont l'une des confirmations les plus directes de la dilatation
+            des durées.
+          </p>
+
+          <h3>Étape 5 — Point de vue du muon</h3>
+          <p>
+            Dans son référentiel, il vit \(2{,}2\ \mu\)s, mais la distance à parcourir est
+            contractée :
+          </p>
+          <span class="eq">\[ L=\frac{10\ \text{km}}{\gamma}\approx447\ \text{m} \]</span>
+          <p>
+            Il peut donc parcourir cette distance en \(2{,}2\ \mu\)s. Les deux descriptions
+            donnent le même résultat observable : c'est la cohérence de la relativité.
+          </p>
+          <div class="tip">
+            <span class="note-tag">Vérification</span>
+            <p>Toujours vérifier \(\gamma\ge1\) et \(v<c\). Un \(\gamma<1\) signale une erreur de signe ou une vitesse supraluminique.</p>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>l electron dans un puits illustre la quantification.</p>
+              <h4>Exemple concret</h4>
+              <p>un electron dans un puits de 1 nm a E1 = 0.38 eV.</p>
+              <h4>Application</h4>
+              <p>comment varie E1 avec la largeur du puits ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-quantique.html#exemple"></div>
+          </section>
+
+        <section id="pieges">
+          <h2>8. Pièges classiques</h2>
+          <ul class="list-cross">
+            <li>Utiliser \(E=hc/\lambda\) en mélangeant joules et électronvolts.</li>
+            <li>Oublier que \(hc\approx1\,240\ \text{eV·nm}\) est un raccourci très pratique.</li>
+            <li>Confondre \(n\) (niveau) et \(n\) (indice) selon le contexte.</li>
+            <li>Écrire \(\Delta t=\gamma\Delta t_0\) sans préciser lequel est le temps propre.</li>
+            <li>Croire que la masse augmente avec la vitesse : c'est l'énergie et l'impulsion qui augmentent.</li>
+            <li>Appliquer la formule classique \(p=mv\) à une particule rapide.</li>
+            <li>Utiliser la loi de décroissance avec un temps en secondes et une demi-vie en années sans convertir.</li>
+            <li>Oublier l'énergie de repos dans un bilan de réaction nucléaire.</li>
+          </ul>
+
+          <div class="panel" style="margin-top:26px;">
+            <h3 style="margin-top:0;">À retenir</h3>
+            <ul class="list-check">
+              <li>Un photon a une énergie \(h\nu\) et une impulsion \(h/\lambda\), mais pas de masse.</li>
+              <li>Les niveaux d'énergie sont négatifs pour un système lié ; les transitions donnent des raies.</li>
+              <li>La dualité est une propriété universelle, pas réservée aux électrons.</li>
+              <li>En relativité, ce qui est invariant est la norme \(E^2-p^2c^2\), pas l'énergie seule.</li>
+            </ul>
+          </div>
+
+          <div class="lesson-nav">
+            <a class="btn btn-ghost" href="cours-optique-ondes.html">← Ondes et optique</a>
+            <a class="btn btn-primary" href="#photons">Voir les exercices de ce cours →</a>
+          </div>
+        
+            <div class="lesson-explain">
+              <h4>En une phrase</h4>
+              <p>les pieges classiques coutent des points. Confondre energie et masse, oublier gamma.</p>
+              <h4>Exemple concret</h4>
+              <p>a 0.9c, gamma = 2.29. Ne pas utiliser gamma = 1.</p>
+              <h4>Application</h4>
+              <p>quelle est la vitesse relative de deux vaisseaux a 0.6c et 0.8c ?</p>
+            </div>
+            <div class="lesson-example">
+              <span class="lesson-example-tag">Exemple concret</span>
+              <p>Exemple concret : on applique la loi a un cas simple (circuit, gaz, lentille, atome). On calcule etape par etape, puis on verifie les dimensions et l ordre de grandeur.</p>
+            </div>
+            <div class="lesson-method">
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Comprendre</span>
+                <p>Relisez cette section en vous demandant : quel est le phenomene physique ? Quelle loi s applique ? Dans quelles hypotheses ?</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Exemple</span>
+                <p>Reprenez l exemple resolu et refaites le calcul de memoire, sans regarder la solution.</p>
+              </div>
+              <div class="lesson-method-item">
+                <span class="lesson-method-tag">Appliquer</span>
+                <p>Estimez un ordre de grandeur, verifiez les dimensions, puis passez aux exercices ci-dessous.</p>
+              </div>
+            </div>
+            <div class="lesson-exercises" data-lesson="cours-quantique.html#pieges"></div>
+          </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique.</p>
+        </div>
+        <div><h4>Parcours</h4><ul><li><a href="guide.html">Guide complet</a></li><li><a href="cours.html">Cours</a></li></ul></div>
+        <div><h4>Entraînement</h4><ul><li><a href="problemes.html">Problèmes</a></li><li><a href="examens.html">Examens blancs</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="cours.html#experimental">Expérimental</a></li></ul></div>
+        <div><h4>Repères</h4><ul><li><a href="guide.html#format">Format</a></li><li><a href="guide.html#syllabus">Syllabus</a></li><li><a href="guide.html#methode">Méthode</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problèmes type IPhO — Orbite, préparation IPhO</title>
+  <meta name="description" content="Huit problèmes longs de type Olympiades internationales de physique, en plusieurs parties, avec indices et corrigés : goutte de pluie, sismographe, haut-parleur, satellite, interféromètre, LED, atmosphère, voyage relativiste.">
+  <meta name="theme-color" content="#070c15">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Orbite, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide</a>
+                <a href="cours.html">Cours</a>
+                <a href="problemes.html" class="active">Problèmes</a>
+        <a href="examens.html">Examens blancs</a>
+        <a href="ressources.html">Ressources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:34px;">
+      <div class="container">
+        <span class="eyebrow">Compétition · Problèmes longs</span>
+        <h1 class="display" style="max-width:860px;">Huit problèmes,<br>huit façons de <span class="accent">penser</span>.</h1>
+        <p class="lead">
+          Des énoncés volontairement ouverts, en plusieurs parties, comme à l'IPhO. Prenez
+          60 à 90 minutes par problème, sans corrigé. L'indice est là pour débloquer, pas
+          pour guider pas à pas. Le corrigé donne les résultats et les points de méthode.
+        </p>
+        <div class="tags" style="margin-top:20px;">
+          <span class="pill cyan">8 problèmes</span>
+          <span class="pill">≈ 10 h de travail</span>
+          <span class="pill amber">Niveau : intermédiaire à avancé</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-top:0;">
+      <div class="container">
+        <div class="note" style="margin-bottom:26px;">
+          <span class="note-tag">Avant de commencer</span>
+          <p>Chronométrez-vous, écrivez sur une copie blanche et n'ouvrez le corrigé qu'après avoir rédigé une conclusion, même incomplète. Notez sur 20 avec le barème indicatif : la lucidité sur vos points faibles vaut plus que le score.</p>
+        </div>
+
+        <!-- P1 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <div class="panel-head" style="margin-bottom:0;">
+              <div>
+                <span class="mono text-cyan" style="font-size:.7rem;letter-spacing:.14em;">PROBLÈME 01</span>
+                <h3>La goutte de pluie</h3>
+              </div>
+              <div class="tags"><span class="pill cyan">Mécanique des fluides</span><span class="pill amber">60 min</span></div>
+            </div>
+            <p class="text-muted" style="margin:12px 0 0;font-size:.9rem;">
+              Une goutte d'eau de rayon \(r=1{,}0\) mm tombe dans l'air. On donne
+              \(\rho_{\text{eau}}=1\,000\ \text{kg·m}^{-3}\), \(\rho_{\text{air}}=1{,}2\ \text{kg·m}^{-3}\),
+              \(\eta=1{,}8\times10^{-5}\ \text{Pa·s}\), coefficient de traînée \(C_D=0{,}47\).
+            </p>
+          </div>
+          <div class="exam-body">
+            <div class="exam-part">
+              <div class="part-head"><h4>A. Les deux régimes de frottement</h4><span class="points">4 pts</span></div>
+              <p>Rappeler l'expression de la force de traînée de Stokes pour une sphère, puis celle de la traînée quadratique. Calculer le nombre de Reynolds pour une vitesse de \(1\ \text{m·s}^{-1}\) et conclure sur le régime dominant.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>B. Vitesse limite</h4><span class="points">6 pts</span></div>
+              <p>Établir l'équation du mouvement dans le régime quadratique. En déduire la vitesse limite, puis sa valeur numérique. Comparer à la vitesse d'une goutte de 0,2 mm de rayon.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>C. Énergie</h4><span class="points">5 pts</span></div>
+              <p>Calculer l'énergie cinétique de la goutte à vitesse limite. Comparer à l'énergie potentielle libérée lors d'une chute de 1 km. Où est passée la différence ?</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>D. Pourquoi les grosses gouttes vont plus vite</h4><span class="points">5 pts</span></div>
+              <p>Montrer que \(v_{\lim}\propto\sqrt{r}\) en régime quadratique. Discuter la validité du modèle pour une goutte de 3 mm, qui commence à se déformer.</p>
+            </div>
+
+            <details class="hint"><summary>Indice</summary><div class="hint-body"><p>Le Reynolds s'écrit \(Re=\rho_{\text{air}}vD/\eta\) avec \(D=2r\). Comparez la traînée de Stokes et la traînée quadratique pour \(v=1\) m·s⁻¹ : le rapport vous indique le régime.</p></div></details>
+
+            <details class="solution"><summary>Corrigé et barème</summary><div class="sol-body">
+              <p><strong>A.</strong> Stokes : \(F=6\pi\eta rv\). Quadratique : \(F=\tfrac12C_D\rho_{\text{air}}\pi r^2v^2\). Pour \(r=10^{-3}\) m et \(v=1\) m·s⁻¹, \(Re=\rho v(2r)/\eta\approx1{,}2\times1\times2\times10^{-3}/1{,}8\times10^{-5}\approx133\). Le régime est déjà post-Stokes : la traînée quadratique domine (rapport des forces \(\sim10^2\)).</p>
+              <p><strong>B.</strong> \(m\dot v=mg-\tfrac12C_D\rho_{\text{air}}\pi r^2v^2\). À vitesse limite :
+              \[ v_{\lim}=\sqrt{\frac{2mg}{C_D\rho_{\text{air}}\pi r^2}}
+              =\sqrt{\frac{8\rho_{\text{eau}}rg}{3C_D\rho_{\text{air}}}} \]
+              Application : \(v_{\lim}\approx6{,}8\ \text{m·s}^{-1}\). Pour \(r=0{,}2\) mm, \(v_{\lim}\approx3{,}0\ \text{m·s}^{-1}\) (et le régime de Stokes commence à dominer : la loi en \(\sqrt r\) cesse d'être valable).</p>
+              <p><strong>C.</strong> \(m=\tfrac43\pi r^3\rho_{\text{eau}}\approx4{,}2\times10^{-6}\) kg, donc \(E_c\approx9{,}7\times10^{-5}\) J. Sur 1 km, \(mgH\approx4{,}1\times10^{-2}\) J, soit environ 400 fois plus. La différence est dissipée dans l'air par la traînée : c'est elle qui limite la vitesse.</p>
+              <p><strong>D.</strong> En égalant poids et traînée, \(v_{\lim}\propto\sqrt{\rho_{\text{eau}}rg/(C_D\rho_{\text{air}})}\), donc \(v_{\lim}\propto\sqrt r\). Une goutte de 3 mm tomberait à environ \(11{,}8\) m·s⁻¹, mais elle se déforme et éclate : la sphère n'est plus un bon modèle. Barème : A 4, B 6, C 5, D 5.</p>
+            </div></details>
+          </div>
+        </article>
+
+        <!-- P2 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <div class="panel-head" style="margin-bottom:0;">
+              <div>
+                <span class="mono text-cyan" style="font-size:.7rem;letter-spacing:.14em;">PROBLÈME 02</span>
+                <h3>Le sismographe</h3>
+              </div>
+              <div class="tags"><span class="pill violet">Oscillateurs</span><span class="pill amber">75 min</span></div>
+            </div>
+            <p class="text-muted" style="margin:12px 0 0;font-size:.9rem;">
+              Un capteur sismique est modélisé par une masse \(m\) suspendue à un ressort de
+              raideur \(k\), avec un amortissement fluide de coefficient \(b\). Le boîtier est
+              fixé au sol, dont le déplacement est \(x_s(t)\). On repère la masse par \(x(t)\).
+            </p>
+          </div>
+          <div class="exam-body">
+            <div class="exam-part">
+              <div class="part-head"><h4>A. Équation du mouvement relatif</h4><span class="points">5 pts</span></div>
+              <p>Établir l'équation vérifiée par \(u=x-x_s\). Montrer qu'elle s'écrit \(\ddot u+2\gamma\dot u+\omega_0^2u=-\ddot x_s\), et identifier \(\omega_0\) et \(\gamma\).</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>B. Réponse harmonique</h4><span class="points">7 pts</span></div>
+              <p>Pour \(x_s(t)=X_se^{i\omega t}\), exprimer l'amplitude complexe \(\underline U\) de \(u(t)\). Tracer l'allure de \(|\underline U|/X_s\) en fonction de \(\omega/\omega_0\) et commenter les limites basse et haute fréquence.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>C. Choix du capteur</h4><span class="points">5 pts</span></div>
+              <p>Que doit valoir \(\omega_0\) pour mesurer fidèlement un déplacement du sol à 1 Hz ? Pourquoi choisit-on souvent \(\gamma\approx\omega_0/\sqrt2\) ?</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>D. Application numérique</h4><span class="points">3 pts</span></div>
+              <p>Avec \(m=1{,}0\) kg et une période propre de 10 s, calculer \(k\). En déduire \(b\) pour \(\gamma=\omega_0/\sqrt2\).</p>
+            </div>
+
+            <details class="hint"><summary>Indice</summary><div class="hint-body"><p>Écrivez le bilan des forces dans le référentiel du boîtier, qui est non galiléen : ajoutez la force d'inertie \(-m\ddot x_s\).</p></div></details>
+
+            <details class="solution"><summary>Corrigé et barème</summary><div class="sol-body">
+              <p><strong>A.</strong> Dans le référentiel du boîtier : \(m\ddot u=-ku-b\dot u-m\ddot x_s\). Donc \(\ddot u+2\gamma\dot u+\omega_0^2u=-\ddot x_s\) avec \(\omega_0=\sqrt{k/m}\) et \(\gamma=b/(2m)\).</p>
+              <p><strong>B.</strong> En régime permanent, \(\underline U=\dfrac{\omega^2X_s}{\omega_0^2-\omega^2+2i\gamma\omega}\). À basse fréquence, \(|\underline U|\to0\) : la masse suit le boîtier, aucun signal. À haute fréquence, \(|\underline U|\to X_s\) : la masse reste immobile dans le référentiel terrestre, le déplacement relatif reproduit le mouvement du sol. Un bon sismographe travaille donc <em>au-dessus</em> de sa fréquence propre.</p>
+              <p><strong>C.</strong> Pour mesurer à 1 Hz, il faut \(\omega_0\ll2\pi\) rad·s⁻¹, soit \(T_0\gg1\) s : un pendule long ou une masse sur ressort souple. \(\gamma=\omega_0/\sqrt2\) donne \(\zeta=1/\sqrt2\approx0{,}71\), amortissement qui maximise la bande passante sans résonance marquée (réponse la plus plate).</p>
+              <p><strong>D.</strong> \(\omega_0=2\pi/10\approx0{,}628\) rad·s⁻¹, \(k=m\omega_0^2\approx0{,}395\) N·m⁻¹. Puis \(b=2m\gamma=2\times1\times0{,}628/\sqrt2\approx0{,}89\) kg·s⁻¹. Barème : A 5, B 7, C 5, D 3.</p>
+            </div></details>
+          </div>
+        </article>
+
+        <!-- P3 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <div class="panel-head" style="margin-bottom:0;">
+              <div>
+                <span class="mono text-cyan" style="font-size:.7rem;letter-spacing:.14em;">PROBLÈME 03</span>
+                <h3>Le haut-parleur électrodynamique</h3>
+              </div>
+              <div class="tags"><span class="pill rose">Électromagnétisme</span><span class="pill amber">75 min</span></div>
+            </div>
+            <p class="text-muted" style="margin:12px 0 0;font-size:.9rem;">
+              Une bobine de \(N\) spires, de longueur totale \(\ell\), plongée dans un champ
+              radial \(B\), est solidaire d'une membrane de masse \(m\), rappelée par la
+              suspension de raideur \(k\) et freinée par frottement \(b\). Elle est alimentée
+              par une tension \(U(t)\) à travers une résistance \(R\) et une inductance \(L\).
+            </p>
+          </div>
+          <div class="exam-body">
+            <div class="exam-part">
+              <div class="part-head"><h4>A. Couplage électromécanique</h4><span class="points">5 pts</span></div>
+              <p>Exprimer la force de Laplace sur la bobine en fonction du courant. Écrire l'équation mécanique de la membrane.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>B. Force contre-électromotrice</h4><span class="points">5 pts</span></div>
+              <p>Justifier l'existence d'une f.é.m. induite proportionnelle à la vitesse. Écrire l'équation électrique du circuit.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>C. Résonance et impédance</h4><span class="points">8 pts</span></div>
+              <p>En régime sinusoïdal, exprimer l'impédance électrique \(\underline Z(\omega)\). Montrer qu'elle fait apparaître une résistance supplémentaire due au mouvement, maximale à la résonance mécanique.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>D. Rendement</h4><span class="points">2 pts</span></div>
+              <p>Expliquer pourquoi le rendement d'un haut-parleur est faible (souvent 1 %). Où part le reste de la puissance ?</p>
+            </div>
+
+            <details class="hint"><summary>Indice</summary><div class="hint-body"><p>La puissance mécanique fournie vaut \(Fv\). La puissance électrique correspondante est \(e\,i\), avec \(e=B\ell v\). Le couplage se traduit par une force \(B\ell i\) et une f.é.m. \(B\ell v\).</p></div></details>
+
+            <details class="solution"><summary>Corrigé et barème</summary><div class="sol-body">
+              <p><strong>A.</strong> \(F=B\ell i\), dirigée selon l'axe. Mécanique : \(m\ddot x+b\dot x+kx=B\ell i\).</p>
+              <p><strong>B.</strong> Le conducteur de longueur \(\ell\) se déplace à la vitesse \(v=\dot x\) dans \(\vec B\), donc \(e=B\ell v\). Électrique : \(U=Ri+L\frac{di}{dt}+B\ell\dot x\). Le signe correspond à une f.é.m. qui s'oppose au courant (Lenz).</p>
+              <p><strong>C.</strong> En notation complexe, \(\underline U=(R+iL\omega)\underline I+B\ell\,\underline v\), et \((k-m\omega^2+ib\omega)\underline x=B\ell\underline I\), avec \(\underline v=i\omega\underline x\). D'où :
+              \[ \underline Z=R+iL\omega+\frac{(B\ell)^2}{b+i\left(m\omega-\dfrac{k}{\omega}\right)} \]
+              Le dernier terme est l'<em>impédance motionnelle</em> ; sa partie réelle est maximale à \(\omega_0=\sqrt{k/m}\). C'est elle qui constitue la charge acoustique vue par l'amplificateur.</p>
+              <p><strong>D.</strong> La puissance électrique se répartit entre pertes Joule dans la bobine, pertes mécaniques (frottements, suspension), et puissance acoustique rayonnée. La conversion électromécanique a un bon rendement, mais le rayonnement acoustique d'une petite membrane est très inefficace : d'où 1 à 2 %. Barème : A 5, B 5, C 8, D 2.</p>
+            </div></details>
+          </div>
+        </article>
+
+        <!-- P4 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <div class="panel-head" style="margin-bottom:0;">
+              <div>
+                <span class="mono text-cyan" style="font-size:.7rem;letter-spacing:.14em;">PROBLÈME 04</span>
+                <h3>Le satellite en équilibre thermique</h3>
+              </div>
+              <div class="tags"><span class="pill amber">Thermodynamique</span><span class="pill amber">60 min</span></div>
+            </div>
+            <p class="text-muted" style="margin:12px 0 0;font-size:.9rem;">
+              Un satellite sphérique de rayon \(1{,}0\) m, d'absorptivité solaire \(\alpha=0{,}30\)
+              et d'émissivité infrarouge \(\varepsilon=0{,}90\), est en orbite loin de la Terre.
+              Constante solaire \(S=1\,361\ \text{W·m}^{-2}\).
+            </p>
+          </div>
+          <div class="exam-body">
+            <div class="exam-part">
+              <div class="part-head"><h4>A. Bilan radiatif</h4><span class="points">6 pts</span></div>
+              <p>Écrire le bilan de puissance absorbée et émise en régime stationnaire. Calculer la température d'équilibre. Pourquoi un satellite ne refroidit-il pas jusqu'à 0 K ?</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>B. Rôle de l'émissivité</h4><span class="points">5 pts</span></div>
+              <p>Calculer la température si \(\varepsilon=0{,}05\) (surface réfléchissante). Quel est l'intérêt d'une surface blanche pour un satellite ?</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>C. Régime transitoire</h4><span class="points">6 pts</span></div>
+              <p>Le satellite a une capacité thermique \(C=5\times10^4\ \text{J·K}^{-1}\). Estimer le temps caractéristique de mise à l'équilibre après l'extinction du Soleil.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>D. Radiateurs</h4><span class="points">3 pts</span></div>
+              <p>Dans le vide, la convection est absente. Expliquer pourquoi les satellites doivent évacuer leur chaleur interne par rayonnement, et pourquoi on utilise des panneaux orientables.</p>
+            </div>
+
+            <details class="hint"><summary>Indice</summary><div class="hint-body"><p>La puissance absorbée est \(\alpha S\) multipliée par la section efficace (πR² pour une sphère), la puissance émise \(\varepsilon\sigma T^4\) multipliée par la surface totale (4πR²).</p></div></details>
+
+            <details class="solution"><summary>Corrigé et barème</summary><div class="sol-body">
+              <p><strong>A.</strong> \(\alpha S\pi R^2=\varepsilon\sigma T^4\,4\pi R^2\), donc
+              \(T=\left(\dfrac{\alpha S}{4\varepsilon\sigma}\right)^{1/4}\).
+              Application : \(T=\left(\dfrac{0{,}30\times1\,361}{4\times0{,}90\times5{,}67\times10^{-8}}\right)^{1/4}\approx279\ \text{K}\), soit environ \(6\ ^\circ\text{C}\). Le satellite rayonne : c'est l'équilibre entre absorption et émission qui fixe sa température, pas l'absence d'atmosphère.</p>
+              <p><strong>B.</strong> Avec \(\varepsilon=0{,}05\), \(T\approx279\times(0{,}90/0{,}05)^{1/4}\approx279\times2{,}06\approx575\) K. Une surface peu émissive chauffe donc dangereusement : les revêtements blancs ont une faible absorptivité solaire et une forte émissivité IR, ce qui abaisse la température.</p>
+              <p><strong>C.</strong> L'échelle de temps est \(C/P\) où \(P\approx\varepsilon\sigma 4\pi R^2T^4\approx0{,}9\times5{,}67\times10^{-8}\times12{,}57\times279^4\approx1{,}2\times10^3\) W. Donc \(\tau\approx5\times10^4/1{,}2\times10^3\approx42\) s. En réalité, la capacité thermique est plus grande et les gradients internes ralentissent l'équilibre.</p>
+              <p><strong>D.</strong> Sans matière pour conduire ou convecter, seule l'émission IR évacue la chaleur. Des panneaux orientables permettent de moduler la surface vue du Soleil et la surface de radiation, donc de réguler la température. Barème : A 6, B 5, C 6, D 3.</p>
+            </div></details>
+          </div>
+        </article>
+
+        <!-- P5 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <div class="panel-head" style="margin-bottom:0;">
+              <div>
+                <span class="mono text-cyan" style="font-size:.7rem;letter-spacing:.14em;">PROBLÈME 05</span>
+                <h3>Mesurer l'indice de l'air</h3>
+              </div>
+              <div class="tags"><span class="pill green">Optique</span><span class="pill amber">75 min</span></div>
+            </div>
+            <p class="text-muted" style="margin:12px 0 0;font-size:.9rem;">
+              Un interféromètre de Michelson est réglé en coin d'air. On place sur un bras un
+              tube de longueur \(L=5{,}0\) cm, initialement vidé d'air, puis on le remplit
+              d'air à pression atmosphérique. On observe un défilement de \(m=46\) franges
+              avec un laser \(\lambda=633\) nm.
+            </p>
+          </div>
+          <div class="exam-body">
+            <div class="exam-part">
+              <div class="part-head"><h4>A. Différence de marche</h4><span class="points">6 pts</span></div>
+              <p>Expliquer pourquoi le passage de \(n=1\) à \(n_{\text{air}}\) introduit une différence de marche \(\delta=2(n_{\text{air}}-1)L\). Pourquoi le facteur 2 ?</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>B. Exploitation</h4><span class="points">6 pts</span></div>
+              <p>Relier \(m\), \(\lambda\) et \(\delta\). Calculer \(n_{\text{air}}-1\), puis \(n_{\text{air}}\).</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>C. Incertitudes</h4><span class="points">5 pts</span></div>
+              <p>Estimer l'incertitude sur \(n_{\text{air}}\) si l'on compte une frange de trop ou de moins, et si \(L\) est connu à 0,5 mm près. Comment améliorer la mesure ?</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>D. Dépendance en pression</h4><span class="points">3 pts</span></div>
+              <p>Justifier que \(n-1\) est proportionnel à la pression à température constante. Quelle variation de pression produit une frange ?</p>
+            </div>
+
+            <details class="hint"><summary>Indice</summary><div class="hint-body"><p>Une frange correspond à une variation de différence de marche de \(\lambda\). Le trajet aller-retour dans le tube vaut \(2L\).</p></div></details>
+
+            <details class="solution"><summary>Corrigé et barème</summary><div class="sol-body">
+              <p><strong>A.</strong> Le faisceau traverse le tube deux fois (aller et retour), soit un chemin optique \(2nL\). La différence de marche entre les deux états vaut \(\delta=2n_{\text{air}}L-2L=2(n_{\text{air}}-1)L\).</p>
+              <p><strong>B.</strong> Chaque frange correspond à \(\delta\) variant de \(\lambda\) : \(\delta=m\lambda\). Donc
+              \[ n_{\text{air}}-1=\frac{m\lambda}{2L}=\frac{46\times633\times10^{-9}}{2\times0{,}050}\approx2{,}91\times10^{-4} \]
+              d'où \(n_{\text{air}}\approx1{,}000291\). La valeur tabulée à 15 °C et 1 atm est 1,000277 : l'accord est excellent (écart relatif inférieur à 1 %).</p>
+              <p><strong>C.</strong> Une frange d'erreur donne \(\Delta n=\lambda/(2L)\approx6{,}3\times10^{-6}\), soit environ 2 % de \(n-1\). Une erreur de 0,5 mm sur \(L\) donne 1 %. Pour améliorer : tube plus long, comptage automatisé, mesures à plusieurs pressions et régression.</p>
+              <p><strong>D.</strong> À température constante, la densité moléculaire est proportionnelle à \(P\), et la polarisabilité totale par unité de volume aussi : \(n-1\propto P\). Une frange correspond à \(\Delta(n-1)=\lambda/(2L)\), donc \(\Delta P/P=\lambda/[2L(n-1)]\approx2\times10^{-3}\), soit environ 200 Pa. Barème : A 6, B 6, C 5, D 3.</p>
+            </div></details>
+          </div>
+        </article>
+
+        <!-- P6 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <div class="panel-head" style="margin-bottom:0;">
+              <div>
+                <span class="mono text-cyan" style="font-size:.7rem;letter-spacing:.14em;">PROBLÈME 06 · EXPÉRIMENTAL</span>
+                <h3>La constante de Planck avec des LED</h3>
+              </div>
+              <div class="tags"><span class="pill cyan">Expérimental</span><span class="pill amber">90 min</span></div>
+            </div>
+            <p class="text-muted" style="margin:12px 0 0;font-size:.9rem;">
+              On mesure la tension de seuil \(U_s\) de cinq LED de longueurs d'onde connues :
+            </p>
+            <div class="table-wrap" style="margin-top:12px;">
+              <table class="data compact">
+                <thead><tr><th>LED</th><th>λ (nm)</th><th>U_s (V)</th></tr></thead>
+                <tbody>
+                  <tr><td>Bleue</td><td class="num">470</td><td class="num">2,55</td></tr>
+                  <tr><td>Verte</td><td class="num">525</td><td class="num">2,28</td></tr>
+                  <tr><td>Jaune</td><td class="num">590</td><td class="num">2,02</td></tr>
+                  <tr><td>Orange</td><td class="num">630</td><td class="num">1,88</td></tr>
+                  <tr><td>Rouge</td><td class="num">660</td><td class="num">1,79</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="exam-body">
+            <div class="exam-part">
+              <div class="part-head"><h4>A. Principe</h4><span class="points">5 pts</span></div>
+              <p>Expliquer pourquoi la tension de seuil d'une LED est reliée à la largeur de la bande interdite, et pourquoi \(eU_s\approx hc/\lambda\).</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>B. Linéarisation</h4><span class="points">5 pts</span></div>
+              <p>Quelle grandeur porter en abscisse pour obtenir une droite ? Justifier. Quelle est la signification de la pente ?</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>C. Exploitation</h4><span class="points">7 pts</span></div>
+              <p>Estimer la pente à partir des données, puis en déduire \(h\). Comparer à la valeur tabulée et calculer l'écart relatif.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>D. Sources d'erreur</h4><span class="points">3 pts</span></div>
+              <p>Citez deux causes d'écart systématique entre \(eU_s\) et l'énergie du photon, et une amélioration du protocole.</p>
+            </div>
+
+            <details class="hint"><summary>Indice</summary><div class="hint-body"><p>\(U_s=(hc/e)\cdot(1/\lambda)\). Tracez \(U_s\) en fonction de \(1/\lambda\) en m⁻¹ : la pente vaut \(hc/e\), donc \(h=\text{pente}\times e/c\).</p></div></details>
+
+            <details class="solution"><summary>Corrigé et barème</summary><div class="sol-body">
+              <p><strong>A.</strong> Dans une LED, la recombinaison d'un électron et d'un trou libère une énergie voisine de la largeur de bande interdite \(E_g\). Le photon émis a \(\nu\approx E_g/h\). En polarisation directe, la tension appliquée fournit approximativement \(eU_s\approx E_g\), d'où \(U_s\approx hc/(e\lambda)\).</p>
+              <p><strong>B.</strong> \(U_s\) est linéaire en \(1/\lambda\). La pente vaut \(hc/e\), en V·m. L'ordonnée à l'origine devrait être nulle.</p>
+              <p><strong>C.</strong> Entre 470 nm et 660 nm : \(1/\lambda\) varie de \(2{,}128\times10^6\) à \(1{,}515\times10^6\) m⁻¹, et \(U_s\) de 2,55 à 1,79 V. Pente \(\approx0{,}76/0{,}613\times10^6\approx1{,}24\times10^{-6}\) V·m. Donc
+              \[ h=\frac{\text{pente}\cdot e}{c}\approx\frac{1{,}24\times10^{-6}\times1{,}60\times10^{-19}}{3{,}00\times10^8}\approx6{,}6\times10^{-34}\ \text{J·s} \]
+              Écart relatif avec \(6{,}626\times10^{-34}\) : environ 0,4 %. Excellent accord, mais il faut se méfier d'une compensation fortuite.</p>
+              <p><strong>D.</strong> La tension de seuil mesurée est supérieure à \(E_g/e\) à cause de la résistance série et de la chute ohmique ; la température décale le spectre ; la dispersion des LED est notable. Amélioration : mesurer \(U_s\) à courant très faible, contrôler la température, utiliser le pic spectral plutôt que la longueur d'onde nominale, et faire une régression avec incertitudes. Barème : A 5, B 5, C 7, D 3.</p>
+            </div></details>
+          </div>
+        </article>
+
+        <!-- P7 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <div class="panel-head" style="margin-bottom:0;">
+              <div>
+                <span class="mono text-cyan" style="font-size:.7rem;letter-spacing:.14em;">PROBLÈME 07</span>
+                <h3>L'atmosphère isotherme</h3>
+              </div>
+              <div class="tags"><span class="pill violet">Thermo · stat.</span><span class="pill amber">60 min</span></div>
+            </div>
+            <p class="text-muted" style="margin:12px 0 0;font-size:.9rem;">
+              On modélise l'atmosphère comme un gaz parfait de masse molaire
+              \(M=29\ \text{g·mol}^{-1}\), à température uniforme \(T=288\) K, en équilibre
+              dans le champ de pesanteur \(g=9{,}81\ \text{m·s}^{-2}\).
+            </p>
+          </div>
+          <div class="exam-body">
+            <div class="exam-part">
+              <div class="part-head"><h4>A. Loi barométrique</h4><span class="points">6 pts</span></div>
+              <p>En considérant une tranche d'air d'épaisseur \(dz\), établir \(dP=-\rho g\,dz\), puis \(P(z)=P_0e^{-z/H}\). Exprimer la hauteur d'échelle \(H\).</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>B. Applications</h4><span class="points">5 pts</span></div>
+              <p>Calculer \(H\). En déduire la pression à 5 km d'altitude, puis l'altitude où la pression est divisée par 10.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>C. Interprétation statistique</h4><span class="points">5 pts</span></div>
+              <p>Retrouver la loi barométrique à partir de la distribution de Boltzmann. Que signifie physiquement \(H\) ?</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>D. Critique du modèle</h4><span class="points">4 pts</span></div>
+              <p>En réalité, la température décroît d'environ 6,5 K par kilomètre dans la troposphère. Estimer le gradient adiabatique sec \(g/C_p\) avec \(C_p=1\,005\ \text{J·kg}^{-1}·\text{K}^{-1}\) et conclure.</p>
+            </div>
+
+            <details class="hint"><summary>Indice</summary><div class="hint-body"><p>Utilisez \(\rho=PM/(RT)\). Pour la partie C, l'énergie potentielle d'une molécule est \(mgz\), à comparer à \(k_BT\).</p></div></details>
+
+            <details class="solution"><summary>Corrigé et barème</summary><div class="sol-body">
+              <p><strong>A.</strong> L'équilibre de la tranche donne \(dP=-\rho g\,dz\). Avec \(\rho=PM/(RT)\), on obtient \(dP/P=-(Mg/RT)dz\), donc \(P=P_0e^{-z/H}\) avec \(H=RT/(Mg)\).</p>
+              <p><strong>B.</strong> \(H=8{,}314\times288/(0{,}029\times9{,}81)\approx8{,}4\ \text{km}\). À 5 km : \(P=P_0e^{-0{,}595}\approx0{,}55P_0\). Pour \(P/P_0=0{,}1\), \(z=H\ln10\approx19{,}4\ \text{km}\).</p>
+              <p><strong>C.</strong> La probabilité de trouver une molécule à l'altitude \(z\) est proportionnelle à \(e^{-mgz/(k_BT)}\). Comme \(P\propto n\), on retrouve la loi barométrique avec \(H=k_BT/(mg)=RT/(Mg)\). \(H\) est l'altitude sur laquelle la densité est divisée par \(e\) : c'est la compétition entre l'énergie thermique et l'énergie potentielle gravitationnelle.</p>
+              <p><strong>D.</strong> \(g/C_p\approx9{,}81/1\,005\approx9{,}8\times10^{-3}\ \text{K·m}^{-1}\), soit environ 9,8 K·km⁻¹ pour l'air sec. La valeur observée (6,5 K·km⁻¹) est plus faible à cause de la condensation de la vapeur d'eau, qui libère de la chaleur. Le modèle isotherme est donc une bonne première approximation pour l'ordre de grandeur, pas pour la structure fine. Barème : A 6, B 5, C 5, D 4.</p>
+            </div></details>
+          </div>
+        </article>
+
+        <!-- P8 -->
+        <article class="exam-card">
+          <div class="exam-head">
+            <div class="panel-head" style="margin-bottom:0;">
+              <div>
+                <span class="mono text-cyan" style="font-size:.7rem;letter-spacing:.14em;">PROBLÈME 08</span>
+                <h3>Un voyage vers une exoplanète</h3>
+              </div>
+              <div class="tags"><span class="pill rose">Relativité</span><span class="pill amber">60 min</span></div>
+            </div>
+            <p class="text-muted" style="margin:12px 0 0;font-size:.9rem;">
+              Une sonde de masse \(m=1\,000\) kg voyage vers une étoile située à
+              \(D=10\) années-lumière, à la vitesse constante \(v=0{,}8c\). On néglige les
+              phases d'accélération.
+            </p>
+          </div>
+          <div class="exam-body">
+            <div class="exam-part">
+              <div class="part-head"><h4>A. Durées</h4><span class="points">5 pts</span></div>
+              <p>Calculer la durée du voyage mesurée sur Terre, puis la durée propre mesurée par la sonde. Expliquer l'origine de la différence.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>B. Distance perçue</h4><span class="points">4 pts</span></div>
+              <p>Quelle distance la sonde « voit-elle » parcourir ? Retrouver la durée propre par un second raisonnement.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>C. Énergie</h4><span class="points">6 pts</span></div>
+              <p>Calculer l'énergie cinétique nécessaire. Comparer à la consommation énergétique mondiale annuelle (≈ 6 × 10²⁰ J) et commenter.</p>
+            </div>
+            <div class="exam-part">
+              <div class="part-head"><h4>D. Fusée à photons</h4><span class="points">5 pts</span></div>
+              <p>Pour une fusée idéale éjectant de la lumière, le rapport de masse vaut \(m_0/m_f=\sqrt{(1+\beta)/(1-\beta)}\). Calculer ce rapport et conclure sur la faisabilité.</p>
+            </div>
+
+            <details class="hint"><summary>Indice</summary><div class="hint-body"><p>\(\gamma=1/\sqrt{1-\beta^2}\). La durée terrestre est \(D/v\) ; la durée propre est \(D/(\gamma v)\).</p></div></details>
+
+            <details class="solution"><summary>Corrigé et barème</summary><div class="sol-body">
+              <p><strong>A.</strong> \(\gamma=1/\sqrt{1-0{,}64}=1/0{,}6\approx1{,}667\). Durée terrestre : \(t=D/v=10/0{,}8=12{,}5\) ans. Durée propre : \(\tau=t/\gamma=7{,}5\) ans. La sonde vieillit moins : c'est la dilatation des durées, mesurée par une horloge unique entre deux événements (départ et arrivée).</p>
+              <p><strong>B.</strong> La distance est contractée : \(L=D/\gamma=6\) al. À \(0{,}8c\), la durée vaut \(6/0{,}8=7{,}5\) ans. Les deux descriptions coïncident, comme elles doivent.</p>
+              <p><strong>C.</strong> \(K=(\gamma-1)mc^2=0{,}667\times1\,000\times9\times10^{16}\approx6\times10^{19}\) J. C'est environ 10 % de la consommation mondiale annuelle, pour une masse d'une tonne seulement : la difficulté est l'énergie par kilogramme, pas la masse.</p>
+              <p><strong>D.</strong> \(m_0/m_f=\sqrt{1{,}8/0{,}2}=\sqrt9=3\). Il faudrait convertir les deux tiers de la masse initiale en photons, avec un rendement parfait. Aucune technologie connue n'approche cela : le voyage relativiste reste hors de portée, même à 0,8c. Barème : A 5, B 4, C 6, D 5.</p>
+            </div></details>
+          </div>
+        </article>
+
+        <div class="panel" style="margin-top:30px;">
+          <h3 style="margin-top:0;">Comment travailler ces problèmes</h3>
+          <div class="grid grid-3" style="margin-top:16px;">
+            <div>
+              <h4 style="color:var(--cyan);margin-top:0;">1. Seul, chronométré</h4>
+              <p class="text-muted" style="font-size:.88rem;">60 à 90 minutes, sans aide. Notez les questions bloquées et le temps passé.</p>
+            </div>
+            <div>
+              <h4 style="color:var(--cyan);margin-top:0;">2. Corriger activement</h4>
+              <p class="text-muted" style="font-size:.88rem;">Comparez la méthode avant les calculs. Une erreur de modèle coûte plus qu'une erreur d'arithmétique.</p>
+            </div>
+            <div>
+              <h4 style="color:var(--cyan);margin-top:0;">3. Refaire à J+7</h4>
+              <p class="text-muted" style="font-size:.88rem;">Reprenez uniquement les parties ratées. Si vous les réussissez, le problème est acquis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <span class="eyebrow">Conditions réelles</span>
+          <h2>Cinq heures, trois problèmes, aucun repère.</h2>
+          <p>Les examens blancs reproduisent le format et le barème. C'est le seul moyen fiable de savoir où vous en êtes avant le jour J.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="examens.html">Passer un examen blanc →</a>
+            <a class="btn btn-ghost" href="cours.html">Revenir aux cours</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="3" fill="#45e2cf"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#45e2cf" stroke-width="1.2" transform="rotate(-28 16 16)" opacity=".9"/>
+                <ellipse cx="16" cy="16" rx="12" ry="5.2" stroke="#a291ff" stroke-width="1.2" transform="rotate(58 16 16)" opacity=".8"/>
+              </svg>
+            </span>
+            <span><span class="brand-name">Orbite</span><span class="brand-sub">Prépa IPhO</span></span>
+          </a>
+          <p>Un parcours libre et complet pour préparer les Olympiades internationales de physique.</p>
+        </div>
+        <div><h4>Parcours</h4><ul><li><a href="guide.html">Guide complet</a></li><li><a href="cours.html">Cours</a></li></ul></div>
+        <div><h4>Entraînement</h4><ul><li><a href="problemes.html">Problèmes</a></li><li><a href="examens.html">Examens blancs</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="cours.html#experimental">Expérimental</a></li></ul></div>
+        <div><h4>Repères</h4><ul><li><a href="guide.html#format">Format</a></li><li><a href="guide.html#syllabus">Syllabus</a></li><li><a href="guide.html#methode">Méthode</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Orbite — Préparation IPhO</span>
+        <span>Site statique · hors ligne · progression locale</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
